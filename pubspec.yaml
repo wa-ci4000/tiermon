@@ -1,0 +1,23 @@
+name: tiermon
+description: Tiermon - ein Sammelspiel, in dem man in Europa heimische echte Tiere fängt.
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  shared_preferences: ^2.3.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/data/animals.json
+    - assets/data/countries.json

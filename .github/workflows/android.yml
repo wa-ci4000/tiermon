@@ -1,0 +1,55 @@
+name: Android Build (APK & AAB)
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  android:
+    name: APK und AAB bauen
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Plattformordner erzeugen (falls nicht im Repo)
+        run: bash scripts/bootstrap.sh
+
+      - name: Abhängigkeiten laden
+        run: flutter pub get
+
+      - name: Tests ausführen
+        run: flutter test
+
+      - name: APK bauen
+        run: flutter build apk --release
+
+      - name: AAB bauen
+        run: flutter build appbundle --release
+
+      - name: Artefakte hochladen
+        uses: actions/upload-artifact@v4
+        with:
+          name: tiermon-android
+          path: |
+            build/app/outputs/flutter-apk/app-release.apk
+            build/app/outputs/bundle/release/app-release.aab
+          if-no-files-found: error
+          retention-days: 14
