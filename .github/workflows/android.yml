@@ -1,5 +1,8 @@
 name: Android Build (APK & AAB)
 
+permissions:
+  contents: write
+
 on:
   push:
     branches: [main]
@@ -59,6 +62,7 @@ jobs:
           exit $code
 
       - name: Artefakte hochladen
+        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
           name: tiermon-android
@@ -67,3 +71,19 @@ jobs:
             build/app/outputs/bundle/release/app-release.aab
           if-no-files-found: error
           retention-days: 14
+
+      - name: Als GitHub-Release veröffentlichen (ohne Artefakt-Kontingent)
+        if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$GITHUB_REF_TYPE" = "tag" ]; then
+            TAG="$GITHUB_REF_NAME"
+          else
+            TAG="build-latest"
+            gh release delete "$TAG" --yes --cleanup-tag >/dev/null 2>&1 || true
+          fi
+          gh release create "$TAG" --target "$GITHUB_SHA" --prerelease \
+            --title "Tiermon Build ($TAG)" \
+            --notes "Automatisch gebaut aus Commit $GITHUB_SHA" \
+            build/app/outputs/flutter-apk/app-release.apk build/app/outputs/bundle/release/app-release.aab || gh release upload "$TAG" build/app/outputs/flutter-apk/app-release.apk build/app/outputs/bundle/release/app-release.aab --clobber

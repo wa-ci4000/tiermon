@@ -1,5 +1,8 @@
 name: iOS Build (Xcode-Projekt)
 
+permissions:
+  contents: write
+
 on:
   push:
     branches: [main]
@@ -62,6 +65,7 @@ jobs:
           zip -r "$GITHUB_WORKSPACE/Tiermon-Runner.app.zip" Runner.app
 
       - name: Artefakte hochladen
+        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
           name: tiermon-ios
@@ -73,9 +77,26 @@ jobs:
 
       - name: Build-Log hochladen (auch bei Fehlern)
         if: always()
+        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
           name: tiermon-ios-build-log
           path: build-ios.log
           if-no-files-found: warn
           retention-days: 14
+
+      - name: Als GitHub-Release veröffentlichen (ohne Artefakt-Kontingent)
+        if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$GITHUB_REF_TYPE" = "tag" ]; then
+            TAG="$GITHUB_REF_NAME"
+          else
+            TAG="build-latest"
+            gh release delete "$TAG" --yes --cleanup-tag >/dev/null 2>&1 || true
+          fi
+          gh release create "$TAG" --target "$GITHUB_SHA" --prerelease \
+            --title "Tiermon Build ($TAG)" \
+            --notes "Automatisch gebaut aus Commit $GITHUB_SHA" \
+            Tiermon-Xcode-Projekt.zip Tiermon-Runner.app.zip || gh release upload "$TAG" Tiermon-Xcode-Projekt.zip Tiermon-Runner.app.zip --clobber
