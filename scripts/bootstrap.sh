@@ -30,3 +30,10 @@ for f in android/app/build.gradle.kts android/app/build.gradle; do
   echo "minSdk in $f gesetzt:"
   grep -n "minSdk" "$f" || true
 done
+
+# iOS: Plattformversion explizit setzen (Podfile-Kommentar aktivieren).
+if [ -f ios/Podfile ]; then
+  sed -i.bak -E "s/^# *platform :ios, .*/platform :ios, '13.0'/" ios/Podfile
+  rm -f ios/Podfile.bak
+  grep -n "platform :ios" ios/Podfile || true
+fi

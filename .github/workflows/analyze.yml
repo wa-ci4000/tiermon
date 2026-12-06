@@ -41,4 +41,6 @@ jobs:
               print(f"::{level} file={path},line={ln},col={col}::[{code}] {msg}")
           print(f"Gefundene Probleme: {problems}")
           PY
-          cat analyze.txt | head -c 4000
+          echo "Rohausgabe (erste Zeilen):"
+          head -n 60 analyze.txt | sed 's/^/::notice::/'
+          if grep -qiE "^(error|warning)\|" analyze.txt; then echo "::error::Analyzer meldet Fehler"; fi

@@ -17,8 +17,8 @@ class WorldPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final mapW = world.width * tileSize;
-    final mapH = world.height * tileSize;
+    final mapW = World.width * tileSize;
+    final mapH = World.height * tileSize;
     final camX = size.width / 2 - (player.x + 0.5) * tileSize;
     final camY = size.height / 2 - (player.y + 0.5) * tileSize;
     final double ox = mapW <= size.width
@@ -34,9 +34,9 @@ class WorldPainter extends CustomPainter {
     canvas.translate(ox, oy);
 
     final x0 = max(0, (-ox / tileSize).floor());
-    final x1 = min(world.width - 1, ((-ox + size.width) / tileSize).ceil());
+    final x1 = min(World.width - 1, ((-ox + size.width) / tileSize).ceil());
     final y0 = max(0, (-oy / tileSize).floor());
-    final y1 = min(world.height - 1, ((-oy + size.height) / tileSize).ceil());
+    final y1 = min(World.height - 1, ((-oy + size.height) / tileSize).ceil());
 
     for (var y = y0; y <= y1; y++) {
       for (var x = x0; x <= x1; x++) {
