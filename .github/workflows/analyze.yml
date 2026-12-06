@@ -1,0 +1,44 @@
+name: Analyzer (Annotationen)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  analyze:
+    name: flutter analyze
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Flutter einrichten
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: "3.29.3"
+          cache: true
+
+      - name: Abhängigkeiten laden
+        run: flutter pub get
+
+      - name: Analyse und Fehler als GitHub-Annotationen ausgeben
+        run: |
+          flutter analyze --no-pub --format=machine > analyze.txt 2>&1 || true
+          python3 - <<'PY'
+          import re
+          problems = 0
+          for line in open('analyze.txt', encoding='utf-8', errors='replace'):
+              parts = line.rstrip('\n').split('|', 7)
+              if len(parts) < 8:
+                  continue
+              severity, _type, code, path, ln, col, _length, msg = parts
+              if severity.strip().lower() not in ('error', 'warning'):
+                  continue
+              problems += 1
+              level = 'error' if severity.strip().lower() == 'error' else 'warning'
+              print(f"::{level} file={path},line={ln},col={col}::[{code}] {msg}")
+          print(f"Gefundene Probleme: {problems}")
+          PY
+          cat analyze.txt | head -c 4000
