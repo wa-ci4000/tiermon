@@ -41,10 +41,22 @@ jobs:
         run: flutter test
 
       - name: APK bauen
-        run: flutter build apk --release
+        run: |
+          set +e
+          flutter build apk --release > build-apk.log 2>&1
+          code=$?
+          grep -E "FAILURE|Error|error:|Exception|What went wrong|minSdk" build-apk.log | head -40 | sed 's/^/::error::/'
+          tail -n 40 build-apk.log
+          exit $code
 
       - name: AAB bauen
-        run: flutter build appbundle --release
+        run: |
+          set +e
+          flutter build appbundle --release > build-aab.log 2>&1
+          code=$?
+          grep -E "FAILURE|Error|error:|Exception|What went wrong" build-aab.log | head -40 | sed 's/^/::error::/'
+          tail -n 40 build-aab.log
+          exit $code
 
       - name: Artefakte hochladen
         uses: actions/upload-artifact@v4

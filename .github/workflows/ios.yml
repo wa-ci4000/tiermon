@@ -46,8 +46,12 @@ jobs:
 
       - name: iOS-Build ohne Signierung
         run: |
-          set -o pipefail
-          flutter build ios --release --no-codesign -v 2>&1 | tee build-ios.log
+          set +e
+          flutter build ios --release --no-codesign -v > build-ios.log 2>&1
+          code=$?
+          grep -E "error:|Error:|\[!\]|FAILURE|Command PhaseScriptExecution failed|pod install|Unable to" build-ios.log | head -40 | sed 's/^/::error::/'
+          tail -n 60 build-ios.log
+          exit $code
 
       - name: Xcode-Projekt packen
         run: zip -r Tiermon-Xcode-Projekt.zip ios -x "ios/Pods/*" "ios/.symlinks/*" "ios/Flutter/ephemeral/*"
