@@ -40,7 +40,7 @@ Die Workflows laufen bei jedem Push auf `main`, bei Pull Requests, bei Tags `v*`
 | Workflow | Runner | Ergebnis (Artefakt) |
 |---|---|---|
 | `android.yml` | ubuntu-latest | `app-release.apk`, `app-release.aab` |
-| `ios.yml` | macos-14 | `Tiermon-Xcode-Projekt.zip` (öffnbar in Xcode), `Tiermon-Runner.app.zip` |
+| `ios.yml` | macos-latest | `Tiermon-Xcode-Projekt.zip` (öffnbar in Xcode), `Tiermon-Runner.app.zip` |
 
 Die Artefakte findest du unter **Actions → Lauf auswählen → Artifacts**.
 
