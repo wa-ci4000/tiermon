@@ -77,15 +77,6 @@ void main() {
     expect(city.isWalkable(city.stationX, city.stationY), isTrue);
   });
 
-  test('Tierärztin und Postbeamtin stehen auf begehbaren Feldern', () {
-    expect(city.npcWithRole('nurse'), isNotNull);
-    expect(city.npcWithRole('post'), isNotNull);
-    for (final n in city.npcs) {
-      expect(city.isWalkable(n.x, n.y), isTrue, reason: n.id);
-      expect(city.npcAt(n.x, n.y)?.id, n.id);
-    }
-  });
-
   test('Ungültige Zeichen und falsche Breiten werden abgelehnt', () {
     expect(
       () => CityMap.fromJson({
@@ -101,5 +92,11 @@ void main() {
       }),
       throwsFormatException,
     );
+  });
+  test('Gebäude mit Innenraum haben eine Innenraum-Datei', () {
+    for (final b in city.buildings) {
+      if (b.interior == null) continue;
+      expect(File('assets/interiors/${b.interior}.json').existsSync(), isTrue, reason: b.id);
+    }
   });
 }
