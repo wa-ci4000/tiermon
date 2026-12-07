@@ -71,6 +71,21 @@ void main() {
     }
   });
 
+  test('Tierstation ist vorhanden und begehbar', () {
+    expect(city.stationX, greaterThanOrEqualTo(0));
+    expect(city.tileAt(city.stationX, city.stationY), CityTile.station);
+    expect(city.isWalkable(city.stationX, city.stationY), isTrue);
+  });
+
+  test('Tierärztin und Postbeamtin stehen auf begehbaren Feldern', () {
+    expect(city.npcWithRole('nurse'), isNotNull);
+    expect(city.npcWithRole('post'), isNotNull);
+    for (final n in city.npcs) {
+      expect(city.isWalkable(n.x, n.y), isTrue, reason: n.id);
+      expect(city.npcAt(n.x, n.y)?.id, n.id);
+    }
+  });
+
   test('Ungültige Zeichen und falsche Breiten werden abgelehnt', () {
     expect(
       () => CityMap.fromJson({

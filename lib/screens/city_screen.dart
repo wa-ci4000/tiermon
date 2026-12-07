@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
 
+import '../data/models.dart';
 import '../game/city.dart';
 import '../game/player_state.dart';
+import '../widgets/animal_sprite.dart';
 import '../widgets/dpad.dart';
 
 const double kCityTile = 32;
 
-/// Stadtansicht: Gebäude als Pixelgrafik, Kamera folgt dem Spieler.
+/// Stadtansicht: Gebäude als Pixelgrafik, Personen zum Ansprechen, Kamera folgt dem Spieler.
 class CityScreen extends StatefulWidget {
   final CityMap city;
   final PlayerState player;
@@ -17,15 +19,39 @@ class CityScreen extends StatefulWidget {
   State<CityScreen> createState() => _CityScreenState();
 }
 
-class _CityScreenState extends State<CityScreen> {
+class _CityScreenState extends State<CityScreen> with TickerProviderStateMixin {
   late int _x;
   late int _y;
+  bool _busy = false;
+
+  /// Rotes Kreuz über der Tierärztin beim Heilen.
+  late final AnimationController _cross = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1400),
+  );
+
+  /// Zwei Kuriere: einer bringt das Team-Tier zur Tierstation, der andere holt das neue Tier.
+  late final AnimationController _courier = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1800),
+  );
+  bool _courierVisible = false;
+  Animal? _outgoing;
+  Animal? _incoming;
+  Offset _playerTile = Offset.zero;
 
   @override
   void initState() {
     super.initState();
     _x = widget.city.spawnX;
     _y = widget.city.spawnY;
+  }
+
+  @override
+  void dispose() {
+    _cross.dispose();
+    _courier.dispose();
+    super.dispose();
   }
 
   void _snack(String text) {
@@ -35,9 +61,15 @@ class _CityScreenState extends State<CityScreen> {
   }
 
   void _move(int dx, int dy) {
+    if (_busy) return;
     final nx = _x + dx;
     final ny = _y + dy;
     final city = widget.city;
+    final npc = city.npcAt(nx, ny);
+    if (npc != null) {
+      _talk(npc);
+      return;
+    }
     if (!city.isWalkable(nx, ny)) return;
     setState(() {
       _x = nx;
@@ -52,34 +84,127 @@ class _CityScreenState extends State<CityScreen> {
   }
 
   Future<void> _enter(CityBuilding building) async {
-    final player = widget.player;
-    switch (building.action) {
-      case 'clinic':
-        setState(() {
-          for (final c in [...player.party, ...player.box]) {
-            c.heal();
-          }
-        });
-        await SaveStore.save(player);
-        _snack('${building.name}: Deine Tiere sind wieder fit!');
-      case 'post':
-        _snack('${building.name}: Der Tiertausch mit Kurieren folgt im nächsten Schritt.');
-      case 'home':
-        await showDialog<void>(
-          context: context,
-          builder: (ctx) => AlertDialog(
-            title: const Text('Zuhause'),
-            content: Text(
-              'Team: ${player.party.length}/6 Tiere\nGehege: ${player.box.length} Tiere',
-            ),
-            actions: [
-              TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Schließen')),
-            ],
-          ),
-        );
-      default:
-        _snack('${building.name}: ${building.text}');
+    if (building.action == 'home') {
+      final player = widget.player;
+      await showDialog<void>(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          title: const Text('Zuhause'),
+          content: Text('Team: ${player.party.length}/6 Tiere\nGehege: ${player.box.length} Tiere'),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Schließen')),
+          ],
+        ),
+      );
+      return;
     }
+    _snack('${building.name}: ${building.text}');
+  }
+
+  Future<void> _talk(CityNpc npc) async {
+    if (_busy) return;
+    if (npc.role == 'nurse') {
+      await _healTalk(npc);
+    } else if (npc.role == 'post') {
+      await _postTalk(npc);
+    }
+  }
+
+  Future<bool> _ask(String title, String question, String yesLabel, String noLabel) async {
+    final result = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(title),
+        content: Text(question),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(noLabel)),
+          FilledButton(onPressed: () => Navigator.pop(ctx, true), child: Text(yesLabel)),
+        ],
+      ),
+    );
+    return result ?? false;
+  }
+
+  /// Tierärztin: fragt, zeigt ein rotes Kreuz über sich und heilt danach alle Tiere.
+  Future<void> _healTalk(CityNpc npc) async {
+    final yes = await _ask(npc.name, 'Soll ich deine Tiere heilen?', 'Ja, bitte', 'Nein');
+    if (!yes || !mounted) return;
+    setState(() => _busy = true);
+    await _cross.forward(from: 0);
+    if (!mounted) return;
+    final player = widget.player;
+    setState(() {
+      for (final c in [...player.party, ...player.box]) {
+        c.heal();
+      }
+      _busy = false;
+    });
+    await SaveStore.save(player);
+    _snack('Deine Tiere sind wieder fit!');
+  }
+
+  /// Postbeamtin: Team-Tier gegen Gehege-Tier tauschen. Die Kuriere laufen sichtbar,
+  /// der Tausch ist sofort gültig und wartet nicht auf die Animation.
+  Future<void> _postTalk(CityNpc npc) async {
+    final player = widget.player;
+    final yes = await _ask(
+      npc.name,
+      'Möchtest du ein Tier aus deinem Gehege gegen ein Team-Tier tauschen?',
+      'Tauschen',
+      'Abbrechen',
+    );
+    if (!yes || !mounted) return;
+    if (player.box.isEmpty) {
+      _snack('Dein Gehege ist leer. Es gibt nichts zum Tauschen.');
+      return;
+    }
+    final i = await _pick('Welches Team-Tier geht zur Tierstation?', player.party);
+    if (i == null || !mounted) return;
+    final j = await _pick('Welches Gehege-Tier soll kommen?', player.box);
+    if (j == null || !mounted) return;
+    _swap(i, j);
+  }
+
+  Future<int?> _pick(String title, List<Creature> list) {
+    return showDialog<int>(
+      context: context,
+      builder: (ctx) => SimpleDialog(
+        title: Text(title),
+        children: [
+          for (var k = 0; k < list.length; k++)
+            SimpleDialogOption(
+              onPressed: () => Navigator.pop(ctx, k),
+              child: Row(
+                children: [
+                  AnimalSprite(animal: list[k].species, size: 36),
+                  const SizedBox(width: 12),
+                  Expanded(child: Text('${list[k].species.name} · Lv ${list[k].level}')),
+                ],
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
+  void _swap(int i, int j) {
+    final player = widget.player;
+    final outgoing = player.party[i];
+    final incoming = player.box.removeAt(j);
+    player.party[i] = incoming;
+    player.box.add(outgoing);
+    SaveStore.save(player);
+    _outgoing = outgoing.species;
+    _incoming = incoming.species;
+    _playerTile = Offset(_x + 0.5, _y + 0.5);
+    _runCourier();
+  }
+
+  Future<void> _runCourier() async {
+    setState(() => _courierVisible = true);
+    await _courier.forward(from: 0);
+    if (!mounted) return;
+    setState(() => _courierVisible = false);
   }
 
   Widget _viewport(BoxConstraints box) {
@@ -117,6 +242,14 @@ class _CityScreenState extends State<CityScreen> {
                       filterQuality: FilterQuality.none,
                     ),
                   ),
+                for (final n in city.npcs)
+                  Positioned(
+                    left: n.x * kCityTile,
+                    top: n.y * kCityTile,
+                    width: kCityTile,
+                    height: kCityTile,
+                    child: Center(child: Text(n.emoji, style: const TextStyle(fontSize: 24))),
+                  ),
                 Positioned(
                   left: _x * kCityTile,
                   top: _y * kCityTile,
@@ -124,9 +257,89 @@ class _CityScreenState extends State<CityScreen> {
                   height: kCityTile,
                   child: const Center(child: Text('🧑', style: TextStyle(fontSize: 24))),
                 ),
+                _crossOverlay(),
+                _courierOverlay(),
               ],
             ),
           ),
+        ],
+      ),
+    );
+  }
+
+  /// Rotes Kreuz über der Tierärztin, blendet ein und wieder aus.
+  Widget _crossOverlay() {
+    final nurse = widget.city.npcWithRole('nurse');
+    if (nurse == null) return const SizedBox.shrink();
+    return Positioned.fill(
+      child: IgnorePointer(
+        child: AnimatedBuilder(
+          animation: _cross,
+          builder: (context, _) {
+            final t = _cross.value;
+            final opacity = (t <= 0 || t >= 1) ? 0.0 : 1 - (2 * t - 1).abs();
+            if (opacity <= 0) return const SizedBox.shrink();
+            return Stack(
+              children: [
+                Positioned(
+                  left: nurse.x * kCityTile - 4,
+                  top: (nurse.y - 1.2) * kCityTile,
+                  child: Opacity(
+                    opacity: opacity,
+                    child: Transform.scale(
+                      scale: 0.8 + 0.4 * opacity,
+                      child: Container(
+                        width: 40,
+                        height: 40,
+                        decoration: const BoxDecoration(color: Colors.white, shape: BoxShape.circle),
+                        child: const Icon(Icons.local_hospital, color: Color(0xFFE53935), size: 30),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            );
+          },
+        ),
+      ),
+    );
+  }
+
+  /// Zwei Kuriere: Team-Tier zur Tierstation, Gehege-Tier von der Tierstation zurück zum Spieler.
+  Widget _courierOverlay() {
+    return Positioned.fill(
+      child: IgnorePointer(
+        child: AnimatedBuilder(
+          animation: _courier,
+          builder: (context, _) {
+            if (!_courierVisible || _outgoing == null || _incoming == null) {
+              return const SizedBox.shrink();
+            }
+            final t = Curves.easeInOut.transform(_courier.value);
+            final station = Offset(widget.city.stationX + 0.5, widget.city.stationY + 0.5);
+            final out = Offset.lerp(_playerTile, station, t)!;
+            final back = Offset.lerp(station, _playerTile, t)!;
+            return Stack(
+              children: [
+                _courierAt(out, _outgoing!),
+                _courierAt(back, _incoming!),
+              ],
+            );
+          },
+        ),
+      ),
+    );
+  }
+
+  Widget _courierAt(Offset tile, Animal animal) {
+    return Positioned(
+      left: tile.dx * kCityTile - 30,
+      top: tile.dy * kCityTile - 22,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const Text('🛵', style: TextStyle(fontSize: 22)),
+          AnimalSprite(animal: animal, size: 28),
         ],
       ),
     );
@@ -161,7 +374,7 @@ class _CityScreenState extends State<CityScreen> {
   }
 }
 
-/// Zeichnet die Bodenkacheln. Gebäude und Spieler liegen darüber.
+/// Zeichnet die Bodenkacheln. Gebäude, Personen und Animationen liegen darüber.
 class CityPainter extends CustomPainter {
   final CityMap city;
 
@@ -201,6 +414,15 @@ class CityPainter extends CustomPainter {
         } else if (tile == CityTile.exit) {
           paint.color = Colors.white;
           canvas.drawRect(Rect.fromCenter(center: rect.center, width: 14, height: 6), paint);
+        } else if (tile == CityTile.station) {
+          // Umzäunte Tierstation
+          final fence = rect.deflate(3);
+          paint
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = 3
+            ..color = const Color(0xFF6B4226);
+          canvas.drawRect(fence, paint);
+          paint.style = PaintingStyle.fill;
         }
       }
     }

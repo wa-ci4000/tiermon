@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart' show rootBundle;
 
-enum CityTile { grass, road, plaza, tree, water, building, entrance, exit }
+enum CityTile { grass, road, plaza, tree, water, building, entrance, exit, station }
 
 /// Übersetzt ein Zeichen aus der Kartendatei in eine Kachelart.
 CityTile cityTileFromChar(String c) {
@@ -23,8 +23,38 @@ CityTile cityTileFromChar(String c) {
       return CityTile.entrance;
     case 'E':
       return CityTile.exit;
+    case 'S':
+      return CityTile.station;
   }
   throw FormatException('Unbekanntes Kartenzeichen: "$c"');
+}
+
+/// Eine Person in der Stadt. Die Rolle bestimmt, was beim Ansprechen passiert.
+class CityNpc {
+  final String id;
+  final String name;
+  final String emoji;
+  final String role;
+  final int x;
+  final int y;
+
+  const CityNpc({
+    required this.id,
+    required this.name,
+    required this.emoji,
+    required this.role,
+    required this.x,
+    required this.y,
+  });
+
+  factory CityNpc.fromJson(Map<String, dynamic> json) => CityNpc(
+        id: json['id'] as String,
+        name: json['name'] as String,
+        emoji: json['emoji'] as String,
+        role: json['role'] as String,
+        x: json['x'] as int,
+        y: json['y'] as int,
+      );
 }
 
 class CityBuilding {
@@ -77,6 +107,9 @@ class CityMap {
   final int spawnY;
   final List<String> rows;
   final List<CityBuilding> buildings;
+  final List<CityNpc> npcs;
+  final int stationX;
+  final int stationY;
 
   CityMap._({
     required this.id,
@@ -88,6 +121,9 @@ class CityMap {
     required this.spawnY,
     required this.rows,
     required this.buildings,
+    required this.npcs,
+    required this.stationX,
+    required this.stationY,
   });
 
   factory CityMap.fromJson(Map<String, dynamic> json) {
@@ -105,6 +141,15 @@ class CityMap {
         cityTileFromChar(ch);
       }
     }
+    var stationX = -1;
+    var stationY = -1;
+    for (var y = 0; y < height; y++) {
+      final x = rows[y].indexOf('S');
+      if (x >= 0) {
+        stationX = x;
+        stationY = y;
+      }
+    }
     final spawn = json['spawn'] as Map<String, dynamic>;
     return CityMap._(
       id: json['id'] as String,
@@ -118,6 +163,11 @@ class CityMap {
       buildings: (json['buildings'] as List<dynamic>)
           .map((e) => CityBuilding.fromJson(e as Map<String, dynamic>))
           .toList(),
+      npcs: ((json['npcs'] as List<dynamic>?) ?? [])
+          .map((e) => CityNpc.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      stationX: stationX,
+      stationY: stationY,
     );
   }
 
@@ -138,6 +188,7 @@ class CityMap {
       case CityTile.plaza:
       case CityTile.entrance:
       case CityTile.exit:
+      case CityTile.station:
         return true;
       default:
         return false;
@@ -145,6 +196,20 @@ class CityMap {
   }
 
   bool isExit(int x, int y) => inBounds(x, y) && tileAt(x, y) == CityTile.exit;
+
+  CityNpc? npcAt(int x, int y) {
+    for (final n in npcs) {
+      if (n.x == x && n.y == y) return n;
+    }
+    return null;
+  }
+
+  CityNpc? npcWithRole(String role) {
+    for (final n in npcs) {
+      if (n.role == role) return n;
+    }
+    return null;
+  }
 
   CityBuilding? buildingAtEntrance(int x, int y) {
     for (final b in buildings) {
