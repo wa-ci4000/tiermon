@@ -37,7 +37,7 @@ Suchbegriffe sind auf Englisch, damit du auf Sketchfab, Mint oder in Modellbibli
 | mittel | Maikäfer (`maikaefer`) | *Melolontha melolontha* | dung-beetle (Mistkäfer, braune Flügeldecken ergänzen) | cockchafer Melolontha melolontha |
 | mittel | Mauereidechse (`mauereidechse`) | *Podarcis muralis* | lizard (Generische Eidechse) | wall lizard Podarcis muralis |
 | mittel | Smaragdeidechse (`smaragdeidechse`) | *Lacerta bilineata* | anole-lizard (Anolis, grüne Eidechsenbasis) | western green lizard Lacerta bilineata |
-| mittel | Teichfrosch (`teichfrosch`) | *Pelophylax kl. esculentus* | frog (Generischer Frosch) | edible frog Pelophylax esculentus |
+| mittel | Teichfrosch (`teichfrosch`) | *Pelophylax esculentus* | frog (Generischer Frosch) | edible frog Pelophylax esculentus |
 | niedrig | Erdhummel (`erdhummel`) | *Bombus terrestris* | fuzzy-bumblebee (Generische Hummel) | buff-tailed bumblebee Bombus terrestris |
 | niedrig | Wildkaninchen (`wildkaninchen`) | *Oryctolagus cuniculus* | domestic-rabbit (Hauskaninchen als Vorlage) | wild European rabbit Oryctolagus cuniculus |
 
