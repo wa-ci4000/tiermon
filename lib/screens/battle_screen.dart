@@ -25,6 +25,7 @@ class _BattleScreenState extends State<BattleScreen> {
   late Creature _active;
   final List<String> _log = [];
   BattleOutcome? _outcome;
+  bool _baitActive = false;
 
   Creature get _wild => widget.wild;
 
@@ -111,8 +112,9 @@ class _BattleScreenState extends State<BattleScreen> {
         rarity: _wild.species.rarity,
         currentHp: _wild.currentHp,
         maxHp: _wild.maxHp,
-        netFactor: great ? 1.6 : 1.0,
+        netFactor: (great ? 1.6 : 1.0) * (_baitActive ? 1.35 : 1.0),
       );
+      _baitActive = false;
       if (widget.rng.nextDouble() < chance) {
         _catchWild();
         return;
@@ -120,6 +122,15 @@ class _BattleScreenState extends State<BattleScreen> {
       _add('${_wild.species.name} hat sich aus dem Netz befreit!');
       _wildStrike();
       _afterTurn();
+    });
+  }
+
+  void _useBait() {
+    if (_over || _baitActive || widget.player.bait <= 0) return;
+    setState(() {
+      widget.player.bait--;
+      _baitActive = true;
+      _add('Ein Köder liegt bereit. Das nächste Netz fängt besser!');
     });
   }
 
@@ -204,6 +215,10 @@ class _BattleScreenState extends State<BattleScreen> {
                     FilledButton.tonal(
                       onPressed: p.greatNets > 0 ? () => _throwNet(great: true) : null,
                       child: Text('Großnetz (${p.greatNets})'),
+                    ),
+                    FilledButton.tonal(
+                      onPressed: p.bait > 0 && !_baitActive ? _useBait : null,
+                      child: Text('Köder (${p.bait})'),
                     ),
                     OutlinedButton(onPressed: _flee, child: const Text('Flucht')),
                   ],

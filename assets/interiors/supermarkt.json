@@ -1,0 +1,38 @@
+{
+  "id": "supermarkt",
+  "name": "Supermarkt",
+  "country": "DE",
+  "width": 10,
+  "height": 8,
+  "spawn": {
+    "x": 4,
+    "y": 6
+  },
+  "legend": {
+    "f": "Boden",
+    "w": "Wand",
+    "k": "Möbel",
+    "E": "Ausgang"
+  },
+  "rows": [
+    "wwwwwwwwww",
+    "wfkkkfkkkw",
+    "wffffffffw",
+    "wfkkkfkkkw",
+    "wffffffffw",
+    "wffffffffw",
+    "wffffffffw",
+    "wwwwEwwwww"
+  ],
+  "buildings": [],
+  "npcs": [
+    {
+      "id": "kasse",
+      "name": "Kassiererin Mila",
+      "role": "shop",
+      "emoji": "🧑‍🍳",
+      "x": 5,
+      "y": 3
+    }
+  ]
+}

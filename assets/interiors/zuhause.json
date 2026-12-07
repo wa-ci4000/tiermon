@@ -1,0 +1,38 @@
+{
+  "id": "zuhause",
+  "name": "Zuhause",
+  "country": "DE",
+  "width": 10,
+  "height": 8,
+  "spawn": {
+    "x": 4,
+    "y": 6
+  },
+  "legend": {
+    "f": "Boden",
+    "w": "Wand",
+    "k": "Möbel",
+    "E": "Ausgang"
+  },
+  "rows": [
+    "wwwwwwwwww",
+    "wkkffffkkw",
+    "wffffffffw",
+    "wffffffkkw",
+    "wffffffffw",
+    "wffffffffw",
+    "wffffffffw",
+    "wwwwEwwwww"
+  ],
+  "buildings": [],
+  "npcs": [
+    {
+      "id": "oma",
+      "name": "Oma Ilse",
+      "role": "home",
+      "emoji": "👵",
+      "x": 4,
+      "y": 2
+    }
+  ]
+}

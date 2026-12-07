@@ -6,9 +6,16 @@ import '../data/game_data.dart';
 import '../data/models.dart';
 import 'world.dart';
 
+/// Auswahl der Figuren beim Start. Der Index wird im Spielstand gespeichert.
+const List<String> avatarEmojis = ['🧑', '👧', '👩', '👨'];
+
 class PlayerState {
+  String name;
+  int avatar;
   int x;
   int y;
+  int bait;
+  int repellentSteps;
   int facingX;
   int facingY;
   final List<Creature> party;
@@ -19,6 +26,10 @@ class PlayerState {
   final Set<String> caught;
 
   PlayerState({
+    required this.name,
+    required this.avatar,
+    this.bait = 0,
+    this.repellentSteps = 0,
     required this.x,
     required this.y,
     required this.party,
@@ -31,7 +42,10 @@ class PlayerState {
     this.facingY = 1,
   });
 
-  factory PlayerState.newGame(World world, Animal starter) => PlayerState(
+  factory PlayerState.newGame(World world, Animal starter, {String name = 'Trainer', int avatar = 0}) =>
+      PlayerState(
+        name: name,
+        avatar: avatar,
         x: world.startTown.entryX,
         y: world.startTown.entryY,
         party: [Creature(species: starter, level: 5)],
@@ -43,6 +57,10 @@ class PlayerState {
       );
 
   Map<String, dynamic> toJson() => {
+        'name': name,
+        'avatar': avatar,
+        'bait': bait,
+        'repellentSteps': repellentSteps,
         'x': x,
         'y': y,
         'party': party.map(_creatureToJson).toList(),
@@ -60,6 +78,10 @@ class PlayerState {
         .toList();
 
     return PlayerState(
+      name: json['name'] as String? ?? 'Trainer',
+      avatar: json['avatar'] as int? ?? 0,
+      bait: json['bait'] as int? ?? 0,
+      repellentSteps: json['repellentSteps'] as int? ?? 0,
       x: json['x'] as int,
       y: json['y'] as int,
       party: readList('party'),

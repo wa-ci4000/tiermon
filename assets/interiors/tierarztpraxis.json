@@ -1,0 +1,38 @@
+{
+  "id": "tierarztpraxis",
+  "name": "Tierarztpraxis",
+  "country": "DE",
+  "width": 10,
+  "height": 8,
+  "spawn": {
+    "x": 4,
+    "y": 6
+  },
+  "legend": {
+    "f": "Boden",
+    "w": "Wand",
+    "k": "Möbel",
+    "E": "Ausgang"
+  },
+  "rows": [
+    "wwwwwwwwww",
+    "wfkkffkkfw",
+    "wfkffffkfw",
+    "wffffffffw",
+    "wffffffffw",
+    "wffffffffw",
+    "wffffffffw",
+    "wwwwEwwwww"
+  ],
+  "buildings": [],
+  "npcs": [
+    {
+      "id": "dr_lena",
+      "name": "Dr. Lena",
+      "role": "nurse",
+      "emoji": "👩‍⚕️",
+      "x": 4,
+      "y": 2
+    }
+  ]
+}

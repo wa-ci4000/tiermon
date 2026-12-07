@@ -1,0 +1,38 @@
+{
+  "id": "postfiliale",
+  "name": "Postfiliale",
+  "country": "DE",
+  "width": 10,
+  "height": 8,
+  "spawn": {
+    "x": 4,
+    "y": 6
+  },
+  "legend": {
+    "f": "Boden",
+    "w": "Wand",
+    "k": "Möbel",
+    "E": "Ausgang"
+  },
+  "rows": [
+    "wwwwwwwwww",
+    "wkffffffkw",
+    "wffffffffw",
+    "wfkkkfkkfw",
+    "wffffffffw",
+    "wffffffffw",
+    "wffffffffw",
+    "wwwwEwwwww"
+  ],
+  "buildings": [],
+  "npcs": [
+    {
+      "id": "greta",
+      "name": "Greta",
+      "role": "post",
+      "emoji": "👩‍💼",
+      "x": 5,
+      "y": 3
+    }
+  ]
+}

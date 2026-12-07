@@ -4,6 +4,7 @@ import '../data/models.dart';
 import '../game/city.dart';
 import '../game/player_state.dart';
 import '../widgets/animal_sprite.dart';
+import '../game/shop.dart';
 import '../widgets/dpad.dart';
 
 const double kCityTile = 32;
@@ -83,31 +84,92 @@ class _CityScreenState extends State<CityScreen> with TickerProviderStateMixin {
     if (building != null) _enter(building);
   }
 
+  /// Betritt ein Gebäude. Gebäude mit Innenraum öffnen die Innenraum-Karte.
   Future<void> _enter(CityBuilding building) async {
-    if (building.action == 'home') {
-      final player = widget.player;
-      await showDialog<void>(
-        context: context,
-        builder: (ctx) => AlertDialog(
-          title: const Text('Zuhause'),
-          content: Text('Team: ${player.party.length}/6 Tiere\nGehege: ${player.box.length} Tiere'),
-          actions: [
-            TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Schließen')),
-          ],
-        ),
-      );
+    final interiorId = building.interior;
+    if (interiorId == null) {
+      _snack('${building.name}: ${building.text}');
       return;
     }
-    _snack('${building.name}: ${building.text}');
+    final interior = await CityMap.load(interiorId, folder: 'interiors');
+    if (!mounted) return;
+    await Navigator.of(context).push(
+      MaterialPageRoute(builder: (_) => CityScreen(city: interior, player: widget.player)),
+    );
   }
 
   Future<void> _talk(CityNpc npc) async {
     if (_busy) return;
-    if (npc.role == 'nurse') {
-      await _healTalk(npc);
-    } else if (npc.role == 'post') {
-      await _postTalk(npc);
+    switch (npc.role) {
+      case 'nurse':
+        await _healTalk(npc);
+      case 'post':
+        await _postTalk(npc);
+      case 'shop':
+        await _shopTalk(npc);
+      case 'home':
+        await _homeTalk(npc);
     }
+  }
+
+  Future<void> _homeTalk(CityNpc npc) async {
+    final player = widget.player;
+    await showDialog<void>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(npc.name),
+        content: Text(
+          'Du hast ${player.party.length}/6 Tiere im Team und ${player.box.length} im Gehege.',
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Schließen')),
+        ],
+      ),
+    );
+  }
+
+  /// Kassiererin: Liste der Artikel mit Kaufknöpfen.
+  Future<void> _shopTalk(CityNpc npc) async {
+    final player = widget.player;
+    await showDialog<void>(
+      context: context,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setDialog) => AlertDialog(
+          title: Text('${npc.name}: Was darf es sein?'),
+          content: SizedBox(
+            width: double.maxFinite,
+            child: ListView(
+              shrinkWrap: true,
+              children: [
+                Text('Deine Münzen: ${player.coins}'),
+                const SizedBox(height: 8),
+                for (final item in shopItems)
+                  ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    leading: Text(item.emoji, style: const TextStyle(fontSize: 26)),
+                    title: Text(item.name),
+                    subtitle: Text('${item.price} Münzen · ${item.description}'),
+                    trailing: FilledButton.tonal(
+                      onPressed: player.coins >= item.price
+                          ? () {
+                              setState(() => buyItem(player, item));
+                              setDialog(() {});
+                              _snack('${item.name} gekauft.');
+                            }
+                          : null,
+                      child: const Text('Kaufen'),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Tschüss')),
+          ],
+        ),
+      ),
+    );
+    await SaveStore.save(player);
   }
 
   Future<bool> _ask(String title, String question, String yesLabel, String noLabel) async {
@@ -255,7 +317,7 @@ class _CityScreenState extends State<CityScreen> with TickerProviderStateMixin {
                   top: _y * kCityTile,
                   width: kCityTile,
                   height: kCityTile,
-                  child: const Center(child: Text('🧑', style: TextStyle(fontSize: 24))),
+                  child: Center(child: Text(avatarEmojis[widget.player.avatar], style: const TextStyle(fontSize: 24))),
                 ),
                 _crossOverlay(),
                 _courierOverlay(),
@@ -397,6 +459,12 @@ class CityPainter extends CustomPainter {
             base = const Color(0xFFE3CC8E);
           case CityTile.plaza:
             base = const Color(0xFFD9D3C4);
+          case CityTile.floor:
+            base = const Color(0xFFD9B48F);
+          case CityTile.wall:
+            base = const Color(0xFF5A4636);
+          case CityTile.furniture:
+            base = const Color(0xFFB0875A);
           default:
             base = const Color(0xFF7CC162);
         }
@@ -414,6 +482,12 @@ class CityPainter extends CustomPainter {
         } else if (tile == CityTile.exit) {
           paint.color = Colors.white;
           canvas.drawRect(Rect.fromCenter(center: rect.center, width: 14, height: 6), paint);
+        } else if (tile == CityTile.furniture) {
+          paint.style = PaintingStyle.stroke;
+          paint.strokeWidth = 2;
+          paint.color = const Color(0xFF5A3A22);
+          canvas.drawRect(rect.deflate(3), paint);
+          paint.style = PaintingStyle.fill;
         } else if (tile == CityTile.station) {
           // Umzäunte Tierstation
           final fence = rect.deflate(3);

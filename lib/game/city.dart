@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart' show rootBundle;
 
-enum CityTile { grass, road, plaza, tree, water, building, entrance, exit, station }
+enum CityTile { grass, road, plaza, tree, water, building, entrance, exit, station, floor, wall, furniture }
 
 /// Übersetzt ein Zeichen aus der Kartendatei in eine Kachelart.
 CityTile cityTileFromChar(String c) {
@@ -25,6 +25,12 @@ CityTile cityTileFromChar(String c) {
       return CityTile.exit;
     case 'S':
       return CityTile.station;
+    case 'f':
+      return CityTile.floor;
+    case 'w':
+      return CityTile.wall;
+    case 'k':
+      return CityTile.furniture;
   }
   throw FormatException('Unbekanntes Kartenzeichen: "$c"');
 }
@@ -67,6 +73,7 @@ class CityBuilding {
   final int entranceY;
   final String action;
   final String text;
+  final String? interior;
 
   const CityBuilding({
     required this.id,
@@ -78,6 +85,7 @@ class CityBuilding {
     required this.entranceY,
     required this.action,
     required this.text,
+    this.interior,
   });
 
   factory CityBuilding.fromJson(Map<String, dynamic> json) {
@@ -92,6 +100,7 @@ class CityBuilding {
       entranceY: entrance['y'] as int,
       action: json['action'] as String,
       text: json['text'] as String? ?? '',
+      interior: json['interior'] as String?,
     );
   }
 }
@@ -171,8 +180,9 @@ class CityMap {
     );
   }
 
-  static Future<CityMap> load(String id) async {
-    final raw = await rootBundle.loadString('assets/cities/$id.json');
+  /// Lädt eine Karte aus assets/cities (Stadt) oder assets/interiors (Innenraum).
+  static Future<CityMap> load(String id, {String folder = 'cities'}) async {
+    final raw = await rootBundle.loadString('assets/$folder/$id.json');
     return CityMap.fromJson(jsonDecode(raw) as Map<String, dynamic>);
   }
 
@@ -189,6 +199,7 @@ class CityMap {
       case CityTile.entrance:
       case CityTile.exit:
       case CityTile.station:
+      case CityTile.floor:
         return true;
       default:
         return false;

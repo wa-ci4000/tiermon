@@ -10,6 +10,7 @@ import '../game/rules.dart';
 import '../game/world.dart';
 import '../widgets/dpad.dart';
 import 'battle_screen.dart';
+import 'character_screen.dart';
 import 'city_screen.dart';
 import 'menu_screens.dart';
 import 'world_painter.dart';
@@ -52,9 +53,18 @@ class _OverworldScreenState extends State<OverworldScreen> {
       _lastRegion = _world.regionAt(saved.x, saved.y).index;
       return;
     }
+    final choice = await Navigator.of(context).push<CharacterChoice>(
+      MaterialPageRoute(builder: (_) => const CharacterScreen(), fullscreenDialog: true),
+    );
+    if (!mounted) return;
     final starter = await _chooseStarter();
     if (!mounted || starter == null) return;
-    final player = PlayerState.newGame(_world, starter);
+    final player = PlayerState.newGame(
+      _world,
+      starter,
+      name: choice?.name ?? 'Trainer',
+      avatar: choice?.avatar ?? 0,
+    );
     setState(() => _player = player);
     _lastRegion = _world.startTown.index;
     await SaveStore.save(player);
@@ -111,6 +121,7 @@ class _OverworldScreenState extends State<OverworldScreen> {
     setState(() {
       player.x = nx;
       player.y = ny;
+      if (player.repellentSteps > 0) player.repellentSteps--;
     });
 
     final region = _world.regionAt(nx, ny);
@@ -119,7 +130,7 @@ class _OverworldScreenState extends State<OverworldScreen> {
       _showSnack('Willkommen in ${region.country.name}!');
     }
 
-    if (tile == Tile.tall && _rng.nextDouble() < tallGrassEncounterChance) {
+    if (tile == Tile.tall && player.repellentSteps == 0 && _rng.nextDouble() < tallGrassEncounterChance) {
       await _wildEncounter(region.country.code, fishing: false);
     }
   }
@@ -337,10 +348,9 @@ class _OverworldScreenState extends State<OverworldScreen> {
               left: 8,
               right: 72,
               child: _Hud(
-                region: regionName,
-                coins: player.coins,
-                nets: player.nets,
-                greatNets: player.greatNets,
+                text: '${player.name} · 📍 $regionName\n'
+                    '💰 ${player.coins}   🥅 ${player.nets} / ${player.greatNets}   🪱 ${player.bait}'
+                    '${player.repellentSteps > 0 ? '   🧴 ${player.repellentSteps}' : ''}',
               ),
             ),
             Positioned(
@@ -366,12 +376,9 @@ class _OverworldScreenState extends State<OverworldScreen> {
 }
 
 class _Hud extends StatelessWidget {
-  final String region;
-  final int coins;
-  final int nets;
-  final int greatNets;
+  final String text;
 
-  const _Hud({required this.region, required this.coins, required this.nets, required this.greatNets});
+  const _Hud({required this.text});
 
   @override
   Widget build(BuildContext context) {
@@ -379,7 +386,7 @@ class _Hud extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       decoration: BoxDecoration(color: Colors.black54, borderRadius: BorderRadius.circular(12)),
       child: Text(
-        '📍 $region\n💰 $coins   🥅 $nets / $greatNets',
+        text,
         style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w600),
       ),
     );

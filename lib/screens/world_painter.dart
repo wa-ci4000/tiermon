@@ -124,18 +124,14 @@ class WorldPainter extends CustomPainter {
 
   void _drawPlayer(Canvas canvas) {
     final center = Offset((player.x + 0.5) * tileSize, (player.y + 0.5) * tileSize);
-    _paint
-      ..style = PaintingStyle.fill
-      ..color = const Color(0xFFE63946);
-    canvas.drawCircle(center + const Offset(0, -2), tileSize * 0.36, _paint);
-    _paint.color = const Color(0xFFF1C27D);
-    canvas.drawCircle(center + const Offset(0, 3), tileSize * 0.24, _paint);
-    _paint.color = Colors.white;
-    canvas.drawCircle(
-      center + Offset(player.facingX * tileSize * 0.34, player.facingY * tileSize * 0.34 + 3),
-      3,
-      _paint,
-    );
+    final tp = TextPainter(
+      text: TextSpan(
+        text: avatarEmojis[player.avatar],
+        style: const TextStyle(fontSize: 26),
+      ),
+      textDirection: TextDirection.ltr,
+    )..layout();
+    tp.paint(canvas, center - Offset(tp.width / 2, tp.height / 2));
   }
 
   @override

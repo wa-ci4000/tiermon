@@ -22,10 +22,10 @@
   "rows": [
     ".....TT..............T...T....",
     ".......T......................",
-    "....###.T..T###.....###.T.T...",
-    "....###T.T..###..T..###.......",
-    "....###.....###..T..###T..T...",
-    "E====D=====__D___====D=======E",
+    "....###.T..T###.....###.T###..",
+    "....###T.T..###..T..###..###..",
+    "....###.....###..T..###T.###..",
+    "E====D=====__D___====D====D==E",
     "...TT........==.....T.........",
     "T........S...==...............",
     ".....T.......==.......T...T...",
@@ -48,12 +48,13 @@
       "sprite": "postfiliale",
       "x": 4,
       "y": 2,
-      "action": "info",
+      "action": "interior",
       "text": "Greta tauscht für dich Tiere aus. Sprich sie einfach an.",
       "entrance": {
         "x": 5,
         "y": 5
-      }
+      },
+      "interior": "postfiliale"
     },
     {
       "id": "rathaus",
@@ -74,12 +75,13 @@
       "sprite": "tierarztpraxis",
       "x": 20,
       "y": 2,
-      "action": "info",
+      "action": "interior",
       "text": "Dr. Lena heilt deine Tiere. Sprich sie einfach an.",
       "entrance": {
         "x": 21,
         "y": 5
-      }
+      },
+      "interior": "tierarztpraxis"
     },
     {
       "id": "baeckerei",
@@ -113,30 +115,28 @@
       "sprite": "wohnhaus",
       "x": 22,
       "y": 13,
-      "action": "home",
+      "action": "interior",
       "text": "",
       "entrance": {
         "x": 23,
         "y": 16
-      }
-    }
-  ],
-  "npcs": [
-    {
-      "id": "dr_lena",
-      "name": "Dr. Lena",
-      "role": "nurse",
-      "emoji": "👩‍⚕️",
-      "x": 21,
-      "y": 6
+      },
+      "interior": "zuhause"
     },
     {
-      "id": "greta",
-      "name": "Greta",
-      "role": "post",
-      "emoji": "👩‍💼",
-      "x": 6,
-      "y": 6
+      "id": "supermarkt",
+      "name": "Supermarkt",
+      "sprite": "baeckerei",
+      "x": 25,
+      "y": 2,
+      "entrance": {
+        "x": 26,
+        "y": 5
+      },
+      "action": "interior",
+      "interior": "supermarkt",
+      "text": ""
     }
-  ]
+  ],
+  "npcs": []
 }
