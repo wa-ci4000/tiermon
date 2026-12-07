@@ -21,3 +21,6 @@ flutter:
   assets:
     - assets/data/animals.json
     - assets/data/countries.json
+    - assets/sprites/animals/
+    - assets/sprites/buildings/
+    - assets/cities/

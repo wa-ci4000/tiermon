@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../data/game_data.dart';
 import '../data/models.dart';
 import '../game/player_state.dart';
+import '../widgets/animal_sprite.dart';
 
 class TeamScreen extends StatelessWidget {
   final PlayerState player;
@@ -17,7 +18,7 @@ class TeamScreen extends StatelessWidget {
         children: [
           for (final c in player.party)
             ListTile(
-              leading: Text(c.species.emoji, style: const TextStyle(fontSize: 28)),
+              leading: AnimalSprite(animal: c.species, size: 48),
               title: Text('${c.species.name} · Lv ${c.level}'),
               subtitle: Text('KP ${c.currentHp}/${c.maxHp} · EP ${c.xp}/${c.xpForNextLevel}'),
             ),
@@ -50,7 +51,7 @@ class PokedexScreen extends StatelessWidget {
           for (final a in data.animals)
             player.caught.contains(a.id)
                 ? ListTile(
-                    leading: Text(a.emoji, style: const TextStyle(fontSize: 26)),
+                    leading: AnimalSprite(animal: a, size: 40),
                     title: Text(a.name),
                     subtitle: Text('Heimisch in: ${_countryNames(a)}'),
                     isThreeLine: false,

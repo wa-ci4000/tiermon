@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../data/models.dart';
 import '../game/player_state.dart';
 import '../game/rules.dart';
+import '../widgets/animal_sprite.dart';
 
 enum BattleOutcome { won, caught, fled, lost }
 
@@ -230,6 +231,7 @@ class _CreatureCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            Center(child: AnimalSprite(animal: creature.species, size: 64)),
             Text(
               '$label · ${creature.species.emoji} ${creature.species.name} · Lv ${creature.level}',
               style: const TextStyle(fontWeight: FontWeight.bold),

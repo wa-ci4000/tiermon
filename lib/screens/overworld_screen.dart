@@ -4,12 +4,18 @@ import 'package:flutter/material.dart';
 
 import '../data/game_data.dart';
 import '../data/models.dart';
+import '../game/city.dart';
 import '../game/player_state.dart';
 import '../game/rules.dart';
 import '../game/world.dart';
+import '../widgets/dpad.dart';
 import 'battle_screen.dart';
+import 'city_screen.dart';
 import 'menu_screens.dart';
 import 'world_painter.dart';
+
+/// Welche Länder eine Stadtkarte haben. Der Eingang liegt am Startfeld der Stadt im Overworld.
+const Map<String, String> cityForCountry = {'DE': 'berlin'};
 
 class OverworldScreen extends StatefulWidget {
   final GameData data;
@@ -26,6 +32,7 @@ class _OverworldScreenState extends State<OverworldScreen> {
   PlayerState? _player;
   bool _busy = false;
   int _lastRegion = -1;
+  final Map<String, CityMap> _cities = {};
 
   @override
   void initState() {
@@ -35,6 +42,9 @@ class _OverworldScreenState extends State<OverworldScreen> {
   }
 
   Future<void> _init() async {
+    for (final entry in cityForCountry.entries) {
+      _cities[entry.key] = await CityMap.load(entry.value);
+    }
     final saved = await SaveStore.load(widget.data);
     if (!mounted) return;
     if (saved != null) {
@@ -121,9 +131,26 @@ class _OverworldScreenState extends State<OverworldScreen> {
     final fy = player.y + player.facingY;
     if (_world.inBounds(fx, fy) && _world.tileAt(fx, fy) == Tile.water) {
       await _wildEncounter(_world.regionAt(fx, fy).country.code, fishing: true);
-    } else {
-      _showSnack('Hier gibt es nichts zu tun.');
+      return;
     }
+    final town = _world.regionAt(player.x, player.y);
+    final city = _cities[town.country.code];
+    if (city != null && player.x == town.entryX && player.y == town.entryY) {
+      await _openCity(city, player);
+      return;
+    }
+    _showSnack('Hier gibt es nichts zu tun.');
+  }
+
+  Future<void> _openCity(CityMap city, PlayerState player) async {
+    _busy = true;
+    await Navigator.of(context).push(
+      MaterialPageRoute(builder: (_) => CityScreen(city: city, player: player)),
+    );
+    if (!mounted) return;
+    _busy = false;
+    await SaveStore.save(player);
+    setState(() {});
   }
 
   Future<void> _enterBuilding(DoorKind kind) async {
@@ -321,7 +348,7 @@ class _OverworldScreenState extends State<OverworldScreen> {
               right: 4,
               child: IconButton.filledTonal(onPressed: _openMenu, icon: const Icon(Icons.menu)),
             ),
-            Positioned(left: 12, bottom: 12, child: _DPad(onMove: _move)),
+            Positioned(left: 12, bottom: 12, child: DPad(onMove: _move)),
             Positioned(
               right: 20,
               bottom: 28,
@@ -354,38 +381,6 @@ class _Hud extends StatelessWidget {
       child: Text(
         '📍 $region\n💰 $coins   🥅 $nets / $greatNets',
         style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w600),
-      ),
-    );
-  }
-}
-
-class _DPad extends StatelessWidget {
-  final void Function(int dx, int dy) onMove;
-
-  const _DPad({required this.onMove});
-
-  Widget _button(IconData icon, int dx, int dy) => Material(
-        color: Colors.black45,
-        shape: const CircleBorder(),
-        child: InkWell(
-          customBorder: const CircleBorder(),
-          onTap: () => onMove(dx, dy),
-          child: SizedBox(width: 52, height: 52, child: Icon(icon, color: Colors.white)),
-        ),
-      );
-
-  @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      width: 156,
-      height: 156,
-      child: Stack(
-        children: [
-          Positioned(top: 0, left: 52, child: _button(Icons.keyboard_arrow_up, 0, -1)),
-          Positioned(bottom: 0, left: 52, child: _button(Icons.keyboard_arrow_down, 0, 1)),
-          Positioned(left: 0, top: 52, child: _button(Icons.keyboard_arrow_left, -1, 0)),
-          Positioned(right: 0, top: 52, child: _button(Icons.keyboard_arrow_right, 1, 0)),
-        ],
       ),
     );
   }

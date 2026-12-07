@@ -1,0 +1,123 @@
+{
+  "id": "berlin",
+  "name": "Berlin",
+  "country": "DE",
+  "width": 30,
+  "height": 20,
+  "spawn": {
+    "x": 13,
+    "y": 7
+  },
+  "legend": {
+    ".": "Wiese",
+    "=": "Weg",
+    "_": "Platz",
+    "T": "Baum",
+    "~": "Spree",
+    "#": "Gebäude",
+    "D": "Eingang",
+    "E": "Stadtausgang"
+  },
+  "rows": [
+    ".....TT..............T...T....",
+    ".......T......................",
+    "....###.T..T###.....###.T.T...",
+    "....###T.T..###..T..###.......",
+    "....###.....###..T..###T..T...",
+    "E====D=====__D___====D=======E",
+    "...TT........==.....T.........",
+    "T............==...............",
+    ".....T.......==.......T...T...",
+    "...T.........==.............T.",
+    "~~~~~~~~~~~~~==~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~==~~~~~~~~~~~~~~~",
+    ".T......TT..T==..T............",
+    ".T..###......==..###..###.....",
+    "T...###......==..###..###....T",
+    ".T..###TTT..T==..###..###....T",
+    ".====D============D====D=====.",
+    ".T..T........==.....T.........",
+    "....T........==............T..",
+    ".............==..............."
+  ],
+  "buildings": [
+    {
+      "id": "postfiliale",
+      "name": "Postfiliale",
+      "sprite": "postfiliale",
+      "x": 4,
+      "y": 2,
+      "action": "post",
+      "text": "Die Postfiliale ist geöffnet. Hier tauschst du Tiere mit Kurieren aus.",
+      "entrance": {
+        "x": 5,
+        "y": 5
+      }
+    },
+    {
+      "id": "rathaus",
+      "name": "Rathaus",
+      "sprite": "rathaus",
+      "x": 12,
+      "y": 2,
+      "action": "info",
+      "text": "Im Rathaus laufen die Fäden der Stadt zusammen. Heute ist geschlossen.",
+      "entrance": {
+        "x": 13,
+        "y": 5
+      }
+    },
+    {
+      "id": "tierarztpraxis",
+      "name": "Tierarztpraxis",
+      "sprite": "tierarztpraxis",
+      "x": 20,
+      "y": 2,
+      "action": "clinic",
+      "text": "Die Tierärztin kümmert sich um deine Tiere.",
+      "entrance": {
+        "x": 21,
+        "y": 5
+      }
+    },
+    {
+      "id": "baeckerei",
+      "name": "Bäckerei",
+      "sprite": "baeckerei",
+      "x": 4,
+      "y": 13,
+      "action": "info",
+      "text": "Es duftet nach frischem Brot. Die Bäckerei hat heute keine Tierleckerli.",
+      "entrance": {
+        "x": 5,
+        "y": 16
+      }
+    },
+    {
+      "id": "bibliothek",
+      "name": "Bibliothek",
+      "sprite": "bibliothek",
+      "x": 17,
+      "y": 13,
+      "action": "info",
+      "text": "In der Bibliothek liegt ein Tierlexikon aus. Die Einträge kommen bald.",
+      "entrance": {
+        "x": 18,
+        "y": 16
+      }
+    },
+    {
+      "id": "wohnhaus",
+      "name": "Zuhause",
+      "sprite": "wohnhaus",
+      "x": 22,
+      "y": 13,
+      "action": "home",
+      "text": "",
+      "entrance": {
+        "x": 23,
+        "y": 16
+      }
+    }
+  ]
+}
