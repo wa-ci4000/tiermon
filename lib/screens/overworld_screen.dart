@@ -49,7 +49,7 @@ class _OverworldScreenState extends State<OverworldScreen> {
     final saved = await SaveStore.load(widget.data);
     if (!mounted) return;
     if (saved != null) {
-      if (!_world.isWalkable(saved.x, saved.y)) {
+      if (!_world.inBounds(saved.x, saved.y) || !World.isWalkable(_world.tileAt(saved.x, saved.y))) {
         saved.x = _world.startTown.entryX;
         saved.y = _world.startTown.entryY;
       }
