@@ -8,6 +8,14 @@ class ShopItem {
   final int price;
   final String description;
 
+  /// Name der Kachel im Kartenpaket, z. B. 'items/fangnetz'.
+  String get tile => switch (id) {
+        'netz5' => 'items/fangnetz',
+        'grossnetz3' => 'items/grossnetz',
+        'koeder3' => 'items/koeder',
+        _ => 'items/abwehrspray',
+      };
+
   const ShopItem({
     required this.id,
     required this.name,

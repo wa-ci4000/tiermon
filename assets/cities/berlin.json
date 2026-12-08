@@ -126,7 +126,7 @@
     {
       "id": "supermarkt",
       "name": "Supermarkt",
-      "sprite": "baeckerei",
+      "sprite": "supermarkt",
       "x": 25,
       "y": 2,
       "entrance": {
@@ -138,5 +138,6 @@
       "text": ""
     }
   ],
-  "npcs": []
+  "npcs": [],
+  "tileset": "stadt"
 }

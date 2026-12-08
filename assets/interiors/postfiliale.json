@@ -18,7 +18,7 @@
     "wwwwwwwwww",
     "wkffffffkw",
     "wffffffffw",
-    "wfkkkfkkfw",
+    "wfcccfccfw",
     "wffffffffw",
     "wffffffffw",
     "wffffffffw",
@@ -34,5 +34,6 @@
       "x": 5,
       "y": 3
     }
-  ]
+  ],
+  "tileset": "innenraum"
 }

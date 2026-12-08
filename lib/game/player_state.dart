@@ -6,8 +6,8 @@ import '../data/game_data.dart';
 import '../data/models.dart';
 import 'world.dart';
 
-/// Auswahl der Figuren beim Start. Der Index wird im Spielstand gespeichert.
-const List<String> avatarEmojis = ['🧑', '👧', '👩', '👨'];
+/// Anzahl der Spielerfiguren zur Auswahl (figur1 bis figur4 im Kartenpaket).
+const int avatarCount = 4;
 
 class PlayerState {
   String name;
@@ -24,6 +24,10 @@ class PlayerState {
   int nets;
   int greatNets;
   final Set<String> caught;
+  /// Tiere, denen der Spieler schon begegnet ist. Gefangene Tiere sind immer gesehen.
+  final Set<String> seen;
+  /// Schrittzähler für den Laufwechsel der Figur (wird nicht gespeichert).
+  int stepFrame = 0;
 
   PlayerState({
     required this.name,
@@ -40,7 +44,8 @@ class PlayerState {
     required this.caught,
     this.facingX = 0,
     this.facingY = 1,
-  });
+    Set<String>? seen,
+  }) : seen = seen ?? <String>{};
 
   factory PlayerState.newGame(World world, Animal starter, {String name = 'Trainer', int avatar = 0}) =>
       PlayerState(
@@ -54,6 +59,7 @@ class PlayerState {
         nets: 10,
         greatNets: 2,
         caught: {starter.id},
+        seen: {starter.id},
       );
 
   Map<String, dynamic> toJson() => {
@@ -69,6 +75,7 @@ class PlayerState {
         'nets': nets,
         'greatNets': greatNets,
         'caught': caught.toList(),
+        'seen': seen.toList(),
       };
 
   factory PlayerState.fromJson(Map<String, dynamic> json, GameData data) {
@@ -90,6 +97,10 @@ class PlayerState {
       nets: json['nets'] as int,
       greatNets: json['greatNets'] as int,
       caught: Set<String>.from(json['caught'] as List<dynamic>),
+      seen: {
+        ...Set<String>.from(json['seen'] as List<dynamic>? ?? const []),
+        ...Set<String>.from(json['caught'] as List<dynamic>),
+      },
     );
   }
 }

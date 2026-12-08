@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../game/player_state.dart';
+import '../widgets/tile_widgets.dart';
 
 class CharacterChoice {
   final String name;
@@ -52,7 +53,7 @@ class _CharacterScreenState extends State<CharacterScreen> {
               spacing: 12,
               runSpacing: 12,
               children: [
-                for (var i = 0; i < avatarEmojis.length; i++)
+                for (var i = 0; i < avatarCount; i++)
                   GestureDetector(
                     onTap: () => setState(() => _avatar = i),
                     child: Container(
@@ -66,7 +67,7 @@ class _CharacterScreenState extends State<CharacterScreen> {
                         ),
                         borderRadius: BorderRadius.circular(12),
                       ),
-                      child: Text(avatarEmojis[i], style: const TextStyle(fontSize: 44)),
+                      child: FigurePreview(sheet: 'figur${i + 1}', size: 64),
                     ),
                   ),
               ],

@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 
 import '../game/player_state.dart';
 import '../game/world.dart';
+import '../render/autotile.dart';
 import '../render/tile_assets.dart';
 
 /// Zeichnet nur den sichtbaren Ausschnitt der Karte und folgt dem Spieler.
@@ -43,42 +44,89 @@ class WorldPainter extends CustomPainter {
 
     for (var y = y0; y <= y1; y++) {
       for (var x = x0; x <= x1; x++) {
-        _drawTile(canvas, x, y, world.tileAt(x, y));
+        _drawTile(canvas, assets, x, y);
       }
     }
     _drawTowns(canvas, assets, x0, x1, y0, y1);
-    _drawPlayer(canvas);
+    _drawPlayer(canvas, assets);
 
     canvas.restore();
   }
 
-  void _drawTile(Canvas canvas, int x, int y, Tile tile) {
+  Tile? _tileOrNull(int x, int y) => world.inBounds(x, y) ? world.tileAt(x, y) : null;
+
+  bool _isRoad(int x, int y) {
+    final t = _tileOrNull(x, y);
+    return t == Tile.path || t == Tile.plaza || t == Tile.bridge;
+  }
+
+  void _drawTile(Canvas canvas, TileAssets a, int x, int y) {
     final dst = Rect.fromLTWH(x * tileSize, y * tileSize, tileSize, tileSize);
-    switch (tile) {
+    final t = world.tileAt(x, y);
+    final h = cellHash(x, y);
+
+    switch (t) {
       case Tile.grass:
-        drawAtlasTile(canvas, 'gras', dst, _paint);
+        a.drawTile(canvas, grassName(h), dst, _paint);
       case Tile.tall:
-        drawAtlasTile(canvas, 'hohes_gras', dst, _paint);
+        a.drawTile(canvas, tallGrassName(h), dst, _paint);
       case Tile.path:
+        a.drawTile(
+          canvas,
+          pathName(n: _isRoad(x, y - 1), e: _isRoad(x + 1, y), s: _isRoad(x, y + 1), w: _isRoad(x - 1, y)),
+          dst,
+          _paint,
+        );
       case Tile.plaza:
-        drawAtlasTile(canvas, 'weg', dst, _paint);
-      case Tile.water:
-        drawAtlasTile(canvas, 'wasser', dst, _paint);
+        a.drawTile(canvas, pavementName(h), dst, _paint);
+      case Tile.bridge:
+        final horizontal = _isRoad(x - 1, y) || _isRoad(x + 1, y);
+        a.drawTile(canvas, horizontal ? 'bruecke_ow' : 'bruecke_ns', dst, _paint);
       case Tile.sea:
-        drawAtlasTile(canvas, 'wasser', dst, _paint);
-        canvas.drawRect(dst, Paint()..color = const Color(0x552B4A80));
+        a.drawTile(
+          canvas,
+          terrainName(
+            prefix: 'meer',
+            same: (dx, dy) => _tileOrNull(x + dx, y + dy) == Tile.sea,
+            hash: h,
+          ),
+          dst,
+          _paint,
+        );
+      case Tile.water:
+        a.drawTile(
+          canvas,
+          terrainName(
+            prefix: 'binnenwasser',
+            same: (dx, dy) => _tileOrNull(x + dx, y + dy) == Tile.water,
+            hash: h,
+          ),
+          dst,
+          _paint,
+        );
+      case Tile.forest:
+        a.drawTile(
+          canvas,
+          terrainName(
+            prefix: 'wald',
+            same: (dx, dy) => _tileOrNull(x + dx, y + dy) == Tile.forest,
+            hash: h,
+          ),
+          dst,
+          _paint,
+        );
       case Tile.tree:
-        drawAtlasTile(canvas, 'gras', dst, _paint);
-        drawAtlasTile(canvas, 'baum', dst, _paint);
+        a.drawTile(canvas, grassName(h), dst, _paint);
+        a.drawTile(canvas, 'baum', dst, _paint);
       case Tile.rock:
-        drawAtlasTile(canvas, 'gras', dst, _paint);
-        drawAtlasTile(canvas, 'felsen', dst, _paint);
+        a.drawTile(canvas, grassName(h), dst, _paint);
+        a.drawTile(canvas, 'felsen', dst, _paint);
       case Tile.cave:
-        drawAtlasTile(canvas, 'gras', dst, _paint);
-        drawAtlasTile(canvas, 'hoehle', dst, _paint);
+        a.drawTile(canvas, grassName(h), dst, _paint);
+        a.drawTile(canvas, 'hoehlenbogen', dst, _paint);
       case Tile.building:
       case Tile.door:
-        drawAtlasTile(canvas, 'gras', dst, _paint);
+        a.drawTile(canvas, grassName(h), dst, _paint);
     }
   }
 
@@ -87,7 +135,7 @@ class WorldPainter extends CustomPainter {
     for (final town in world.towns) {
       if (town.cx < x0 - 8 || town.cx > x1 + 8 || town.cy < y0 - 8 || town.cy > y1 + 8) continue;
       _drawBuilding(canvas, assets.sprites['tierarztpraxis']!, (town.cx - 4) * tileSize, (town.cy - 4) * tileSize);
-      _drawBuilding(canvas, assets.sprites['baeckerei']!, (town.cx + 2) * tileSize, (town.cy - 4) * tileSize);
+      _drawBuilding(canvas, assets.sprites['supermarkt']!, (town.cx + 2) * tileSize, (town.cy - 4) * tileSize);
 
       final tp = TextPainter(
         text: TextSpan(
@@ -110,16 +158,16 @@ class WorldPainter extends CustomPainter {
     canvas.drawImageRect(sprite, src, Rect.fromLTWH(left, top, 3 * tileSize, 3 * tileSize), _paint);
   }
 
-  void _drawPlayer(Canvas canvas) {
-    final center = Offset((player.x + 0.5) * tileSize, (player.y + 0.5) * tileSize);
-    final tp = TextPainter(
-      text: TextSpan(
-        text: avatarEmojis[player.avatar],
-        style: const TextStyle(fontSize: 26),
-      ),
-      textDirection: TextDirection.ltr,
-    )..layout();
-    tp.paint(canvas, center - Offset(tp.width / 2, tp.height / 2));
+  void _drawPlayer(Canvas canvas, TileAssets assets) {
+    final dst = Rect.fromLTWH(player.x * tileSize, player.y * tileSize, tileSize, tileSize);
+    assets.drawSheetFrame(
+      canvas,
+      'figur${player.avatar + 1}',
+      player.stepFrame,
+      sheetRowFor(dx: player.facingX, dy: player.facingY),
+      dst,
+      _paint,
+    );
   }
 
   @override

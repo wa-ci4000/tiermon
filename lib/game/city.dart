@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart' show rootBundle;
 
-enum CityTile { grass, road, plaza, tree, water, building, entrance, exit, station, floor, wall, furniture }
+enum CityTile { grass, road, plaza, tree, water, building, entrance, exit, station, floor, wall, furniture, counter, shelf, bed }
 
 /// Übersetzt ein Zeichen aus der Kartendatei in eine Kachelart.
 CityTile cityTileFromChar(String c) {
@@ -31,6 +31,12 @@ CityTile cityTileFromChar(String c) {
       return CityTile.wall;
     case 'k':
       return CityTile.furniture;
+    case 'c':
+      return CityTile.counter;
+    case 'r':
+      return CityTile.shelf;
+    case 'b':
+      return CityTile.bed;
   }
   throw FormatException('Unbekanntes Kartenzeichen: "$c"');
 }
@@ -117,6 +123,8 @@ class CityMap {
   final List<String> rows;
   final List<CityBuilding> buildings;
   final List<CityNpc> npcs;
+  /// Welches Kachelset gilt: 'stadt' für Außenbereiche, 'innenraum' oder 'hoehle' für Gebäude.
+  final String tileset;
   final int stationX;
   final int stationY;
 
@@ -131,6 +139,7 @@ class CityMap {
     required this.rows,
     required this.buildings,
     required this.npcs,
+    required this.tileset,
     required this.stationX,
     required this.stationY,
   });
@@ -175,6 +184,7 @@ class CityMap {
       npcs: ((json['npcs'] as List<dynamic>?) ?? [])
           .map((e) => CityNpc.fromJson(e as Map<String, dynamic>))
           .toList(),
+      tileset: json['tileset'] as String? ?? 'stadt',
       stationX: stationX,
       stationY: stationY,
     );

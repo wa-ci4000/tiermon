@@ -62,6 +62,7 @@ class _BattleScreenState extends State<BattleScreen> with TickerProviderStateMix
   void initState() {
     super.initState();
     _active = widget.player.party.firstWhere((c) => !c.fainted);
+    widget.player.seen.add(_wild.species.id);
     _log.add('Ein wildes ${_wild.species.name} (Lv ${_wild.level}) erscheint!');
   }
 

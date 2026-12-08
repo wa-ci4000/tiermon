@@ -7,6 +7,8 @@ import '../widgets/animal_sprite.dart';
 import '../game/shop.dart';
 import '../render/tile_assets.dart';
 import '../widgets/dpad.dart';
+import '../widgets/tile_widgets.dart';
+import '../render/autotile.dart';
 
 const double kCityTile = 32;
 
@@ -67,12 +69,15 @@ class _CityScreenState extends State<CityScreen> with TickerProviderStateMixin {
     final nx = _x + dx;
     final ny = _y + dy;
     final city = widget.city;
+    widget.player.facingX = dx;
+    widget.player.facingY = dy;
     final npc = city.npcAt(nx, ny);
     if (npc != null) {
       _talk(npc);
       return;
     }
     if (!city.isWalkable(nx, ny)) return;
+    widget.player.stepFrame = 1 - widget.player.stepFrame;
     setState(() {
       _x = nx;
       _y = ny;
@@ -147,7 +152,7 @@ class _CityScreenState extends State<CityScreen> with TickerProviderStateMixin {
                 for (final item in shopItems)
                   ListTile(
                     contentPadding: EdgeInsets.zero,
-                    leading: Text(item.emoji, style: const TextStyle(fontSize: 26)),
+                    leading: TileIcon(tile: item.tile, size: 40),
                     title: Text(item.name),
                     subtitle: Text('${item.price} Münzen · ${item.description}'),
                     trailing: FilledButton.tonal(
@@ -311,14 +316,14 @@ class _CityScreenState extends State<CityScreen> with TickerProviderStateMixin {
                     top: n.y * kCityTile,
                     width: kCityTile,
                     height: kCityTile,
-                    child: Center(child: Text(n.emoji, style: const TextStyle(fontSize: 24))),
+                    child: FigurePreview(sheet: n.id, size: kCityTile),
                   ),
                 Positioned(
                   left: _x * kCityTile,
                   top: _y * kCityTile,
                   width: kCityTile,
                   height: kCityTile,
-                  child: Center(child: Text(avatarEmojis[widget.player.avatar], style: const TextStyle(fontSize: 24))),
+                  child: FigurePreview(sheet: 'figur${widget.player.avatar + 1}', col: widget.player.stepFrame, row: sheetRowFor(dx: widget.player.facingX, dy: widget.player.facingY), size: kCityTile),
                 ),
                 _crossOverlay(),
                 _courierOverlay(),
@@ -401,7 +406,7 @@ class _CityScreenState extends State<CityScreen> with TickerProviderStateMixin {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Text('🛵', style: TextStyle(fontSize: 22)),
+          const FigurePreview(sheet: 'kurier', size: 32),
           AnimalSprite(animal: animal, size: 28),
         ],
       ),
@@ -437,61 +442,76 @@ class _CityScreenState extends State<CityScreen> with TickerProviderStateMixin {
   }
 }
 
-/// Zeichnet die Bodenkacheln mit dem Atlas. Innenräume nutzen eigene Farben.
+/// Zeichnet die Bodenkacheln. Außen wird das Stadtset genutzt, in Gebäuden das Innenraumset.
 class CityPainter extends CustomPainter {
   final CityMap city;
 
   const CityPainter({required this.city});
 
+  String _at(int x, int y) => city.inBounds(x, y) ? city.rows[y][x] : ' ';
+
+  bool _isRoadChar(String c) => c == '=' || c == '_' || c == 'D' || c == 'E';
+
   @override
   void paint(Canvas canvas, Size size) {
+    final a = TileAssets.instance;
     final paint = Paint()..filterQuality = FilterQuality.none;
+    final interior = city.tileset != 'stadt';
+    final floor = city.tileset == 'hoehle' ? 'innenraum/hoehlenboden' : 'innenraum/holzboden';
+    final wall = city.tileset == 'hoehle' ? 'innenraum/hoehlenwand' : 'innenraum/wand';
+
     for (var y = 0; y < city.height; y++) {
       for (var x = 0; x < city.width; x++) {
-        final tile = city.tileAt(x, y);
+        final ch = city.rows[y][x];
         final dst = Rect.fromLTWH(x * kCityTile, y * kCityTile, kCityTile, kCityTile);
-        switch (tile) {
-          case CityTile.floor:
-            canvas.drawRect(dst, Paint()..color = const Color(0xFFD9B48F));
-          case CityTile.wall:
-            canvas.drawRect(dst, Paint()..color = const Color(0xFF5A4636));
-          case CityTile.furniture:
-            canvas.drawRect(dst, Paint()..color = const Color(0xFFB0875A));
-            canvas.drawRect(
-              dst.deflate(3),
-              Paint()
-                ..style = PaintingStyle.stroke
-                ..strokeWidth = 2
-                ..color = const Color(0xFF5A3A22),
+        final h = cellHash(x, y);
+
+        if (interior) {
+          final name = switch (ch) {
+            'w' => wall,
+            'k' => 'innenraum/tisch',
+            'c' => 'innenraum/theke_mitte',
+            'r' => 'innenraum/regal',
+            'b' => 'innenraum/bett',
+            'E' => 'innenraum/tuer',
+            _ => floor,
+          };
+          a.drawTile(canvas, name, dst, paint);
+          continue;
+        }
+
+        switch (ch) {
+          case '=':
+          case 'D':
+          case 'E':
+            a.drawTile(
+              canvas,
+              pathName(
+                n: _isRoadChar(_at(x, y - 1)),
+                e: _isRoadChar(_at(x + 1, y)),
+                s: _isRoadChar(_at(x, y + 1)),
+                w: _isRoadChar(_at(x - 1, y)),
+              ),
+              dst,
+              paint,
             );
-          case CityTile.water:
-            drawAtlasTile(canvas, 'wasser', dst, paint);
-          case CityTile.road:
-          case CityTile.plaza:
-          case CityTile.entrance:
-          case CityTile.exit:
-            drawAtlasTile(canvas, 'weg', dst, paint);
-          case CityTile.tree:
-            drawAtlasTile(canvas, 'gras', dst, paint);
-            drawAtlasTile(canvas, 'baum', dst, paint);
-          case CityTile.station:
-            drawAtlasTile(canvas, 'gras', dst, paint);
-            drawAtlasTile(canvas, 'zaun', dst, paint);
-          case CityTile.grass:
-          case CityTile.building:
-            drawAtlasTile(canvas, 'gras', dst, paint);
-        }
-        if (tile == CityTile.exit) {
-          canvas.drawRect(
-            Rect.fromCenter(center: dst.center, width: 14, height: 6),
-            Paint()..color = Colors.white,
-          );
-        }
-        if (tile == CityTile.entrance) {
-          canvas.drawRect(
-            Rect.fromCenter(center: dst.center, width: 12, height: 14),
-            Paint()..color = const Color(0xFF6B4226),
-          );
+          case '_':
+            a.drawTile(canvas, pavementName(h), dst, paint);
+          case 'T':
+            a.drawTile(canvas, grassName(h), dst, paint);
+            a.drawTile(canvas, 'baum', dst, paint);
+          case '~':
+            a.drawTile(
+              canvas,
+              terrainName(prefix: 'binnenwasser', same: (dx, dy) => _at(x + dx, y + dy) == '~', hash: h),
+              dst,
+              paint,
+            );
+          case 'S':
+            a.drawTile(canvas, grassName(h), dst, paint);
+            a.drawTile(canvas, 'zaun_gerade_ow', dst, paint);
+          default:
+            a.drawTile(canvas, grassName(h), dst, paint);
         }
       }
     }

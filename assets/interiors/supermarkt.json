@@ -16,9 +16,9 @@
   },
   "rows": [
     "wwwwwwwwww",
-    "wfkkkfkkkw",
+    "wfrrrfrrrw",
     "wffffffffw",
-    "wfkkkfkkkw",
+    "wfcccfcccw",
     "wffffffffw",
     "wffffffffw",
     "wffffffffw",
@@ -27,12 +27,13 @@
   "buildings": [],
   "npcs": [
     {
-      "id": "kasse",
+      "id": "mila",
       "name": "Kassiererin Mila",
       "role": "shop",
       "emoji": "🧑‍🍳",
       "x": 5,
       "y": 3
     }
-  ]
+  ],
+  "tileset": "innenraum"
 }

@@ -27,12 +27,13 @@
   "buildings": [],
   "npcs": [
     {
-      "id": "oma",
+      "id": "oma_ilse",
       "name": "Oma Ilse",
       "role": "home",
       "emoji": "👵",
       "x": 4,
       "y": 2
     }
-  ]
+  ],
+  "tileset": "innenraum"
 }

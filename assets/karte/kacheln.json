@@ -1,0 +1,850 @@
+{
+  "wald_dicht_1": {
+    "datei": "overworld/wald_dicht_1.png",
+    "atlas": "atlanten/overworld.png",
+    "x": 0,
+    "y": 0,
+    "w": 32,
+    "h": 32
+  },
+  "wald_dicht_2": {
+    "datei": "overworld/wald_dicht_2.png",
+    "atlas": "atlanten/overworld.png",
+    "x": 32,
+    "y": 0,
+    "w": 32,
+    "h": 32
+  },
+  "wiese_1": {
+    "datei": "overworld/wiese_1.png",
+    "atlas": "atlanten/overworld.png",
+    "x": 64,
+    "y": 0,
+    "w": 32,
+    "h": 32
+  },
+  "wiese_2": {
+    "datei": "overworld/wiese_2.png",
+    "atlas": "atlanten/overworld.png",
+    "x": 96,
+    "y": 0,
+    "w": 32,
+    "h": 32
+  },
+  "wiese_3": {
+    "datei": "overworld/wiese_3.png",
+    "atlas": "atlanten/overworld.png",
+    "x": 128,
+    "y": 0,
+    "w": 32,
+    "h": 32
+  },
+  "blumen_rosa": {
+    "datei": "overworld/blumen_rosa.png",
+    "atlas": "atlanten/overworld.png",
+    "x": 160,
+    "y": 0,
+    "w": 32,
+    "h": 32
+  },
+  "blumen_gelb": {
+    "datei": "overworld/blumen_gelb.png",
+    "atlas": "atlanten/overworld.png",
+    "x": 192,
+    "y": 0,
+    "w": 32,
+    "h": 32
+  },
+  "blumen_weiss": {
+    "datei": "overworld/blumen_weiss.png",
+    "atlas": "atlanten/overworld.png",
+    "x": 224,
+    "y": 0,
+    "w": 32,
+    "h": 32
+  },
+  "hohes_gras_1": {
+    "datei": "overworld/hohes_gras_1.png",
+    "atlas": "atlanten/overworld.png",
+    "x": 0,
+    "y": 32,
+    "w": 32,
+    "h": 32
+  },
+  "hohes_gras_2": {
+    "datei": "overworld/hohes_gras_2.png",
+    "atlas": "atlanten/overworld.png",
+    "x": 32,
+    "y": 32,
+    "w": 32,
+    "h": 32
+  },
+  "wald_kante_n": {
+    "datei": "overworld/wald_kante_n.png",
+    "atlas": "atlanten/overworld.png",
+    "x": 64,
+    "y": 32,
+    "w": 32,
+    "h": 32
+  },
+  "wald_kante_o": {
+    "datei": "overworld/wald_kante_o.png",
+    "atlas": "atlanten/overworld.png",
+    "x": 96,
+    "y": 32,
+    "w": 32,
+    "h": 32
+  },
+  "wald_kante_s": {
+    "datei": "overworld/wald_kante_s.png",
+    "atlas": "atlanten/overworld.png",
+    "x": 128,
+    "y": 32,
+    "w": 32,
+    "h": 32
+  },
+  "wald_kante_w": {
+    "datei": "overworld/wald_kante_w.png",
+    "atlas": "atlanten/overworld.png",
+    "x": 160,
+    "y": 32,
+    "w": 32,
+    "h": 32
+  },
+  "wald_aussenecke_no": {
+    "datei": "overworld/wald_aussenecke_no.png",
+    "atlas": "atlanten/overworld.png",
+    "x": 192,
+    "y": 32,
+    "w": 32,
+    "h": 32
+  },
+  "wald_aussenecke_so": {
+    "datei": "overworld/wald_aussenecke_so.png",
+    "atlas": "atlanten/overworld.png",
+    "x": 224,
+    "y": 32,
+    "w": 32,
+    "h": 32
+  },
+  "wald_aussenecke_sw": {
+    "datei": "overworld/wald_aussenecke_sw.png",
+    "atlas": "atlanten/overworld.png",
+    "x": 0,
+    "y": 64,
+    "w": 32,
+    "h": 32
+  },
+  "wald_aussenecke_nw": {
+    "datei": "overworld/wald_aussenecke_nw.png",
+    "atlas": "atlanten/overworld.png",
+    "x": 32,
+    "y": 64,
+    "w": 32,
+    "h": 32
+  },
+  "wald_innenecke_no": {
+    "datei": "overworld/wald_innenecke_no.png",
+    "atlas": "atlanten/overworld.png",
+    "x": 64,
+    "y": 64,
+    "w": 32,
+    "h": 32
+  },
+  "wald_innenecke_so": {
+    "datei": "overworld/wald_innenecke_so.png",
+    "atlas": "atlanten/overworld.png",
+    "x": 96,
+    "y": 64,
+    "w": 32,
+    "h": 32
+  },
+  "wald_innenecke_sw": {
+    "datei": "overworld/wald_innenecke_sw.png",
+    "atlas": "atlanten/overworld.png",
+    "x": 128,
+    "y": 64,
+    "w": 32,
+    "h": 32
+  },
+  "wald_innenecke_nw": {
+    "datei": "overworld/wald_innenecke_nw.png",
+    "atlas": "atlanten/overworld.png",
+    "x": 160,
+    "y": 64,
+    "w": 32,
+    "h": 32
+  },
+  "meer_kante_n": {
+    "datei": "overworld/meer_kante_n.png",
+    "atlas": "atlanten/overworld.png",
+    "x": 192,
+    "y": 64,
+    "w": 32,
+    "h": 32
+  },
+  "meer_kante_o": {
+    "datei": "overworld/meer_kante_o.png",
+    "atlas": "atlanten/overworld.png",
+    "x": 224,
+    "y": 64,
+    "w": 32,
+    "h": 32
+  },
+  "meer_kante_s": {
+    "datei": "overworld/meer_kante_s.png",
+    "atlas": "atlanten/overworld.png",
+    "x": 0,
+    "y": 96,
+    "w": 32,
+    "h": 32
+  },
+  "meer_kante_w": {
+    "datei": "overworld/meer_kante_w.png",
+    "atlas": "atlanten/overworld.png",
+    "x": 32,
+    "y": 96,
+    "w": 32,
+    "h": 32
+  },
+  "meer_aussenecke_no": {
+    "datei": "overworld/meer_aussenecke_no.png",
+    "atlas": "atlanten/overworld.png",
+    "x": 64,
+    "y": 96,
+    "w": 32,
+    "h": 32
+  },
+  "meer_aussenecke_so": {
+    "datei": "overworld/meer_aussenecke_so.png",
+    "atlas": "atlanten/overworld.png",
+    "x": 96,
+    "y": 96,
+    "w": 32,
+    "h": 32
+  },
+  "meer_aussenecke_sw": {
+    "datei": "overworld/meer_aussenecke_sw.png",
+    "atlas": "atlanten/overworld.png",
+    "x": 128,
+    "y": 96,
+    "w": 32,
+    "h": 32
+  },
+  "meer_aussenecke_nw": {
+    "datei": "overworld/meer_aussenecke_nw.png",
+    "atlas": "atlanten/overworld.png",
+    "x": 160,
+    "y": 96,
+    "w": 32,
+    "h": 32
+  },
+  "meer_innenecke_no": {
+    "datei": "overworld/meer_innenecke_no.png",
+    "atlas": "atlanten/overworld.png",
+    "x": 192,
+    "y": 96,
+    "w": 32,
+    "h": 32
+  },
+  "meer_innenecke_so": {
+    "datei": "overworld/meer_innenecke_so.png",
+    "atlas": "atlanten/overworld.png",
+    "x": 224,
+    "y": 96,
+    "w": 32,
+    "h": 32
+  },
+  "meer_innenecke_sw": {
+    "datei": "overworld/meer_innenecke_sw.png",
+    "atlas": "atlanten/overworld.png",
+    "x": 0,
+    "y": 128,
+    "w": 32,
+    "h": 32
+  },
+  "meer_innenecke_nw": {
+    "datei": "overworld/meer_innenecke_nw.png",
+    "atlas": "atlanten/overworld.png",
+    "x": 32,
+    "y": 128,
+    "w": 32,
+    "h": 32
+  },
+  "binnenwasser_kante_n": {
+    "datei": "overworld/binnenwasser_kante_n.png",
+    "atlas": "atlanten/overworld.png",
+    "x": 64,
+    "y": 128,
+    "w": 32,
+    "h": 32
+  },
+  "binnenwasser_kante_o": {
+    "datei": "overworld/binnenwasser_kante_o.png",
+    "atlas": "atlanten/overworld.png",
+    "x": 96,
+    "y": 128,
+    "w": 32,
+    "h": 32
+  },
+  "binnenwasser_kante_s": {
+    "datei": "overworld/binnenwasser_kante_s.png",
+    "atlas": "atlanten/overworld.png",
+    "x": 128,
+    "y": 128,
+    "w": 32,
+    "h": 32
+  },
+  "binnenwasser_kante_w": {
+    "datei": "overworld/binnenwasser_kante_w.png",
+    "atlas": "atlanten/overworld.png",
+    "x": 160,
+    "y": 128,
+    "w": 32,
+    "h": 32
+  },
+  "binnenwasser_aussenecke_no": {
+    "datei": "overworld/binnenwasser_aussenecke_no.png",
+    "atlas": "atlanten/overworld.png",
+    "x": 192,
+    "y": 128,
+    "w": 32,
+    "h": 32
+  },
+  "binnenwasser_aussenecke_so": {
+    "datei": "overworld/binnenwasser_aussenecke_so.png",
+    "atlas": "atlanten/overworld.png",
+    "x": 224,
+    "y": 128,
+    "w": 32,
+    "h": 32
+  },
+  "binnenwasser_aussenecke_sw": {
+    "datei": "overworld/binnenwasser_aussenecke_sw.png",
+    "atlas": "atlanten/overworld.png",
+    "x": 0,
+    "y": 160,
+    "w": 32,
+    "h": 32
+  },
+  "binnenwasser_aussenecke_nw": {
+    "datei": "overworld/binnenwasser_aussenecke_nw.png",
+    "atlas": "atlanten/overworld.png",
+    "x": 32,
+    "y": 160,
+    "w": 32,
+    "h": 32
+  },
+  "binnenwasser_innenecke_no": {
+    "datei": "overworld/binnenwasser_innenecke_no.png",
+    "atlas": "atlanten/overworld.png",
+    "x": 64,
+    "y": 160,
+    "w": 32,
+    "h": 32
+  },
+  "binnenwasser_innenecke_so": {
+    "datei": "overworld/binnenwasser_innenecke_so.png",
+    "atlas": "atlanten/overworld.png",
+    "x": 96,
+    "y": 160,
+    "w": 32,
+    "h": 32
+  },
+  "binnenwasser_innenecke_sw": {
+    "datei": "overworld/binnenwasser_innenecke_sw.png",
+    "atlas": "atlanten/overworld.png",
+    "x": 128,
+    "y": 160,
+    "w": 32,
+    "h": 32
+  },
+  "binnenwasser_innenecke_nw": {
+    "datei": "overworld/binnenwasser_innenecke_nw.png",
+    "atlas": "atlanten/overworld.png",
+    "x": 160,
+    "y": 160,
+    "w": 32,
+    "h": 32
+  },
+  "meer_wasser": {
+    "datei": "overworld/meer_wasser.png",
+    "atlas": "atlanten/overworld.png",
+    "x": 192,
+    "y": 160,
+    "w": 32,
+    "h": 32
+  },
+  "binnenwasser_mitte": {
+    "datei": "overworld/binnenwasser_mitte.png",
+    "atlas": "atlanten/overworld.png",
+    "x": 224,
+    "y": 160,
+    "w": 32,
+    "h": 32
+  },
+  "sandstrand": {
+    "datei": "overworld/sandstrand.png",
+    "atlas": "atlanten/overworld.png",
+    "x": 0,
+    "y": 192,
+    "w": 32,
+    "h": 32
+  },
+  "weg_gerade_ns": {
+    "datei": "overworld/weg_gerade_ns.png",
+    "atlas": "atlanten/overworld.png",
+    "x": 32,
+    "y": 192,
+    "w": 32,
+    "h": 32
+  },
+  "weg_gerade_ow": {
+    "datei": "overworld/weg_gerade_ow.png",
+    "atlas": "atlanten/overworld.png",
+    "x": 64,
+    "y": 192,
+    "w": 32,
+    "h": 32
+  },
+  "weg_kreuzung": {
+    "datei": "overworld/weg_kreuzung.png",
+    "atlas": "atlanten/overworld.png",
+    "x": 96,
+    "y": 192,
+    "w": 32,
+    "h": 32
+  },
+  "weg_kurve_no": {
+    "datei": "overworld/weg_kurve_no.png",
+    "atlas": "atlanten/overworld.png",
+    "x": 128,
+    "y": 192,
+    "w": 32,
+    "h": 32
+  },
+  "weg_ende_n": {
+    "datei": "overworld/weg_ende_n.png",
+    "atlas": "atlanten/overworld.png",
+    "x": 160,
+    "y": 192,
+    "w": 32,
+    "h": 32
+  },
+  "weg_abzweig_ohne_n": {
+    "datei": "overworld/weg_abzweig_ohne_n.png",
+    "atlas": "atlanten/overworld.png",
+    "x": 192,
+    "y": 192,
+    "w": 32,
+    "h": 32
+  },
+  "weg_kurve_os": {
+    "datei": "overworld/weg_kurve_os.png",
+    "atlas": "atlanten/overworld.png",
+    "x": 224,
+    "y": 192,
+    "w": 32,
+    "h": 32
+  },
+  "weg_ende_o": {
+    "datei": "overworld/weg_ende_o.png",
+    "atlas": "atlanten/overworld.png",
+    "x": 0,
+    "y": 224,
+    "w": 32,
+    "h": 32
+  },
+  "weg_abzweig_ohne_o": {
+    "datei": "overworld/weg_abzweig_ohne_o.png",
+    "atlas": "atlanten/overworld.png",
+    "x": 32,
+    "y": 224,
+    "w": 32,
+    "h": 32
+  },
+  "weg_kurve_sw": {
+    "datei": "overworld/weg_kurve_sw.png",
+    "atlas": "atlanten/overworld.png",
+    "x": 64,
+    "y": 224,
+    "w": 32,
+    "h": 32
+  },
+  "weg_ende_s": {
+    "datei": "overworld/weg_ende_s.png",
+    "atlas": "atlanten/overworld.png",
+    "x": 96,
+    "y": 224,
+    "w": 32,
+    "h": 32
+  },
+  "weg_abzweig_ohne_s": {
+    "datei": "overworld/weg_abzweig_ohne_s.png",
+    "atlas": "atlanten/overworld.png",
+    "x": 128,
+    "y": 224,
+    "w": 32,
+    "h": 32
+  },
+  "weg_kurve_wn": {
+    "datei": "overworld/weg_kurve_wn.png",
+    "atlas": "atlanten/overworld.png",
+    "x": 160,
+    "y": 224,
+    "w": 32,
+    "h": 32
+  },
+  "weg_ende_w": {
+    "datei": "overworld/weg_ende_w.png",
+    "atlas": "atlanten/overworld.png",
+    "x": 192,
+    "y": 224,
+    "w": 32,
+    "h": 32
+  },
+  "weg_abzweig_ohne_w": {
+    "datei": "overworld/weg_abzweig_ohne_w.png",
+    "atlas": "atlanten/overworld.png",
+    "x": 224,
+    "y": 224,
+    "w": 32,
+    "h": 32
+  },
+  "felsen": {
+    "datei": "overworld/felsen.png",
+    "atlas": "atlanten/overworld.png",
+    "x": 0,
+    "y": 256,
+    "w": 32,
+    "h": 32
+  },
+  "baum": {
+    "datei": "overworld/baum.png",
+    "atlas": "atlanten/overworld.png",
+    "x": 32,
+    "y": 256,
+    "w": 32,
+    "h": 32
+  },
+  "hoehlenbogen": {
+    "datei": "overworld/hoehlenbogen.png",
+    "atlas": "atlanten/overworld.png",
+    "x": 64,
+    "y": 256,
+    "w": 32,
+    "h": 32
+  },
+  "felswand": {
+    "datei": "overworld/felswand.png",
+    "atlas": "atlanten/overworld.png",
+    "x": 96,
+    "y": 256,
+    "w": 32,
+    "h": 32
+  },
+  "klippenrand": {
+    "datei": "overworld/klippenrand.png",
+    "atlas": "atlanten/overworld.png",
+    "x": 128,
+    "y": 256,
+    "w": 32,
+    "h": 32
+  },
+  "hoehlenboden": {
+    "datei": "overworld/hoehlenboden.png",
+    "atlas": "atlanten/overworld.png",
+    "x": 160,
+    "y": 256,
+    "w": 32,
+    "h": 32
+  },
+  "zaun_gerade_ow": {
+    "datei": "overworld/zaun_gerade_ow.png",
+    "atlas": "atlanten/overworld.png",
+    "x": 192,
+    "y": 256,
+    "w": 32,
+    "h": 32
+  },
+  "zaun_gerade_ns": {
+    "datei": "overworld/zaun_gerade_ns.png",
+    "atlas": "atlanten/overworld.png",
+    "x": 224,
+    "y": 256,
+    "w": 32,
+    "h": 32
+  },
+  "zaun_ecke_no": {
+    "datei": "overworld/zaun_ecke_no.png",
+    "atlas": "atlanten/overworld.png",
+    "x": 0,
+    "y": 288,
+    "w": 32,
+    "h": 32
+  },
+  "zaun_ecke_so": {
+    "datei": "overworld/zaun_ecke_so.png",
+    "atlas": "atlanten/overworld.png",
+    "x": 32,
+    "y": 288,
+    "w": 32,
+    "h": 32
+  },
+  "zaun_ecke_sw": {
+    "datei": "overworld/zaun_ecke_sw.png",
+    "atlas": "atlanten/overworld.png",
+    "x": 64,
+    "y": 288,
+    "w": 32,
+    "h": 32
+  },
+  "zaun_ecke_nw": {
+    "datei": "overworld/zaun_ecke_nw.png",
+    "atlas": "atlanten/overworld.png",
+    "x": 96,
+    "y": 288,
+    "w": 32,
+    "h": 32
+  },
+  "zaun_tor_ow": {
+    "datei": "overworld/zaun_tor_ow.png",
+    "atlas": "atlanten/overworld.png",
+    "x": 128,
+    "y": 288,
+    "w": 32,
+    "h": 32
+  },
+  "zaun_tor_ns": {
+    "datei": "overworld/zaun_tor_ns.png",
+    "atlas": "atlanten/overworld.png",
+    "x": 160,
+    "y": 288,
+    "w": 32,
+    "h": 32
+  },
+  "bruecke_ow": {
+    "datei": "overworld/bruecke_ow.png",
+    "atlas": "atlanten/overworld.png",
+    "x": 192,
+    "y": 288,
+    "w": 32,
+    "h": 32
+  },
+  "bruecke_ns": {
+    "datei": "overworld/bruecke_ns.png",
+    "atlas": "atlanten/overworld.png",
+    "x": 224,
+    "y": 288,
+    "w": 32,
+    "h": 32
+  },
+  "innenraum/hoehlenwand": {
+    "datei": "innenraum/hoehlenwand.png",
+    "atlas": "atlanten/innenraum.png",
+    "x": 0,
+    "y": 0,
+    "w": 32,
+    "h": 32
+  },
+  "innenraum/hoehlenboden": {
+    "datei": "innenraum/hoehlenboden.png",
+    "atlas": "atlanten/innenraum.png",
+    "x": 32,
+    "y": 0,
+    "w": 32,
+    "h": 32
+  },
+  "innenraum/holzboden": {
+    "datei": "innenraum/holzboden.png",
+    "atlas": "atlanten/innenraum.png",
+    "x": 64,
+    "y": 0,
+    "w": 32,
+    "h": 32
+  },
+  "innenraum/teppich": {
+    "datei": "innenraum/teppich.png",
+    "atlas": "atlanten/innenraum.png",
+    "x": 96,
+    "y": 0,
+    "w": 32,
+    "h": 32
+  },
+  "innenraum/wand_fenster": {
+    "datei": "innenraum/wand_fenster.png",
+    "atlas": "atlanten/innenraum.png",
+    "x": 128,
+    "y": 0,
+    "w": 32,
+    "h": 32
+  },
+  "innenraum/wand": {
+    "datei": "innenraum/wand.png",
+    "atlas": "atlanten/innenraum.png",
+    "x": 160,
+    "y": 0,
+    "w": 32,
+    "h": 32
+  },
+  "innenraum/tuer": {
+    "datei": "innenraum/tuer.png",
+    "atlas": "atlanten/innenraum.png",
+    "x": 192,
+    "y": 0,
+    "w": 32,
+    "h": 32
+  },
+  "innenraum/theke_mitte": {
+    "datei": "innenraum/theke_mitte.png",
+    "atlas": "atlanten/innenraum.png",
+    "x": 224,
+    "y": 0,
+    "w": 32,
+    "h": 32
+  },
+  "innenraum/theke_ecke_links": {
+    "datei": "innenraum/theke_ecke_links.png",
+    "atlas": "atlanten/innenraum.png",
+    "x": 0,
+    "y": 32,
+    "w": 32,
+    "h": 32
+  },
+  "innenraum/theke_ecke_rechts": {
+    "datei": "innenraum/theke_ecke_rechts.png",
+    "atlas": "atlanten/innenraum.png",
+    "x": 32,
+    "y": 32,
+    "w": 32,
+    "h": 32
+  },
+  "innenraum/regal": {
+    "datei": "innenraum/regal.png",
+    "atlas": "atlanten/innenraum.png",
+    "x": 64,
+    "y": 32,
+    "w": 32,
+    "h": 32
+  },
+  "innenraum/kasse": {
+    "datei": "innenraum/kasse.png",
+    "atlas": "atlanten/innenraum.png",
+    "x": 96,
+    "y": 32,
+    "w": 32,
+    "h": 32
+  },
+  "innenraum/bett": {
+    "datei": "innenraum/bett.png",
+    "atlas": "atlanten/innenraum.png",
+    "x": 128,
+    "y": 32,
+    "w": 32,
+    "h": 32
+  },
+  "innenraum/tisch": {
+    "datei": "innenraum/tisch.png",
+    "atlas": "atlanten/innenraum.png",
+    "x": 160,
+    "y": 32,
+    "w": 32,
+    "h": 32
+  },
+  "innenraum/stuhl": {
+    "datei": "innenraum/stuhl.png",
+    "atlas": "atlanten/innenraum.png",
+    "x": 192,
+    "y": 32,
+    "w": 32,
+    "h": 32
+  },
+  "innenraum/pflanze": {
+    "datei": "innenraum/pflanze.png",
+    "atlas": "atlanten/innenraum.png",
+    "x": 224,
+    "y": 32,
+    "w": 32,
+    "h": 32
+  },
+  "items/fangnetz": {
+    "datei": "items/fangnetz.png",
+    "atlas": "atlanten/items.png",
+    "x": 0,
+    "y": 0,
+    "w": 32,
+    "h": 32
+  },
+  "items/grossnetz": {
+    "datei": "items/grossnetz.png",
+    "atlas": "atlanten/items.png",
+    "x": 32,
+    "y": 0,
+    "w": 32,
+    "h": 32
+  },
+  "items/koeder": {
+    "datei": "items/koeder.png",
+    "atlas": "atlanten/items.png",
+    "x": 64,
+    "y": 0,
+    "w": 32,
+    "h": 32
+  },
+  "items/abwehrspray": {
+    "datei": "items/abwehrspray.png",
+    "atlas": "atlanten/items.png",
+    "x": 96,
+    "y": 0,
+    "w": 32,
+    "h": 32
+  },
+  "stadt/pflaster_1": {
+    "datei": "stadt/pflaster_1.png",
+    "atlas": "atlanten/stadt.png",
+    "x": 0,
+    "y": 0,
+    "w": 32,
+    "h": 32
+  },
+  "stadt/pflaster_2": {
+    "datei": "stadt/pflaster_2.png",
+    "atlas": "atlanten/stadt.png",
+    "x": 32,
+    "y": 0,
+    "w": 32,
+    "h": 32
+  },
+  "stadt/stadtschild": {
+    "datei": "stadt/stadtschild.png",
+    "atlas": "atlanten/stadt.png",
+    "x": 64,
+    "y": 0,
+    "w": 32,
+    "h": 32
+  },
+  "stadt/bank": {
+    "datei": "stadt/bank.png",
+    "atlas": "atlanten/stadt.png",
+    "x": 96,
+    "y": 0,
+    "w": 32,
+    "h": 32
+  },
+  "stadt/laterne": {
+    "datei": "stadt/laterne.png",
+    "atlas": "atlanten/stadt.png",
+    "x": 128,
+    "y": 0,
+    "w": 32,
+    "h": 32
+  },
+  "stadt/briefkasten": {
+    "datei": "stadt/briefkasten.png",
+    "atlas": "atlanten/stadt.png",
+    "x": 160,
+    "y": 0,
+    "w": 32,
+    "h": 32
+  }
+}

@@ -1,49 +1,55 @@
+import 'dart:convert';
 import 'dart:ui' as ui;
 
-import 'package:flutter/services.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
-/// Quellrechtecke im Kachel-Atlas (8 Kacheln à 32 × 32 Pixel).
-const Map<String, Rect> atlasRects = {
-  'gras': Rect.fromLTWH(0, 0, 32, 32),
-  'hohes_gras': Rect.fromLTWH(32, 0, 32, 32),
-  'weg': Rect.fromLTWH(64, 0, 32, 32),
-  'zaun': Rect.fromLTWH(96, 0, 32, 32),
-  'wasser': Rect.fromLTWH(128, 0, 32, 32),
-  'felsen': Rect.fromLTWH(160, 0, 32, 32),
-  'baum': Rect.fromLTWH(192, 0, 32, 32),
-  'hoehle': Rect.fromLTWH(224, 0, 32, 32),
-};
-
-/// Gebäude-Sprites, die in der Overworld und in den Städten verwendet werden.
-const List<String> buildingSpriteNames = [
-  'tierarztpraxis',
-  'postfiliale',
-  'baeckerei',
-  'wohnhaus',
-  'rathaus',
-  'bibliothek',
-];
-
-/// Alle Bildressourcen für die Kartenzeichnung. Wird einmal beim Start geladen.
+/// Lädt Atlanten, Kachel-Koordinaten, Figuren-Bögen und Gebäude-Sprites einmal beim Start.
 class TileAssets {
   static TileAssets? _instance;
 
   static TileAssets get instance => _instance!;
 
-  final ui.Image atlas;
+  final Map<String, ui.Image> atlases;
+  final Map<String, _Entry> tiles;
+  final Map<String, ui.Image> sheets;
   final Map<String, ui.Image> sprites;
 
-  TileAssets._(this.atlas, this.sprites);
+  TileAssets._(this.atlases, this.tiles, this.sheets, this.sprites);
+
+  static const _sheetNames = [
+    'figur1', 'figur2', 'figur3', 'figur4', 'dr_lena', 'greta', 'mila', 'oma_ilse', 'kurier',
+  ];
 
   static Future<void> load() async {
     if (_instance != null) return;
-    final atlas = await _decode('assets/tiles/terrain-32.png');
-    final sprites = <String, ui.Image>{};
-    for (final name in buildingSpriteNames) {
-      sprites[name] = await _decode('assets/sprites/buildings/$name.png');
+    final raw = jsonDecode(await rootBundle.loadString('assets/karte/kacheln.json'))
+        as Map<String, dynamic>;
+    final tiles = <String, _Entry>{};
+    final atlasFiles = <String>{};
+    for (final e in raw.entries) {
+      final v = e.value as Map<String, dynamic>;
+      final atlas = (v['atlas'] as String).split('/').last.replaceAll('.png', '');
+      atlasFiles.add(atlas);
+      tiles[e.key] = _Entry(
+        atlas,
+        Rect.fromLTWH((v['x'] as int).toDouble(), (v['y'] as int).toDouble(),
+            (v['w'] as int).toDouble(), (v['h'] as int).toDouble()),
+      );
     }
-    _instance = TileAssets._(atlas, sprites);
+    final atlases = <String, ui.Image>{};
+    for (final a in atlasFiles) {
+      atlases[a] = await _decode('assets/karte/$a.png');
+    }
+    final sheets = <String, ui.Image>{};
+    for (final s in _sheetNames) {
+      sheets[s] = await _decode('assets/figuren/$s.png');
+    }
+    final sprites = <String, ui.Image>{};
+    for (final s in const ['tierarztpraxis', 'postfiliale', 'baeckerei', 'supermarkt', 'wohnhaus', 'rathaus', 'bibliothek']) {
+      sprites[s] = await _decode('assets/sprites/buildings/$s.png');
+    }
+    _instance = TileAssets._(atlases, tiles, sheets, sprites);
   }
 
   static Future<ui.Image> _decode(String asset) async {
@@ -52,10 +58,36 @@ class TileAssets {
     final frame = await codec.getNextFrame();
     return frame.image;
   }
+
+  /// Zeichnet eine benannte Kachel (z. B. 'wiese_1' oder 'items/fangnetz') in das Zielrechteck.
+  void drawTile(Canvas canvas, String name, Rect dst, Paint paint) {
+    final e = tiles[name];
+    if (e == null) {
+      canvas.drawRect(dst, Paint()..color = const Color(0xFFFF00FF));
+      return;
+    }
+    canvas.drawImageRect(atlases[e.atlas]!, e.rect, dst, paint);
+  }
+
+  /// Zeichnet ein Feld (col, row) eines Figurenbogens mit 32er-Raster.
+  void drawSheetFrame(Canvas canvas, String sheet, int col, int row, Rect dst, Paint paint) {
+    final img = sheets[sheet]!;
+    final src = Rect.fromLTWH(col * 32.0, row * 32.0, 32, 32);
+    canvas.drawImageRect(img, src, dst, paint);
+  }
 }
 
-/// Zeichnet eine benannte Kachel aus dem Atlas in das Zielrechteck.
-void drawAtlasTile(Canvas canvas, String name, Rect dst, Paint paint) {
-  final a = TileAssets.instance;
-  canvas.drawImageRect(a.atlas, atlasRects[name]!, dst, paint);
+class _Entry {
+  final String atlas;
+  final Rect rect;
+
+  const _Entry(this.atlas, this.rect);
+}
+
+/// Reihen eines Figurenbogens: vorne, hinten, links, rechts.
+int sheetRowFor({required int dx, required int dy}) {
+  if (dx < 0) return 2;
+  if (dx > 0) return 3;
+  if (dy < 0) return 1;
+  return 0;
 }

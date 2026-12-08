@@ -3,7 +3,7 @@ import 'dart:math';
 import '../data/models.dart';
 
 /// Kachelarten der Overworld. Die Grafik kommt aus dem Atlas (lib/render/tile_assets.dart).
-enum Tile { sea, grass, tall, path, tree, water, rock, cave, building, door, plaza }
+enum Tile { sea, grass, tall, path, tree, water, rock, cave, building, door, plaza, forest, bridge }
 
 enum DoorKind { clinic, shop }
 
@@ -93,7 +93,8 @@ class World {
       tile == Tile.tall ||
       tile == Tile.path ||
       tile == Tile.plaza ||
-      tile == Tile.cave;
+      tile == Tile.cave ||
+      tile == Tile.bridge;
 
   factory World.generate(List<Country> countries, {int seed = 7}) {
     final rng = Random(seed);
@@ -186,7 +187,7 @@ class World {
         } else if (d > 8 && mountainNoise.sample(fx, fy, 22) > 0.66) {
           tiles[i] = Tile.rock;
         } else if (forestNoise.sample(fx, fy, 18) > 0.6) {
-          tiles[i] = rng.nextDouble() < 0.55 ? Tile.tree : Tile.grass;
+          tiles[i] = Tile.forest;
         } else {
           tiles[i] = rng.nextDouble() < 0.2 ? Tile.tall : Tile.grass;
         }
@@ -280,7 +281,8 @@ class World {
       if (x < 0 || y < 0 || x >= width || y >= height) return;
       final t = tiles[idx(x, y)];
       if (t == Tile.building || t == Tile.door || t == Tile.plaza || t == Tile.cave) return;
-      tiles[idx(x, y)] = Tile.path;
+      // Über Meer und Seen führt eine Brücke, über Wald, Fels und Wiese ein Weg.
+      tiles[idx(x, y)] = (t == Tile.sea || t == Tile.water) ? Tile.bridge : Tile.path;
     }
 
     for (final e in chosen) {

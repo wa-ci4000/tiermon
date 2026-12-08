@@ -62,7 +62,7 @@ void main() {
   test('Die Landschaft enthält Wald, Gebirge, Meer und Höhlen', () {
     final world = World.generate(countries);
     final kinds = world.tiles.toSet();
-    expect(kinds, contains(Tile.tree));
+    expect(kinds, contains(Tile.forest));
     expect(kinds, contains(Tile.rock));
     expect(kinds, contains(Tile.sea));
     expect(kinds, contains(Tile.cave));

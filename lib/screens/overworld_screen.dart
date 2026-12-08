@@ -11,6 +11,7 @@ import '../game/world.dart';
 import '../widgets/dpad.dart';
 import 'battle_screen.dart';
 import 'character_screen.dart';
+import 'lexikon_screen.dart';
 import 'city_screen.dart';
 import 'menu_screens.dart';
 import 'world_painter.dart';
@@ -125,6 +126,7 @@ class _OverworldScreenState extends State<OverworldScreen> {
     setState(() {
       player.x = nx;
       player.y = ny;
+      player.stepFrame = 1 - player.stepFrame;
       if (player.repellentSteps > 0) player.repellentSteps--;
     });
 
@@ -328,12 +330,12 @@ class _OverworldScreenState extends State<OverworldScreen> {
             ),
             ListTile(
               leading: const Icon(Icons.menu_book),
-              title: const Text('Tierdex'),
+              title: const Text('Lexikon'),
               onTap: () {
                 Navigator.pop(ctx);
                 Navigator.push(
                   context,
-                  MaterialPageRoute(builder: (_) => PokedexScreen(data: widget.data, player: player)),
+                  MaterialPageRoute(builder: (_) => LexikonScreen(data: widget.data, player: player)),
                 );
               },
             ),

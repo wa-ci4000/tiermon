@@ -25,7 +25,8 @@ flutter:
     - assets/sprites/buildings/
     - assets/cities/
     - assets/interiors/
-    - assets/tiles/
+    - assets/karte/
+    - assets/figuren/
     - assets/kampf/front/
     - assets/kampf/back/
     - assets/kampf/effekte/
