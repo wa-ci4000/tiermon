@@ -25,3 +25,8 @@ flutter:
     - assets/sprites/buildings/
     - assets/cities/
     - assets/interiors/
+    - assets/tiles/
+    - assets/kampf/front/
+    - assets/kampf/back/
+    - assets/kampf/effekte/
+    - assets/kampf/animationen.json

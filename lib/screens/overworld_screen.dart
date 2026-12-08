@@ -49,6 +49,10 @@ class _OverworldScreenState extends State<OverworldScreen> {
     final saved = await SaveStore.load(widget.data);
     if (!mounted) return;
     if (saved != null) {
+      if (!_world.isWalkable(saved.x, saved.y)) {
+        saved.x = _world.startTown.entryX;
+        saved.y = _world.startTown.entryY;
+      }
       setState(() => _player = saved);
       _lastRegion = _world.regionAt(saved.x, saved.y).index;
       return;
@@ -130,6 +134,11 @@ class _OverworldScreenState extends State<OverworldScreen> {
       _showSnack('Willkommen in ${region.country.name}!');
     }
 
+    if (tile == Tile.cave) {
+      await _enterCave();
+      return;
+    }
+
     if (tile == Tile.tall && player.repellentSteps == 0 && _rng.nextDouble() < tallGrassEncounterChance) {
       await _wildEncounter(region.country.code, fishing: false);
     }
@@ -140,7 +149,7 @@ class _OverworldScreenState extends State<OverworldScreen> {
     if (player == null || _busy) return;
     final fx = player.x + player.facingX;
     final fy = player.y + player.facingY;
-    if (_world.inBounds(fx, fy) && _world.tileAt(fx, fy) == Tile.water) {
+    if (_world.inBounds(fx, fy) && (_world.tileAt(fx, fy) == Tile.water || _world.tileAt(fx, fy) == Tile.sea)) {
       await _wildEncounter(_world.regionAt(fx, fy).country.code, fishing: true);
       return;
     }
@@ -151,6 +160,22 @@ class _OverworldScreenState extends State<OverworldScreen> {
       return;
     }
     _showSnack('Hier gibt es nichts zu tun.');
+  }
+
+  /// Betritt eine Höhle. Die Höhle ist ein Innenraum mit Ausgang zurück in die Wildnis.
+  Future<void> _enterCave() async {
+    final player = _player;
+    if (player == null) return;
+    _busy = true;
+    final cave = await CityMap.load('hoehle', folder: 'interiors');
+    if (!mounted) return;
+    await Navigator.of(context).push(
+      MaterialPageRoute(builder: (_) => CityScreen(city: cave, player: player)),
+    );
+    if (!mounted) return;
+    _busy = false;
+    await SaveStore.save(player);
+    setState(() {});
   }
 
   Future<void> _openCity(CityMap city, PlayerState player) async {

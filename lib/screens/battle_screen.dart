@@ -5,11 +5,15 @@ import 'package:flutter/material.dart';
 import '../data/models.dart';
 import '../game/player_state.dart';
 import '../game/rules.dart';
-import '../widgets/animal_sprite.dart';
+import '../widgets/strip_frame.dart';
 
 enum BattleOutcome { won, caught, fled, lost }
 
-/// Rundenbasierter Kampf gegen ein wildes Tier. Der Spielstand wird direkt verändert.
+/// Anzeigegröße der Kampf-Sprites (64 × 64 Quelle, ganzzahlig auf 128 skaliert).
+const double _spriteBox = 128;
+
+/// Rundenbasierter Kampf mit Animation. Das eigene Tier steht unten links von hinten,
+/// das wilde Tier oben rechts von vorne.
 class BattleScreen extends StatefulWidget {
   final PlayerState player;
   final Creature wild;
@@ -21,11 +25,34 @@ class BattleScreen extends StatefulWidget {
   State<BattleScreen> createState() => _BattleScreenState();
 }
 
-class _BattleScreenState extends State<BattleScreen> {
+class _BattleScreenState extends State<BattleScreen> with TickerProviderStateMixin {
   late Creature _active;
   final List<String> _log = [];
   BattleOutcome? _outcome;
   bool _baitActive = false;
+  bool _busy = false;
+
+  bool _attackerIsPlayer = true;
+  String _effectName = 'kratzen';
+  bool _effectVisible = false;
+
+  // Angriff: 490 ms laut kampf/animationen.json. Effekt und Treffer je 390 ms (6 Frames à 65 ms).
+  late final AnimationController _attack = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 490),
+  );
+  late final AnimationController _effect = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 390),
+  );
+  late final AnimationController _hit = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 390),
+  );
+  late final AnimationController _shake = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 700),
+  );
 
   Creature get _wild => widget.wild;
 
@@ -35,24 +62,54 @@ class _BattleScreenState extends State<BattleScreen> {
   void initState() {
     super.initState();
     _active = widget.player.party.firstWhere((c) => !c.fainted);
-    _add('Ein wildes ${_wild.species.name} (Lv ${_wild.level}) erscheint!');
+    _log.add('Ein wildes ${_wild.species.name} (Lv ${_wild.level}) erscheint!');
+  }
+
+  @override
+  void dispose() {
+    _attack.dispose();
+    _effect.dispose();
+    _hit.dispose();
+    _shake.dispose();
+    super.dispose();
   }
 
   void _add(String line) => _log.add(line);
 
-  void _playerStrike() {
-    final dmg = computeDamage(attacker: _active, defender: _wild, rng: widget.rng);
-    _wild.currentHp = max(0, _wild.currentHp - dmg);
-    _add('${_active.species.name} verursacht $dmg Schaden.');
+  /// Landtiere kratzen, Wasser- und Lufttiere spucken.
+  String _effectFor(AnimalType type) => type == AnimalType.land ? 'kratzen' : 'spucken';
+
+  /// Ein Angriff mit Animation: Ausholen und Vorstoß, dann Effekt, Treffer, Schaden.
+  Future<void> _strike({required bool byPlayer}) async {
+    final attacker = byPlayer ? _active : _wild;
+    final defender = byPlayer ? _wild : _active;
+    if (attacker.fainted || defender.fainted) return;
+    final dmg = computeDamage(attacker: attacker, defender: defender, rng: widget.rng);
+
+    setState(() {
+      _busy = true;
+      _attackerIsPlayer = byPlayer;
+      _effectName = _effectFor(attacker.species.type);
+      _add('${attacker.species.name} greift an!');
+    });
+    await _attack.forward(from: 0);
+    if (!mounted) return;
+
+    setState(() => _effectVisible = true);
+    await _effect.forward(from: 0);
+    if (!mounted) return;
+
+    setState(() {
+      _effectVisible = false;
+      defender.currentHp = max(0, defender.currentHp - dmg);
+      _add('${defender.species.name} verliert $dmg KP.');
+    });
+    await _hit.forward(from: 0);
+    if (!mounted) return;
+    setState(() => _busy = false);
   }
 
-  void _wildStrike() {
-    final dmg = computeDamage(attacker: _wild, defender: _active, rng: widget.rng);
-    _active.currentHp = max(0, _active.currentHp - dmg);
-    _add('${_wild.species.name} verursacht $dmg Schaden.');
-  }
-
-  /// Prüft nach jeder Aktion, ob gewonnen, gewechselt oder verloren wurde.
+  /// Nach jeder Aktion prüfen, ob gewonnen, gewechselt oder verloren wurde.
   void _afterTurn() {
     if (_wild.fainted) {
       _win();
@@ -81,56 +138,67 @@ class _BattleScreenState extends State<BattleScreen> {
     if (leveled) _add('${_active.species.name} steigt auf Level ${_active.level}!');
   }
 
-  void _attack() {
-    if (_over) return;
+  Future<void> _attackTurn() async {
+    if (_busy || _over) return;
+    if (_active.speed >= _wild.speed) {
+      await _strike(byPlayer: true);
+      if (!_wild.fainted && !_active.fainted) await _strike(byPlayer: false);
+    } else {
+      await _strike(byPlayer: false);
+      if (!_active.fainted && !_wild.fainted) await _strike(byPlayer: true);
+    }
+    if (!mounted) return;
+    setState(_afterTurn);
+  }
+
+  void _useBait() {
+    if (_busy || _over || _baitActive || widget.player.bait <= 0) return;
     setState(() {
-      if (_active.speed >= _wild.speed) {
-        _playerStrike();
-        if (!_wild.fainted) _wildStrike();
-      } else {
-        _wildStrike();
-        if (!_active.fainted) _playerStrike();
-      }
-      _afterTurn();
+      widget.player.bait--;
+      _baitActive = true;
+      _add('Ein Köder liegt bereit. Das nächste Netz fängt besser!');
     });
   }
 
-  void _throwNet({required bool great}) {
-    if (_over) return;
+  Future<void> _throwNet({required bool great}) async {
+    if (_busy || _over) return;
     final stock = great ? widget.player.greatNets : widget.player.nets;
     if (stock <= 0) {
       setState(() => _add(great ? 'Keine Großnetze mehr!' : 'Keine Netze mehr!'));
       return;
     }
     setState(() {
+      _busy = true;
       if (great) {
         widget.player.greatNets--;
       } else {
         widget.player.nets--;
       }
-      final chance = catchChance(
-        rarity: _wild.species.rarity,
-        currentHp: _wild.currentHp,
-        maxHp: _wild.maxHp,
-        netFactor: (great ? 1.6 : 1.0) * (_baitActive ? 1.35 : 1.0),
-      );
-      _baitActive = false;
-      if (widget.rng.nextDouble() < chance) {
-        _catchWild();
-        return;
-      }
-      _add('${_wild.species.name} hat sich aus dem Netz befreit!');
-      _wildStrike();
-      _afterTurn();
     });
-  }
+    await _shake.forward(from: 0);
+    if (!mounted) return;
 
-  void _useBait() {
-    if (_over || _baitActive || widget.player.bait <= 0) return;
+    final chance = catchChance(
+      rarity: _wild.species.rarity,
+      currentHp: _wild.currentHp,
+      maxHp: _wild.maxHp,
+      netFactor: (great ? 1.6 : 1.0) * (_baitActive ? 1.35 : 1.0),
+    );
+    _baitActive = false;
+
+    if (widget.rng.nextDouble() < chance) {
+      setState(() {
+        _busy = false;
+        _catchWild();
+      });
+      return;
+    }
+    setState(() => _add('${_wild.species.name} hat sich aus dem Netz befreit!'));
+    await _strike(byPlayer: false);
+    if (!mounted) return;
     setState(() {
-      widget.player.bait--;
-      _baitActive = true;
-      _add('Ein Köder liegt bereit. Das nächste Netz fängt besser!');
+      _busy = false;
+      _afterTurn();
     });
   }
 
@@ -145,119 +213,283 @@ class _BattleScreenState extends State<BattleScreen> {
     _add('${_wild.species.name} wurde gefangen!');
   }
 
-  void _flee() {
-    if (_over) return;
-    setState(() {
-      final chance = fleeChance(playerSpeed: _active.speed, wildSpeed: _wild.speed);
-      if (widget.rng.nextDouble() < chance) {
+  Future<void> _flee() async {
+    if (_busy || _over) return;
+    final chance = fleeChance(playerSpeed: _active.speed, wildSpeed: _wild.speed);
+    if (widget.rng.nextDouble() < chance) {
+      setState(() {
         _outcome = BattleOutcome.fled;
         _add('Flucht gelungen!');
-        return;
-      }
-      _add('Flucht fehlgeschlagen!');
-      _wildStrike();
-      _afterTurn();
-    });
+      });
+      return;
+    }
+    setState(() => _add('Flucht fehlgeschlagen!'));
+    await _strike(byPlayer: false);
+    if (!mounted) return;
+    setState(_afterTurn);
   }
 
   @override
   Widget build(BuildContext context) {
-    final p = widget.player;
-    final recentLog = _log.reversed.take(5).toList();
-
     return Scaffold(
       appBar: AppBar(title: const Text('Begegnung')),
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            children: [
-              _CreatureCard(creature: _wild, label: 'Wild'),
-              const SizedBox(height: 12),
-              _CreatureCard(creature: _active, label: 'Dein Tier'),
-              const SizedBox(height: 12),
-              Expanded(
-                child: Container(
-                  width: double.infinity,
-                  padding: const EdgeInsets.all(12),
-                  decoration: BoxDecoration(
-                    color: Theme.of(context).colorScheme.surfaceContainerHighest,
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: ListView(
-                    children: [for (final line in recentLog) Padding(
-                          padding: const EdgeInsets.only(bottom: 4),
-                          child: Text(line),
-                        )],
-                  ),
-                ),
-              ),
-              const SizedBox(height: 12),
-              if (_over)
-                SizedBox(
-                  width: double.infinity,
-                  child: FilledButton(
-                    onPressed: () => Navigator.pop(context, _outcome),
-                    child: const Text('Weiter'),
-                  ),
-                )
-              else
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  alignment: WrapAlignment.center,
-                  children: [
-                    FilledButton(onPressed: _attack, child: const Text('Angriff')),
-                    FilledButton.tonal(
-                      onPressed: p.nets > 0 ? () => _throwNet(great: false) : null,
-                      child: Text('Netz (${p.nets})'),
-                    ),
-                    FilledButton.tonal(
-                      onPressed: p.greatNets > 0 ? () => _throwNet(great: true) : null,
-                      child: Text('Großnetz (${p.greatNets})'),
-                    ),
-                    FilledButton.tonal(
-                      onPressed: p.bait > 0 && !_baitActive ? _useBait : null,
-                      child: Text('Köder (${p.bait})'),
-                    ),
-                    OutlinedButton(onPressed: _flee, child: const Text('Flucht')),
-                  ],
-                ),
-            ],
-          ),
+        child: Column(
+          children: [
+            Expanded(flex: 5, child: _arena()),
+            Expanded(flex: 3, child: _controls()),
+          ],
         ),
       ),
     );
   }
-}
 
-class _CreatureCard extends StatelessWidget {
-  final Creature creature;
-  final String label;
-
-  const _CreatureCard({required this.creature, required this.label});
-
-  @override
-  Widget build(BuildContext context) {
-    final stars = List.generate(creature.species.rarity, (_) => '★').join();
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(12),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+  Widget _arena() {
+    return LayoutBuilder(
+      builder: (context, box) {
+        final w = box.maxWidth;
+        final h = box.maxHeight;
+        final enemy = Offset(w * 0.70, h * 0.36);
+        final ally = Offset(w * 0.30, h * 0.70);
+        return Stack(
           children: [
-            Center(child: AnimalSprite(animal: creature.species, size: 64)),
-            Text(
-              '$label · ${creature.species.emoji} ${creature.species.name} · Lv ${creature.level}',
-              style: const TextStyle(fontWeight: FontWeight.bold),
+            Positioned.fill(
+              child: DecoratedBox(
+                decoration: const BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [Color(0xFF9BD8F5), Color(0xFFB7E38C), Color(0xFF6DBF4F)],
+                    stops: [0, 0.5, 1],
+                  ),
+                ),
+              ),
             ),
-            Text('${animalTypeLabel(creature.species.type)} · $stars'),
-            const SizedBox(height: 6),
-            LinearProgressIndicator(value: creature.currentHp / creature.maxHp),
-            const SizedBox(height: 4),
-            Text('${creature.currentHp} / ${creature.maxHp} KP'),
+            _ground(enemy, w * 0.42, h * 0.10),
+            _ground(ally, w * 0.48, h * 0.12),
+            _placed(enemy, _sprite(_wild, front: true)),
+            _placed(ally, _sprite(_active, front: false)),
+            _overlay(enemy, ally),
+            Positioned(left: 8, top: 8, child: _infoCard(_wild)),
+            Positioned(right: 8, bottom: 8, child: _infoCard(_active)),
           ],
+        );
+      },
+    );
+  }
+
+  Widget _ground(Offset center, double width, double height) {
+    return Positioned(
+      left: center.dx - width / 2,
+      top: center.dy + _spriteBox / 2 - height / 2,
+      width: width,
+      height: height,
+      child: const DecoratedBox(
+        decoration: BoxDecoration(
+          color: Color(0x33305A20),
+          shape: BoxShape.circle,
         ),
+      ),
+    );
+  }
+
+  Widget _placed(Offset center, Widget child) {
+    return Positioned(
+      left: center.dx - _spriteBox / 2,
+      top: center.dy - _spriteBox / 2,
+      width: _spriteBox,
+      height: _spriteBox,
+      child: child,
+    );
+  }
+
+  /// Gegner von vorne (front), eigenes Tier von hinten (back).
+  Widget _sprite(Creature c, {required bool front}) {
+    final mine = !front;
+    final folder = front ? 'front' : 'back';
+    return AnimatedBuilder(
+      animation: Listenable.merge([_attack, _hit, _shake]),
+      builder: (context, _) {
+        final isAttacker = _attack.isAnimating && mine == _attackerIsPlayer;
+        final isDefender = _hit.isAnimating && mine != _attackerIsPlayer;
+
+        // Vorstoß zum Gegner und Wackeln beim Fangversuch
+        var dx = 0.0;
+        if (isAttacker) dx = (front ? -1 : 1) * 18 * sin(_attack.value * pi);
+        if (front && _shake.isAnimating) dx += sin(_shake.value * pi * 6) * 10;
+
+        final flicker = isDefender && ((_hit.value * 6).floor()).isEven;
+        final opacity = flicker ? 0.35 : 1.0;
+
+        final Widget image;
+        if (isAttacker) {
+          final frame = min(5, (_attack.value * 6).floor());
+          image = StripFrame(
+            asset: 'assets/kampf/$folder/${c.species.id}_angriff.png',
+            frameW: 80,
+            frameH: 80,
+            frames: 6,
+            frame: frame,
+            scale: _spriteBox / 80,
+          );
+        } else {
+          image = Image.asset(
+            'assets/kampf/$folder/${c.species.id}.png',
+            width: _spriteBox,
+            height: _spriteBox,
+            filterQuality: FilterQuality.none,
+            errorBuilder: (context, error, stack) => Center(
+              child: Text(c.species.emoji, style: const TextStyle(fontSize: 72)),
+            ),
+          );
+        }
+        return Transform.translate(
+          offset: Offset(dx, 0),
+          child: Opacity(opacity: opacity, child: image),
+        );
+      },
+    );
+  }
+
+  /// Projektil oder Kratzer und der Trefferblitz.
+  Widget _overlay(Offset enemy, Offset ally) {
+    return Positioned.fill(
+      child: IgnorePointer(
+        child: AnimatedBuilder(
+          animation: Listenable.merge([_effect, _hit]),
+          builder: (context, _) {
+            final attackerPos = _attackerIsPlayer ? ally : enemy;
+            final defenderPos = _attackerIsPlayer ? enemy : ally;
+            final children = <Widget>[];
+
+            if (_effectVisible) {
+              final spit = _effectName == 'spucken';
+              final pos = spit
+                  ? Offset.lerp(attackerPos, defenderPos, Curves.easeIn.transform(_effect.value))!
+                  : defenderPos;
+              children.add(Positioned(
+                left: pos.dx - 48,
+                top: pos.dy - 48,
+                width: 96,
+                height: 96,
+                child: StripFrame(
+                  asset: 'assets/kampf/effekte/$_effectName.png',
+                  frameW: 64,
+                  frameH: 64,
+                  frames: 6,
+                  frame: min(5, (_effect.value * 6).floor()),
+                  scale: 1.5,
+                ),
+              ));
+            }
+            if (_hit.isAnimating) {
+              children.add(Positioned(
+                left: defenderPos.dx - 48,
+                top: defenderPos.dy - 48,
+                width: 96,
+                height: 96,
+                child: StripFrame(
+                  asset: 'assets/kampf/effekte/treffer.png',
+                  frameW: 64,
+                  frameH: 64,
+                  frames: 6,
+                  frame: min(5, (_hit.value * 6).floor()),
+                  scale: 1.5,
+                ),
+              ));
+            }
+            return Stack(children: children);
+          },
+        ),
+      ),
+    );
+  }
+
+  Widget _infoCard(Creature c) {
+    return Container(
+      width: 170,
+      padding: const EdgeInsets.all(8),
+      decoration: BoxDecoration(
+        color: Colors.white.withValues(alpha: 0.9),
+        borderRadius: BorderRadius.circular(10),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            '${c.species.name} · Lv ${c.level}',
+            style: const TextStyle(fontWeight: FontWeight.bold),
+          ),
+          const SizedBox(height: 4),
+          LinearProgressIndicator(value: c.currentHp / c.maxHp),
+          const SizedBox(height: 2),
+          Text('${c.currentHp} / ${c.maxHp} KP'),
+        ],
+      ),
+    );
+  }
+
+  Widget _controls() {
+    final p = widget.player;
+    final idle = !_busy && !_over;
+    final lines = _log.length > 4 ? _log.sublist(_log.length - 4) : _log;
+    return Padding(
+      padding: const EdgeInsets.all(12),
+      child: Column(
+        children: [
+          Expanded(
+            child: Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(10),
+              decoration: BoxDecoration(
+                color: Theme.of(context).colorScheme.surfaceContainerHighest,
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [for (final line in lines) Text(line)],
+              ),
+            ),
+          ),
+          const SizedBox(height: 10),
+          if (_over)
+            SizedBox(
+              width: double.infinity,
+              child: FilledButton(
+                onPressed: () => Navigator.pop(context, _outcome),
+                child: const Text('Weiter'),
+              ),
+            )
+          else
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              alignment: WrapAlignment.center,
+              children: [
+                FilledButton(
+                  onPressed: idle ? _attackTurn : null,
+                  child: const Text('Angriff'),
+                ),
+                FilledButton.tonal(
+                  onPressed: idle && p.nets > 0 ? () => _throwNet(great: false) : null,
+                  child: Text('Netz (${p.nets})'),
+                ),
+                FilledButton.tonal(
+                  onPressed: idle && p.greatNets > 0 ? () => _throwNet(great: true) : null,
+                  child: Text('Großnetz (${p.greatNets})'),
+                ),
+                FilledButton.tonal(
+                  onPressed: idle && p.bait > 0 && !_baitActive ? _useBait : null,
+                  child: Text('Köder (${p.bait})'),
+                ),
+                OutlinedButton(
+                  onPressed: idle ? _flee : null,
+                  child: const Text('Flucht'),
+                ),
+              ],
+            ),
+        ],
       ),
     );
   }

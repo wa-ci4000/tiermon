@@ -1,9 +1,14 @@
 import 'package:flutter/material.dart';
 
 import 'data/game_data.dart';
+import 'render/tile_assets.dart';
 import 'screens/overworld_screen.dart';
 
-void main() => runApp(const TiermonApp());
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await TileAssets.load();
+  runApp(const TiermonApp());
+}
 
 class TiermonApp extends StatelessWidget {
   const TiermonApp({super.key});

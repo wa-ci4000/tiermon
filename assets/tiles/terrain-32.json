@@ -1,0 +1,78 @@
+{
+  "tileSize": 32,
+  "atlas": "terrain-32.png",
+  "tiles": {
+    "gras": {
+      "x": 0,
+      "y": 0,
+      "width": 32,
+      "height": 32,
+      "layer": "boden",
+      "blocked": false,
+      "interaction": null
+    },
+    "hohes_gras": {
+      "x": 32,
+      "y": 0,
+      "width": 32,
+      "height": 32,
+      "layer": "boden",
+      "blocked": false,
+      "interaction": null
+    },
+    "weg": {
+      "x": 64,
+      "y": 0,
+      "width": 32,
+      "height": 32,
+      "layer": "boden",
+      "blocked": false,
+      "interaction": null
+    },
+    "zaun": {
+      "x": 96,
+      "y": 0,
+      "width": 32,
+      "height": 32,
+      "layer": "objekt",
+      "blocked": true,
+      "interaction": null
+    },
+    "wasser": {
+      "x": 128,
+      "y": 0,
+      "width": 32,
+      "height": 32,
+      "layer": "boden",
+      "blocked": true,
+      "interaction": null
+    },
+    "felsen": {
+      "x": 160,
+      "y": 0,
+      "width": 32,
+      "height": 32,
+      "layer": "objekt",
+      "blocked": true,
+      "interaction": null
+    },
+    "baum": {
+      "x": 192,
+      "y": 0,
+      "width": 32,
+      "height": 32,
+      "layer": "objekt",
+      "blocked": true,
+      "interaction": null
+    },
+    "hoehle": {
+      "x": 224,
+      "y": 0,
+      "width": 32,
+      "height": 32,
+      "layer": "objekt",
+      "blocked": false,
+      "interaction": "szene_wechseln"
+    }
+  }
+}

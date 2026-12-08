@@ -5,6 +5,7 @@ import '../game/city.dart';
 import '../game/player_state.dart';
 import '../widgets/animal_sprite.dart';
 import '../game/shop.dart';
+import '../render/tile_assets.dart';
 import '../widgets/dpad.dart';
 
 const double kCityTile = 32;
@@ -436,7 +437,7 @@ class _CityScreenState extends State<CityScreen> with TickerProviderStateMixin {
   }
 }
 
-/// Zeichnet die Bodenkacheln. Gebäude, Personen und Animationen liegen darüber.
+/// Zeichnet die Bodenkacheln mit dem Atlas. Innenräume nutzen eigene Farben.
 class CityPainter extends CustomPainter {
   final CityMap city;
 
@@ -444,59 +445,53 @@ class CityPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final paint = Paint();
+    final paint = Paint()..filterQuality = FilterQuality.none;
     for (var y = 0; y < city.height; y++) {
       for (var x = 0; x < city.width; x++) {
         final tile = city.tileAt(x, y);
-        final rect = Rect.fromLTWH(x * kCityTile, y * kCityTile, kCityTile, kCityTile);
-        final Color base;
+        final dst = Rect.fromLTWH(x * kCityTile, y * kCityTile, kCityTile, kCityTile);
         switch (tile) {
+          case CityTile.floor:
+            canvas.drawRect(dst, Paint()..color = const Color(0xFFD9B48F));
+          case CityTile.wall:
+            canvas.drawRect(dst, Paint()..color = const Color(0xFF5A4636));
+          case CityTile.furniture:
+            canvas.drawRect(dst, Paint()..color = const Color(0xFFB0875A));
+            canvas.drawRect(
+              dst.deflate(3),
+              Paint()
+                ..style = PaintingStyle.stroke
+                ..strokeWidth = 2
+                ..color = const Color(0xFF5A3A22),
+            );
           case CityTile.water:
-            base = const Color(0xFF3B8ED0);
+            drawAtlasTile(canvas, 'wasser', dst, paint);
           case CityTile.road:
+          case CityTile.plaza:
           case CityTile.entrance:
           case CityTile.exit:
-            base = const Color(0xFFE3CC8E);
-          case CityTile.plaza:
-            base = const Color(0xFFD9D3C4);
-          case CityTile.floor:
-            base = const Color(0xFFD9B48F);
-          case CityTile.wall:
-            base = const Color(0xFF5A4636);
-          case CityTile.furniture:
-            base = const Color(0xFFB0875A);
-          default:
-            base = const Color(0xFF7CC162);
+            drawAtlasTile(canvas, 'weg', dst, paint);
+          case CityTile.tree:
+            drawAtlasTile(canvas, 'gras', dst, paint);
+            drawAtlasTile(canvas, 'baum', dst, paint);
+          case CityTile.station:
+            drawAtlasTile(canvas, 'gras', dst, paint);
+            drawAtlasTile(canvas, 'zaun', dst, paint);
+          case CityTile.grass:
+          case CityTile.building:
+            drawAtlasTile(canvas, 'gras', dst, paint);
         }
-        paint.color = base;
-        canvas.drawRect(rect, paint);
-
-        if (tile == CityTile.tree) {
-          paint.color = const Color(0xFF6B4226);
-          canvas.drawRect(Rect.fromCenter(center: rect.center + const Offset(0, 8), width: 4, height: 8), paint);
-          paint.color = const Color(0xFF2D5E2A);
-          canvas.drawCircle(rect.center - const Offset(0, 3), kCityTile * 0.42, paint);
-        } else if (tile == CityTile.entrance) {
-          paint.color = const Color(0xFF6B4226);
-          canvas.drawRect(Rect.fromCenter(center: rect.center, width: 12, height: 14), paint);
-        } else if (tile == CityTile.exit) {
-          paint.color = Colors.white;
-          canvas.drawRect(Rect.fromCenter(center: rect.center, width: 14, height: 6), paint);
-        } else if (tile == CityTile.furniture) {
-          paint.style = PaintingStyle.stroke;
-          paint.strokeWidth = 2;
-          paint.color = const Color(0xFF5A3A22);
-          canvas.drawRect(rect.deflate(3), paint);
-          paint.style = PaintingStyle.fill;
-        } else if (tile == CityTile.station) {
-          // Umzäunte Tierstation
-          final fence = rect.deflate(3);
-          paint
-            ..style = PaintingStyle.stroke
-            ..strokeWidth = 3
-            ..color = const Color(0xFF6B4226);
-          canvas.drawRect(fence, paint);
-          paint.style = PaintingStyle.fill;
+        if (tile == CityTile.exit) {
+          canvas.drawRect(
+            Rect.fromCenter(center: dst.center, width: 14, height: 6),
+            Paint()..color = Colors.white,
+          );
+        }
+        if (tile == CityTile.entrance) {
+          canvas.drawRect(
+            Rect.fromCenter(center: dst.center, width: 12, height: 14),
+            Paint()..color = const Color(0xFF6B4226),
+          );
         }
       }
     }

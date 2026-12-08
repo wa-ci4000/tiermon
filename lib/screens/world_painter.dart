@@ -1,9 +1,11 @@
 import 'dart:math';
+import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 
 import '../game/player_state.dart';
 import '../game/world.dart';
+import '../render/tile_assets.dart';
 
 /// Zeichnet nur den sichtbaren Ausschnitt der Karte und folgt dem Spieler.
 class WorldPainter extends CustomPainter {
@@ -11,14 +13,15 @@ class WorldPainter extends CustomPainter {
 
   final World world;
   final PlayerState player;
-  final Paint _paint = Paint();
+  final Paint _paint = Paint()..filterQuality = FilterQuality.none;
 
   WorldPainter({required this.world, required this.player});
 
   @override
   void paint(Canvas canvas, Size size) {
-    final mapW = World.width * tileSize;
-    final mapH = World.height * tileSize;
+    final assets = TileAssets.instance;
+    final mapW = world.width * tileSize;
+    final mapH = world.height * tileSize;
     final camX = size.width / 2 - (player.x + 0.5) * tileSize;
     final camY = size.height / 2 - (player.y + 0.5) * tileSize;
     final double ox = mapW <= size.width
@@ -34,92 +37,77 @@ class WorldPainter extends CustomPainter {
     canvas.translate(ox, oy);
 
     final x0 = max(0, (-ox / tileSize).floor());
-    final x1 = min(World.width - 1, ((-ox + size.width) / tileSize).ceil());
+    final x1 = min(world.width - 1, ((-ox + size.width) / tileSize).ceil());
     final y0 = max(0, (-oy / tileSize).floor());
-    final y1 = min(World.height - 1, ((-oy + size.height) / tileSize).ceil());
+    final y1 = min(world.height - 1, ((-oy + size.height) / tileSize).ceil());
 
     for (var y = y0; y <= y1; y++) {
       for (var x = x0; x <= x1; x++) {
         _drawTile(canvas, x, y, world.tileAt(x, y));
       }
     }
-    _drawLabels(canvas, x0, x1, y0, y1);
+    _drawTowns(canvas, assets, x0, x1, y0, y1);
     _drawPlayer(canvas);
 
     canvas.restore();
   }
 
-  void _fill(Canvas canvas, Rect rect, Color color) {
-    _paint
-      ..style = PaintingStyle.fill
-      ..color = color;
-    canvas.drawRect(rect, _paint);
-  }
-
   void _drawTile(Canvas canvas, int x, int y, Tile tile) {
-    final rect = Rect.fromLTWH(x * tileSize, y * tileSize, tileSize, tileSize);
-    final variant = (x * 7 + y * 13) % 5;
-
+    final dst = Rect.fromLTWH(x * tileSize, y * tileSize, tileSize, tileSize);
     switch (tile) {
-      case Tile.sea:
-        _fill(canvas, rect, const Color(0xFF2B6CB0));
-      case Tile.water:
-        _fill(canvas, rect, const Color(0xFF4FA3E0));
-        _paint
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 2
-          ..color = const Color(0xFF9ED2F5);
-        canvas.drawLine(rect.topLeft + const Offset(6, 12), rect.topLeft + const Offset(26, 12), _paint);
-        canvas.drawLine(rect.topLeft + const Offset(10, 24), rect.topLeft + const Offset(22, 24), _paint);
       case Tile.grass:
-        _fill(canvas, rect, variant == 0 ? const Color(0xFF86C96E) : const Color(0xFF7CC162));
+        drawAtlasTile(canvas, 'gras', dst, _paint);
       case Tile.tall:
-        _fill(canvas, rect, const Color(0xFF3F8F3F));
-        _paint
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 2
-          ..color = const Color(0xFF6DBE5E);
-        for (final dx in [8.0, 16.0, 24.0]) {
-          canvas.drawLine(rect.topLeft + Offset(dx, 22), rect.topLeft + Offset(dx - 3, 12), _paint);
-        }
+        drawAtlasTile(canvas, 'hohes_gras', dst, _paint);
       case Tile.path:
-        _fill(canvas, rect, const Color(0xFFE6CF94));
-      case Tile.tree:
-        _fill(canvas, rect, const Color(0xFF86C96E));
-        _fill(canvas, Rect.fromLTWH(rect.left + 14, rect.top + 20, 4, 10), const Color(0xFF6B4226));
-        _paint
-          ..style = PaintingStyle.fill
-          ..color = const Color(0xFF2D5E2A);
-        canvas.drawCircle(rect.center - const Offset(0, 4), tileSize * 0.42, _paint);
-      case Tile.wall:
-        _fill(canvas, rect, const Color(0xFFF3E6C8));
-      case Tile.roof:
-        _fill(canvas, rect, const Color(0xFFB4533A));
-      case Tile.door:
-        _fill(canvas, rect, const Color(0xFF6B4226));
-        _fill(canvas, Rect.fromLTWH(rect.left + 12, rect.top + 12, 8, 20), const Color(0xFF3B2414));
       case Tile.plaza:
-        _fill(canvas, rect, const Color(0xFFD8D2C2));
+        drawAtlasTile(canvas, 'weg', dst, _paint);
+      case Tile.water:
+        drawAtlasTile(canvas, 'wasser', dst, _paint);
+      case Tile.sea:
+        drawAtlasTile(canvas, 'wasser', dst, _paint);
+        canvas.drawRect(dst, Paint()..color = const Color(0x552B4A80));
+      case Tile.tree:
+        drawAtlasTile(canvas, 'gras', dst, _paint);
+        drawAtlasTile(canvas, 'baum', dst, _paint);
+      case Tile.rock:
+        drawAtlasTile(canvas, 'gras', dst, _paint);
+        drawAtlasTile(canvas, 'felsen', dst, _paint);
+      case Tile.cave:
+        drawAtlasTile(canvas, 'gras', dst, _paint);
+        drawAtlasTile(canvas, 'hoehle', dst, _paint);
+      case Tile.building:
+      case Tile.door:
+        drawAtlasTile(canvas, 'gras', dst, _paint);
     }
   }
 
-  void _drawLabels(Canvas canvas, int x0, int x1, int y0, int y1) {
+  /// Gebäude als Pixelgrafik über den Stadtplätzen, dazu der Stadtname.
+  void _drawTowns(Canvas canvas, TileAssets assets, int x0, int x1, int y0, int y1) {
     for (final town in world.towns) {
-      if (town.cx < x0 - 6 || town.cx > x1 + 6 || town.cy < y0 - 6 || town.cy > y1 + 6) continue;
+      if (town.cx < x0 - 8 || town.cx > x1 + 8 || town.cy < y0 - 8 || town.cy > y1 + 8) continue;
+      _drawBuilding(canvas, assets.sprites['tierarztpraxis']!, (town.cx - 4) * tileSize, (town.cy - 4) * tileSize);
+      _drawBuilding(canvas, assets.sprites['baeckerei']!, (town.cx + 2) * tileSize, (town.cy - 4) * tileSize);
+
       final tp = TextPainter(
         text: TextSpan(
           text: town.country.name,
           style: const TextStyle(
             color: Colors.white,
-            fontSize: 11,
+            fontSize: 12,
             fontWeight: FontWeight.bold,
             shadows: [Shadow(blurRadius: 3, color: Colors.black)],
           ),
         ),
         textDirection: TextDirection.ltr,
       )..layout();
-      tp.paint(canvas, Offset((town.cx - 5) * tileSize, (town.cy - 5.5) * tileSize));
+      tp.paint(canvas, Offset((town.cx - 5) * tileSize, (town.cy - 6) * tileSize));
     }
+  }
+
+  void _drawBuilding(Canvas canvas, ui.Image sprite, double left, double top) {
+    final src = Rect.fromLTWH(0, 0, sprite.width.toDouble(), sprite.height.toDouble());
+    canvas.drawImageRect(sprite, src, Rect.fromLTWH(left, top, 3 * tileSize, 3 * tileSize), _paint);
   }
 
   void _drawPlayer(Canvas canvas) {

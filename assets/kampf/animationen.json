@@ -1,0 +1,32 @@
+{
+  "idle": {
+    "width": 64,
+    "height": 64
+  },
+  "angriff": {
+    "width": 80,
+    "height": 80,
+    "frames": 6,
+    "frameMs": [
+      90,
+      75,
+      65,
+      75,
+      85,
+      100
+    ],
+    "impactFrame": 2,
+    "indexBase": 0,
+    "loop": false
+  },
+  "effekte": {
+    "width": 64,
+    "height": 64,
+    "frames": 6,
+    "frameMs": 65,
+    "loop": false,
+    "spucken": "in Richtung Ziel spiegeln und entlang der Projektilbahn bewegen",
+    "kratzen": "am Ziel platzieren",
+    "treffer": "am Trefferpunkt platzieren"
+  }
+}
