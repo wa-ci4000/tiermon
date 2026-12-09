@@ -1,0 +1,199 @@
+{
+  "attacken": [
+    {
+      "id": "kratzen",
+      "name": "Kratzen",
+      "gattung": "saeugetier",
+      "power": 35,
+      "accuracy": 95,
+      "effect": "keiner",
+      "effectValue": 0,
+      "anim": "kratzen",
+      "beschreibung": "Krallen streifen den Gegner."
+    },
+    {
+      "id": "biss",
+      "name": "Biss",
+      "gattung": "saeugetier",
+      "power": 50,
+      "accuracy": 90,
+      "effect": "keiner",
+      "effectValue": 0,
+      "anim": "kratzen",
+      "beschreibung": "Kräftiger Biss mit den Zähnen."
+    },
+    {
+      "id": "nagen",
+      "name": "Nagen",
+      "gattung": "saeugetier",
+      "power": 30,
+      "accuracy": 95,
+      "effect": "keiner",
+      "effectValue": 0,
+      "anim": "kratzen",
+      "beschreibung": "Scharfe Nagezähne schaben am Gegner."
+    },
+    {
+      "id": "schrei",
+      "name": "Schreien",
+      "gattung": "saeugetier",
+      "power": 0,
+      "accuracy": 100,
+      "effect": "angriff_senken",
+      "effectValue": 1,
+      "anim": "keine",
+      "beschreibung": "Lautes Brüllen schüchtert den Gegner ein. Sein Angriff sinkt."
+    },
+    {
+      "id": "fluchtsprung",
+      "name": "Fluchtsprung",
+      "gattung": "saeugetier",
+      "power": 0,
+      "accuracy": 100,
+      "effect": "tempo_erhoehen",
+      "effectValue": 1,
+      "anim": "keine",
+      "beschreibung": "Sprung in Deckung oder auf einen Baum. Das eigene Tempo steigt."
+    },
+    {
+      "id": "schnabelhieb",
+      "name": "Schnabelhieb",
+      "gattung": "vogel",
+      "power": 40,
+      "accuracy": 95,
+      "effect": "keiner",
+      "effectValue": 0,
+      "anim": "kratzen",
+      "beschreibung": "Ein schneller Hieb mit dem Schnabel."
+    },
+    {
+      "id": "fluegelschlag",
+      "name": "Flügelschlag",
+      "gattung": "vogel",
+      "power": 45,
+      "accuracy": 90,
+      "effect": "keiner",
+      "effectValue": 0,
+      "anim": "kratzen",
+      "beschreibung": "Kräftige Flügel wirbeln den Gegner durcheinander."
+    },
+    {
+      "id": "sturzflug",
+      "name": "Sturzflug",
+      "gattung": "vogel",
+      "power": 65,
+      "accuracy": 85,
+      "effect": "keiner",
+      "effectValue": 0,
+      "anim": "kratzen",
+      "beschreibung": "Aus der Höhe stürzt das Tier mit voller Wucht herab."
+    },
+    {
+      "id": "warnruf",
+      "name": "Warnruf",
+      "gattung": "vogel",
+      "power": 0,
+      "accuracy": 100,
+      "effect": "angriff_senken",
+      "effectValue": 1,
+      "anim": "keine",
+      "beschreibung": "Ein schrilles Warnen verunsichert den Gegner."
+    },
+    {
+      "id": "stich",
+      "name": "Stich",
+      "gattung": "insekt",
+      "power": 35,
+      "accuracy": 95,
+      "effect": "keiner",
+      "effectValue": 0,
+      "anim": "kratzen",
+      "beschreibung": "Ein Stich mit Stachel oder Stechrüssel."
+    },
+    {
+      "id": "schwarmangriff",
+      "name": "Schwarmangriff",
+      "gattung": "insekt",
+      "power": 50,
+      "accuracy": 90,
+      "effect": "keiner",
+      "effectValue": 0,
+      "anim": "kratzen",
+      "beschreibung": "Viele Tiere gleichzeitig greifen an."
+    },
+    {
+      "id": "schwanzschlag",
+      "name": "Schwanzschlag",
+      "gattung": "reptil",
+      "power": 45,
+      "accuracy": 90,
+      "effect": "keiner",
+      "effectValue": 0,
+      "anim": "kratzen",
+      "beschreibung": "Ein harter Schlag mit dem Schwanz."
+    },
+    {
+      "id": "zischen",
+      "name": "Zischen",
+      "gattung": "reptil",
+      "power": 0,
+      "accuracy": 100,
+      "effect": "verteidigung_senken",
+      "effectValue": 1,
+      "anim": "keine",
+      "beschreibung": "Drohendes Zischen. Die Verteidigung des Gegners sinkt."
+    },
+    {
+      "id": "giftbiss",
+      "name": "Giftbiss",
+      "gattung": "reptil",
+      "power": 55,
+      "accuracy": 85,
+      "effect": "keiner",
+      "effectValue": 0,
+      "anim": "kratzen",
+      "beschreibung": "Biss mit Giftzähnen."
+    },
+    {
+      "id": "spucken",
+      "name": "Wasserstrahl",
+      "gattung": "wassertier",
+      "power": 40,
+      "accuracy": 95,
+      "effect": "keiner",
+      "effectValue": 0,
+      "anim": "spucken",
+      "beschreibung": "Ein Strahl Wasser trifft den Gegner."
+    },
+    {
+      "id": "flossenschlag",
+      "name": "Flossenschlag",
+      "gattung": "wassertier",
+      "power": 35,
+      "accuracy": 95,
+      "effect": "keiner",
+      "effectValue": 0,
+      "anim": "kratzen",
+      "beschreibung": "Kräftige Flossen peitschen durchs Wasser."
+    },
+    {
+      "id": "tintenwolke",
+      "name": "Tintenwolke",
+      "gattung": "wassertier",
+      "power": 0,
+      "accuracy": 100,
+      "effect": "angriff_senken",
+      "effectValue": 1,
+      "anim": "spucken",
+      "beschreibung": "Dunkle Tinte nimmt dem Gegner die Sicht. Sein Angriff sinkt."
+    }
+  ],
+  "gattungen": [
+    "saeugetier",
+    "vogel",
+    "insekt",
+    "reptil",
+    "wassertier"
+  ],
+  "hinweis": "Gattungen bilden einen Fünferkreis: Jede Gattung ist gegen die zwei folgenden stark (×1,5) und gegen die zwei vorhergehenden schwach (×0,67)."
+}

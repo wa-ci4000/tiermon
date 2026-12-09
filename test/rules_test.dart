@@ -44,10 +44,16 @@ void main() {
     expect(pickWildAnimal(pool: const [], rng: Random(1)), isNull);
   });
 
-  test('Typ-Effektivität', () {
-    expect(typeMultiplier(AnimalType.wasser, AnimalType.land), 1.5);
-    expect(typeMultiplier(AnimalType.land, AnimalType.wasser), 0.67);
-    expect(typeMultiplier(AnimalType.land, AnimalType.land), 1.0);
+  test('Gattungen: stark und schwach im Fünferkreis', () {
+    expect(gattungMultiplier('saeugetier', 'vogel'), 1.5);
+    expect(gattungMultiplier('vogel', 'saeugetier'), 0.67);
+    expect(gattungMultiplier('saeugetier', 'saeugetier'), 1.0);
+    for (final a in gattungReihe) {
+      for (final b in gattungReihe) {
+        if (a == b) continue;
+        expect(gattungMultiplier(a, b) * gattungMultiplier(b, a) < 1.0, isTrue, reason: '$a/$b');
+      }
+    }
   });
 
   test('Fangchance bleibt in den Grenzen', () {

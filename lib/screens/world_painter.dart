@@ -17,9 +17,19 @@ class WorldPainter extends CustomPainter {
   /// Gezeichnete Position der Figur in Kacheln (Feldmitte) und Wipp-Höhe.
   final Offset playerPos;
   final double bob;
+  /// Angelpunkt auf dem Wasser (Kacheln) und Wellenphase, nur beim Angeln gesetzt.
+  final Offset? bobber;
+  final double bobT;
   final Paint _paint = Paint()..filterQuality = FilterQuality.none;
 
-  WorldPainter({required this.world, required this.player, required this.playerPos, this.bob = 0});
+  WorldPainter({
+    required this.world,
+    required this.player,
+    required this.playerPos,
+    this.bob = 0,
+    this.bobber,
+    this.bobT = 0,
+  });
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -52,6 +62,7 @@ class WorldPainter extends CustomPainter {
     }
     _drawTowns(canvas, assets, x0, x1, y0, y1);
     _drawPlayer(canvas, assets);
+    _drawRod(canvas);
 
     canvas.restore();
   }
@@ -90,6 +101,7 @@ class WorldPainter extends CustomPainter {
           canvas,
           terrainName(
             prefix: 'meer',
+            fill: 'meer_wasser',
             same: (dx, dy) => _tileOrNull(x + dx, y + dy) == Tile.sea,
             hash: h,
           ),
@@ -101,6 +113,7 @@ class WorldPainter extends CustomPainter {
           canvas,
           terrainName(
             prefix: 'binnenwasser',
+            fill: 'binnenwasser_mitte',
             same: (dx, dy) => _tileOrNull(x + dx, y + dy) == Tile.water,
             hash: h,
           ),
@@ -176,6 +189,32 @@ class WorldPainter extends CustomPainter {
       dst,
       _paint,
     );
+  }
+
+  /// Angel in der Hand und Schwimmer auf dem Wasser.
+  void _drawRod(Canvas canvas) {
+    final b = bobber;
+    if (b == null) return;
+    final hand = Offset((playerPos.dx + 0.35) * tileSize, (playerPos.dy - 0.1) * tileSize);
+    final tip = Offset(hand.dx + 12, hand.dy - 26);
+    final float = Offset(b.dx * tileSize, (b.dy + sin(bobT * pi * 2) * 0.08) * tileSize);
+    canvas.drawLine(
+      hand,
+      tip,
+      Paint()
+        ..color = const Color(0xFF6B4226)
+        ..strokeWidth = 3
+        ..strokeCap = StrokeCap.round,
+    );
+    canvas.drawLine(
+      tip,
+      float,
+      Paint()
+        ..color = const Color(0xCCFFFFFF)
+        ..strokeWidth = 1,
+    );
+    canvas.drawCircle(float, 4, Paint()..color = const Color(0xFFE53935));
+    canvas.drawCircle(float + const Offset(0, 2), 3, Paint()..color = Colors.white);
   }
 
   @override

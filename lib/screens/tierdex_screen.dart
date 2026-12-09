@@ -150,6 +150,12 @@ class TierdexDetail extends StatelessWidget {
             Text(animal.name, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
             const SizedBox(height: 8),
             Text('Typ: ${animalTypeLabel(animal.type)}'),
+            Text('Gattung: ${gattungLabels[animal.gattung] ?? animal.gattung}'),
+            Text('Talent: ${talentLabels[animal.talent] ?? animal.talent} (Stufe ${animal.talentStufe})'),
+            const SizedBox(height: 8),
+            const Text('Attacken:', style: TextStyle(fontWeight: FontWeight.bold)),
+            for (final e in animal.learnset)
+              Text('Lv ${e.level}: ${data.attacks[e.attackId]?.name ?? e.attackId}'),
             Text('Seltenheit: $stars'),
             const SizedBox(height: 8),
             Text('KP ${animal.stats.hp} · Angriff ${animal.stats.atk} · Verteidigung ${animal.stats.def} · Tempo ${animal.stats.spd}'),

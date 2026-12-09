@@ -2,27 +2,34 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 
+import '../audio/audio.dart';
+import '../data/game_data.dart';
 import '../data/models.dart';
 import '../game/player_state.dart';
 import '../game/rules.dart';
-import '../audio/audio.dart';
 import '../render/strip_painter.dart';
 import '../render/tile_assets.dart';
 import '../widgets/strip_frame.dart';
 
 enum BattleOutcome { won, caught, fled, lost }
 
-/// Anzeigegröße der Kampf-Sprites (64 × 64 Quelle, ganzzahlig auf 128 skaliert).
+/// Anzeigegröße der Kampf-Sprites (64 × 64 Quelle, auf 128 skaliert).
 const double _spriteBox = 128;
 
-/// Rundenbasierter Kampf mit Animation. Das eigene Tier steht unten links von hinten,
-/// das wilde Tier oben rechts von vorne.
+/// Rundenbasierter Kampf mit Attacken, Gattungen und Animation.
 class BattleScreen extends StatefulWidget {
   final PlayerState player;
+  final GameData data;
   final Creature wild;
   final Random rng;
 
-  const BattleScreen({super.key, required this.player, required this.wild, required this.rng});
+  const BattleScreen({
+    super.key,
+    required this.player,
+    required this.data,
+    required this.wild,
+    required this.rng,
+  });
 
   @override
   State<BattleScreen> createState() => _BattleScreenState();
@@ -34,24 +41,14 @@ class _BattleScreenState extends State<BattleScreen> with TickerProviderStateMix
   BattleOutcome? _outcome;
   bool _baitActive = false;
   bool _busy = false;
+  bool _moveMenu = false;
 
   bool _attackerIsPlayer = true;
-  String _effectName = 'kratzen';
+  String _animName = 'kratzen';
   bool _effectVisible = false;
   bool _netVisible = false;
   bool _baitVisible = false;
 
-  // Netzwurf: 12 Frames à 70 ms. Köder: 8 Frames à 55 ms.
-  late final AnimationController _net = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 840),
-  );
-  late final AnimationController _bait = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 440),
-  );
-
-  // Angriff: 490 ms laut kampf/animationen.json. Effekt und Treffer je 390 ms (6 Frames à 65 ms).
   late final AnimationController _attack = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 490),
@@ -68,15 +65,27 @@ class _BattleScreenState extends State<BattleScreen> with TickerProviderStateMix
     vsync: this,
     duration: const Duration(milliseconds: 700),
   );
+  late final AnimationController _net = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 840),
+  );
+  late final AnimationController _bait = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 440),
+  );
 
   Creature get _wild => widget.wild;
 
   bool get _over => _outcome != null;
 
+  List<Attack> get _myMoves => _active.moves(widget.data.attacks);
+
   @override
   void initState() {
     super.initState();
     _active = widget.player.party.firstWhere((c) => !c.fainted);
+    _active.resetStages();
+    _wild.resetStages();
     widget.player.seen.add(_wild.species.id);
     Audio.instance.setScene('kampf');
     _log.add('Ein wildes ${_wild.species.name} (Lv ${_wild.level}) erscheint!');
@@ -95,39 +104,98 @@ class _BattleScreenState extends State<BattleScreen> with TickerProviderStateMix
 
   void _add(String line) => _log.add(line);
 
-  /// Landtiere kratzen, Wasser- und Lufttiere spucken.
-  String _effectFor(AnimalType type) => type == AnimalType.land ? 'kratzen' : 'spucken';
+  /// Stufenänderung von Angriff, Verteidigung oder Tempo.
+  String _applyStage(Creature target, String effect, int value) {
+    final delta = effect.endsWith('erhoehen') ? value : -value;
+    final name = target.species.name;
+    switch (effect) {
+      case 'angriff_senken':
+        target.atkStage = (target.atkStage + delta).clamp(-3, 3).toInt();
+        return '$name: Angriff ${delta > 0 ? 'steigt' : 'sinkt'}.';
+      case 'verteidigung_senken':
+        target.defStage = (target.defStage + delta).clamp(-3, 3).toInt();
+        return '$name: Verteidigung ${delta > 0 ? 'steigt' : 'sinkt'}.';
+      case 'tempo_erhoehen':
+        target.spdStage = (target.spdStage + delta).clamp(-3, 3).toInt();
+        return '$name: Tempo ${delta > 0 ? 'steigt' : 'sinkt'}.';
+      default:
+        return '';
+    }
+  }
 
-  /// Ein Angriff mit Animation: Ausholen und Vorstoß, dann Effekt, Treffer, Schaden.
-  Future<void> _strike({required bool byPlayer}) async {
+  /// Eine Attacke mit Animation. Schaden oder Statuseffekt werden nach dem Treffer angewendet.
+  Future<void> _strike({required bool byPlayer, required Attack move}) async {
     final attacker = byPlayer ? _active : _wild;
     final defender = byPlayer ? _wild : _active;
     if (attacker.fainted || defender.fainted) return;
-    final dmg = computeDamage(attacker: attacker, defender: defender, rng: widget.rng);
+
+    final result = move.isStatus
+        ? const DamageResult(hit: true, damage: 0, crit: false, effectiveness: 1)
+        : computeDamage(attacker: attacker, defender: defender, move: move, rng: widget.rng);
 
     setState(() {
       _busy = true;
       _attackerIsPlayer = byPlayer;
-      _effectName = _effectFor(attacker.species.type);
-      _add('${attacker.species.name} greift an!');
+      _animName = move.anim;
+      _add('${attacker.species.name} setzt ${move.name} ein!');
     });
-    Audio.instance.attack(attacker.species.id);
+    if (!move.isStatus) {
+      Audio.instance.attack(attacker.species.id);
+    } else {
+      Audio.instance.sfx('menue');
+    }
     await _attack.forward(from: 0);
     if (!mounted) return;
 
-    setState(() => _effectVisible = true);
-    await _effect.forward(from: 0);
-    if (!mounted) return;
+    final showEffect = move.anim != 'keine' && result.hit;
+    if (showEffect) {
+      setState(() => _effectVisible = true);
+      await _effect.forward(from: 0);
+      if (!mounted) return;
+    }
 
-    Audio.instance.sfx('treffer');
     setState(() {
       _effectVisible = false;
-      defender.currentHp = max(0, defender.currentHp - dmg);
-      _add('${defender.species.name} verliert $dmg KP.');
+      if (!result.hit) {
+        _add('${attacker.species.name} verfehlt!');
+        return;
+      }
+      if (move.isStatus) {
+        final text = _applyStage(move.effect == 'tempo_erhoehen' ? attacker : defender, move.effect, move.effectValue);
+        if (text.isNotEmpty) _add(text);
+        return;
+      }
+      defender.currentHp = max(0, defender.currentHp - result.damage);
+      _add('${defender.species.name} verliert ${result.damage} KP.');
+      if (result.crit) _add('Kritischer Treffer!');
+      final eff = effektivitaetText(result.effectiveness);
+      if (eff.isNotEmpty) _add(eff);
     });
-    await _hit.forward(from: 0);
-    if (!mounted) return;
+    if (result.hit && !move.isStatus) {
+      Audio.instance.sfx('treffer');
+      await _hit.forward(from: 0);
+      if (!mounted) return;
+    }
     setState(() => _busy = false);
+  }
+
+  /// Gegner wählt zufällig eine seiner Attacken.
+  Attack _wildMove() {
+    final moves = _wild.moves(widget.data.attacks);
+    if (moves.isEmpty) {
+      return Attack(
+        id: 'kratzen',
+        name: 'Kratzen',
+        gattung: _wild.species.gattung,
+        power: 35,
+        accuracy: 95,
+        effect: 'keiner',
+        effectValue: 0,
+        anim: 'kratzen',
+        beschreibung: '',
+      );
+    }
+    return moves[widget.rng.nextInt(moves.length)];
   }
 
   /// Nach jeder Aktion prüfen, ob gewonnen, gewechselt oder verloren wurde.
@@ -145,6 +213,8 @@ class _BattleScreenState extends State<BattleScreen> with TickerProviderStateMix
         return;
       }
       _active = next.first;
+      _active.resetStages();
+      _moveMenu = false;
       _add('Los, ${_active.species.name}!');
     }
   }
@@ -156,17 +226,28 @@ class _BattleScreenState extends State<BattleScreen> with TickerProviderStateMix
     final leveled = _active.gainXp(xpGain);
     widget.player.coins += coins;
     _add('Gewonnen! +$xpGain EP, +$coins Münzen.');
-    if (leveled) _add('${_active.species.name} steigt auf Level ${_active.level}!');
+    if (leveled) {
+      _add('${_active.species.name} steigt auf Level ${_active.level}!');
+      final newMoves = _active.species.learnset.where((e) => e.level == _active.level);
+      for (final e in newMoves) {
+        final name = widget.data.attacks[e.attackId]?.name;
+        if (name != null) _add('${_active.species.name} lernt $name!');
+      }
+    }
   }
 
-  Future<void> _attackTurn() async {
+  /// Angriff des Spielers: erst die Attacke wählen, dann die Runde.
+  Future<void> _attackTurn(Attack move) async {
     if (_busy || _over) return;
-    if (_active.speed >= _wild.speed) {
-      await _strike(byPlayer: true);
-      if (!_wild.fainted && !_active.fainted) await _strike(byPlayer: false);
+    setState(() => _moveMenu = false);
+    final wildMove = _wildMove();
+    final playerFirst = effectiveSpeed(_active) >= effectiveSpeed(_wild);
+    if (playerFirst) {
+      await _strike(byPlayer: true, move: move);
+      if (!_wild.fainted && !_active.fainted) await _strike(byPlayer: false, move: wildMove);
     } else {
-      await _strike(byPlayer: false);
-      if (!_active.fainted && !_wild.fainted) await _strike(byPlayer: true);
+      await _strike(byPlayer: false, move: wildMove);
+      if (!_active.fainted && !_wild.fainted) await _strike(byPlayer: true, move: move);
     }
     if (!mounted) return;
     setState(_afterTurn);
@@ -197,6 +278,7 @@ class _BattleScreenState extends State<BattleScreen> with TickerProviderStateMix
     }
     setState(() {
       _busy = true;
+      _moveMenu = false;
       if (great) {
         widget.player.greatNets--;
       } else {
@@ -225,7 +307,7 @@ class _BattleScreenState extends State<BattleScreen> with TickerProviderStateMix
       return;
     }
     setState(() => _add('${_wild.species.name} hat sich aus dem Netz befreit!'));
-    await _strike(byPlayer: false);
+    await _strike(byPlayer: false, move: _wildMove());
     if (!mounted) return;
     setState(() {
       _busy = false;
@@ -246,7 +328,7 @@ class _BattleScreenState extends State<BattleScreen> with TickerProviderStateMix
 
   Future<void> _flee() async {
     if (_busy || _over) return;
-    final chance = fleeChance(playerSpeed: _active.speed, wildSpeed: _wild.speed);
+    final chance = fleeChance(playerSpeed: effectiveSpeed(_active), wildSpeed: effectiveSpeed(_wild));
     if (widget.rng.nextDouble() < chance) {
       setState(() {
         _outcome = BattleOutcome.fled;
@@ -255,7 +337,7 @@ class _BattleScreenState extends State<BattleScreen> with TickerProviderStateMix
       return;
     }
     setState(() => _add('Flucht fehlgeschlagen!'));
-    await _strike(byPlayer: false);
+    await _strike(byPlayer: false, move: _wildMove());
     if (!mounted) return;
     setState(_afterTurn);
   }
@@ -316,10 +398,7 @@ class _BattleScreenState extends State<BattleScreen> with TickerProviderStateMix
       width: width,
       height: height,
       child: const DecoratedBox(
-        decoration: BoxDecoration(
-          color: Color(0x33305A20),
-          shape: BoxShape.circle,
-        ),
+        decoration: BoxDecoration(color: Color(0x33305A20), shape: BoxShape.circle),
       ),
     );
   }
@@ -344,7 +423,6 @@ class _BattleScreenState extends State<BattleScreen> with TickerProviderStateMix
         final isAttacker = _attack.isAnimating && mine == _attackerIsPlayer;
         final isDefender = _hit.isAnimating && mine != _attackerIsPlayer;
 
-        // Vorstoß zum Gegner und Wackeln beim Fangversuch
         var dx = 0.0;
         if (isAttacker) dx = (front ? -1 : 1) * 18 * sin(_attack.value * pi);
         if (front && _shake.isAnimating) dx += sin(_shake.value * pi * 6) * 10;
@@ -382,7 +460,7 @@ class _BattleScreenState extends State<BattleScreen> with TickerProviderStateMix
     );
   }
 
-  /// Projektil oder Kratzer, Trefferblitz, Netzwurf und Köder-Effekt.
+  /// Effekte: Kratzen, Spucken, Treffer, Netzwurf und Köder.
   Widget _overlay(Offset enemy, Offset ally) {
     return Positioned.fill(
       child: IgnorePointer(
@@ -394,50 +472,39 @@ class _BattleScreenState extends State<BattleScreen> with TickerProviderStateMix
             final children = <Widget>[];
 
             if (_effectVisible) {
-              final spit = _effectName == 'spucken';
+              final spit = _animName == 'spucken';
               final pos = spit
                   ? Offset.lerp(attackerPos, defenderPos, Curves.easeIn.transform(_effect.value))!
                   : defenderPos;
-              children.add(Positioned(
-                left: pos.dx - 48,
-                top: pos.dy - 48,
-                width: 96,
-                height: 96,
-                child: StripFrame(
-                  asset: 'assets/kampf/effekte/$_effectName.png',
-                  frameW: 64,
-                  frameH: 64,
-                  frames: 6,
-                  frame: min(5, (_effect.value * 6).floor()),
-                  scale: 1.5,
-                ),
+              children.add(_stripAt(
+                pos,
+                'effekte',
+                _animName == 'spucken' ? 'assets/kampf/effekte/spucken.png' : 'assets/kampf/effekte/kratzen.png',
+                64,
+                64,
+                min(5, (_effect.value * 6).floor()),
+                96,
               ));
             }
             if (_hit.isAnimating) {
-              children.add(Positioned(
-                left: defenderPos.dx - 48,
-                top: defenderPos.dy - 48,
-                width: 96,
-                height: 96,
-                child: StripFrame(
-                  asset: 'assets/kampf/effekte/treffer.png',
-                  frameW: 64,
-                  frameH: 64,
-                  frames: 6,
-                  frame: min(5, (_hit.value * 6).floor()),
-                  scale: 1.5,
-                ),
+              children.add(_stripAt(
+                defenderPos,
+                'treffer',
+                'assets/kampf/effekte/treffer.png',
+                64,
+                64,
+                min(5, (_hit.value * 6).floor()),
+                96,
               ));
             }
             if (_netVisible) {
-              // Flug (Frames 0–4) vom eigenen Tier zum Gegner, danach Öffnen und Landen am Gegner.
               final frame = min(11, (_net.value * 12).floor());
               final pos = frame <= 4 ? Offset.lerp(ally, enemy, frame / 4)! : enemy;
-              children.add(_stripAt(pos, 'netzwurf', 96, 96, frame, 96));
+              children.add(_stripAt(pos, 'netzwurf', 'netzwurf', 96, 96, frame, 96));
             }
             if (_baitVisible) {
               final frame = min(7, (_bait.value * 8).floor());
-              children.add(_stripAt(ally, 'koeder', 64, 64, frame, 80));
+              children.add(_stripAt(ally, 'koeder', 'koeder', 64, 64, frame, 80));
             }
             return Stack(children: children);
           },
@@ -446,15 +513,23 @@ class _BattleScreenState extends State<BattleScreen> with TickerProviderStateMix
     );
   }
 
-  Widget _stripAt(Offset pos, String name, int frameW, int frameH, int frame, double size) {
+  Widget _stripAt(Offset pos, String key, String asset, int frameW, int frameH, int frame, double size) {
+    final image = key == 'netzwurf' || key == 'koeder' ? TileAssets.instance.strip(key) : null;
     return Positioned(
       left: pos.dx - size / 2,
       top: pos.dy - size / 2,
       width: size,
       height: size,
-      child: CustomPaint(
-        painter: StripPainter(TileAssets.instance.strip(name), frameW, frameH, frame),
-      ),
+      child: image != null
+          ? CustomPaint(painter: StripPainter(image, frameW, frameH, frame))
+          : StripFrame(
+              asset: asset,
+              frameW: frameW,
+              frameH: frameH,
+              frames: 6,
+              frame: frame,
+              scale: size / frameW,
+            ),
     );
   }
 
@@ -473,6 +548,7 @@ class _BattleScreenState extends State<BattleScreen> with TickerProviderStateMix
             '${c.species.name} · Lv ${c.level}',
             style: const TextStyle(fontWeight: FontWeight.bold),
           ),
+          Text(gattungLabels[c.species.gattung] ?? '', style: const TextStyle(fontSize: 12)),
           const SizedBox(height: 4),
           LinearProgressIndicator(value: c.currentHp / c.maxHp),
           const SizedBox(height: 2),
@@ -514,6 +590,23 @@ class _BattleScreenState extends State<BattleScreen> with TickerProviderStateMix
                 child: const Text('Weiter'),
               ),
             )
+          else if (_moveMenu)
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              alignment: WrapAlignment.center,
+              children: [
+                for (final m in _myMoves)
+                  FilledButton(
+                    onPressed: idle ? () => _attackTurn(m) : null,
+                    child: Text('${m.name}${m.isStatus ? '' : ' · ${m.power}'}'),
+                  ),
+                OutlinedButton(
+                  onPressed: () => setState(() => _moveMenu = false),
+                  child: const Text('Zurück'),
+                ),
+              ],
+            )
           else
             Wrap(
               spacing: 8,
@@ -521,8 +614,8 @@ class _BattleScreenState extends State<BattleScreen> with TickerProviderStateMix
               alignment: WrapAlignment.center,
               children: [
                 FilledButton(
-                  onPressed: idle ? _attackTurn : null,
-                  child: const Text('Angriff'),
+                  onPressed: idle ? () => setState(() => _moveMenu = true) : null,
+                  child: const Text('Attacke'),
                 ),
                 FilledButton.tonal(
                   onPressed: idle && p.nets > 0 ? () => _throwNet(great: false) : null,

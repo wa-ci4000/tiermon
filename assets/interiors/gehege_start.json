@@ -1,0 +1,27 @@
+{
+  "id": "gehege_start",
+  "name": "Gehege",
+  "country": "DE",
+  "width": 12,
+  "height": 9,
+  "spawn": {"x": 6, "y": 7},
+  "tileset": "innenraum",
+  "legend": {"f": "Boden", "w": "Wand", "k": "Möbel", "E": "Ausgang"},
+  "rows": [
+    "wwwwwwwwwwww",
+    "wffffffffffw",
+    "wffffffffffw",
+    "wffffffffffw",
+    "wffffffffffw",
+    "wffffffffffw",
+    "wffffffffffw",
+    "wffffffffffw",
+    "wwwwwwEwwwww"
+  ],
+  "buildings": [],
+  "npcs": [
+    {"id": "igel", "name": "Igel", "role": "starter", "emoji": "", "x": 3, "y": 2},
+    {"id": "rotfuchs", "name": "Rotfuchs", "role": "starter", "emoji": "", "x": 8, "y": 3},
+    {"id": "eichhoernchen", "name": "Eichhörnchen", "role": "starter", "emoji": "", "x": 5, "y": 5}
+  ]
+}

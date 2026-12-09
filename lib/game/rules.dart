@@ -5,17 +5,30 @@ import '../data/models.dart';
 /// Chance, mit der auf Gras pro Schritt eine Begegnung stattfindet.
 const double tallGrassEncounterChance = 0.12;
 
-const Map<AnimalType, AnimalType> _strongAgainst = {
-  AnimalType.wasser: AnimalType.land,
-  AnimalType.land: AnimalType.luft,
-  AnimalType.luft: AnimalType.wasser,
-};
+/// Die Gattungen bilden einen Fünferkreis. Jede ist gegen die zwei folgenden stark
+/// und gegen die zwei vorhergehenden schwach.
+const List<String> gattungReihe = ['saeugetier', 'vogel', 'insekt', 'reptil', 'wassertier'];
 
-double typeMultiplier(AnimalType attacker, AnimalType defender) {
-  if (attacker == defender) return 1.0;
-  if (_strongAgainst[attacker] == defender) return 1.5;
-  if (_strongAgainst[defender] == attacker) return 0.67;
-  return 1.0;
+/// Wirkung einer Gattung auf eine andere: 1,5 stark, 0,67 schwach, sonst 1.
+double gattungMultiplier(String angreifer, String ziel) {
+  final a = gattungReihe.indexOf(angreifer);
+  final z = gattungReihe.indexOf(ziel);
+  if (a < 0 || z < 0 || a == z) return 1.0;
+  final d = (z - a + 5) % 5;
+  return (d == 1 || d == 2) ? 1.5 : 0.67;
+}
+
+/// Kurzer Hinweis zur Wirkung, leer bei normalem Treffer.
+String effektivitaetText(double multiplier) {
+  if (multiplier > 1.2) return 'Sehr effektiv!';
+  if (multiplier < 0.8) return 'Nicht sehr effektiv.';
+  return '';
+}
+
+/// Kampfstufen: -3 bis +3, wie in Tierspielen üblich.
+double stageMultiplier(int stage) {
+  final s = stage.clamp(-3, 3).toInt();
+  return s >= 0 ? (2 + s) / 2 : 2 / (2 - s);
 }
 
 /// Seltene Tiere erscheinen seltener.
@@ -42,11 +55,51 @@ Animal? pickWildAnimal({required List<Animal> pool, required Random rng}) {
   return pool.last;
 }
 
-int computeDamage({required Creature attacker, required Creature defender, required Random rng}) {
-  final base = ((2 * attacker.level / 5 + 2) * 40 * attacker.attack / max(1, defender.defense)) / 50 + 2;
+/// Ergebnis eines Angriffs mit Schaden.
+class DamageResult {
+  final bool hit;
+  final int damage;
+  final bool crit;
+  final double effectiveness;
+
+  const DamageResult({
+    required this.hit,
+    required this.damage,
+    required this.crit,
+    required this.effectiveness,
+  });
+}
+
+/// Schaden einer Attacke. Gattung, Kampfstufen, Talent und Glück fließen ein.
+DamageResult computeDamage({
+  required Creature attacker,
+  required Creature defender,
+  required Attack move,
+  required Random rng,
+}) {
+  if (rng.nextInt(100) >= move.accuracy) {
+    return const DamageResult(hit: false, damage: 0, crit: false, effectiveness: 1);
+  }
+  final atk = attacker.attack *
+      stageMultiplier(attacker.atkStage) *
+      (attacker.species.talent == 'angriff' ? attacker.talentBonus : 1);
+  final def = defender.defense *
+      stageMultiplier(defender.defStage) *
+      (defender.species.talent == 'verteidigung' ? defender.talentBonus : 1);
+  final base = ((2 * attacker.level / 5 + 2) * move.power * atk / max(1.0, def)) / 50 + 2;
+  final eff = gattungMultiplier(move.gattung, defender.species.gattung);
+  final critChance = 0.06 +
+      (attacker.species.talent == 'glueck' ? 0.04 * attacker.species.talentStufe : 0.0);
+  final crit = rng.nextDouble() < critChance;
   final random = 0.85 + rng.nextDouble() * 0.15;
-  final multiplier = typeMultiplier(attacker.species.type, defender.species.type);
-  return max(1, (base * multiplier * random).floor());
+  final damage = max(1, (base * eff * (crit ? 1.5 : 1.0) * random).floor());
+  return DamageResult(hit: true, damage: damage, crit: crit, effectiveness: eff);
+}
+
+/// Schneller Tiere greifen zuerst an. Tempo-Talent und Tempostufen zählen mit.
+double effectiveSpeed(Creature c) {
+  final talent = c.species.talent == 'tempo' ? c.talentBonus : 1.0;
+  return c.speed * stageMultiplier(c.spdStage) * talent;
 }
 
 double catchChance({
@@ -70,5 +123,5 @@ double catchChance({
   return (rarityBase * hpFactor * netFactor).clamp(0.05, 0.95).toDouble();
 }
 
-double fleeChance({required int playerSpeed, required int wildSpeed}) =>
-    (0.25 + 0.5 * playerSpeed / max(1, wildSpeed)).clamp(0.1, 0.95).toDouble();
+double fleeChance({required double playerSpeed, required double wildSpeed}) =>
+    (0.25 + 0.5 * playerSpeed / max(1.0, wildSpeed)).clamp(0.1, 0.95).toDouble();

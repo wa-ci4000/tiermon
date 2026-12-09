@@ -8,10 +8,11 @@ import 'models.dart';
 class GameData {
   final List<Country> countries;
   final List<Animal> animals;
+  final Map<String, Attack> attacks;
   final Map<String, Animal> _animalsById;
   final Map<String, Country> _countriesByCode;
 
-  GameData({required this.countries, required this.animals})
+  GameData({required this.countries, required this.animals, required this.attacks})
       : _animalsById = {for (final a in animals) a.id: a},
         _countriesByCode = {for (final c in countries) c.code: c};
 
@@ -20,9 +21,15 @@ class GameData {
         jsonDecode(await rootBundle.loadString('assets/data/countries.json')) as List<dynamic>;
     final animalsJson =
         jsonDecode(await rootBundle.loadString('assets/data/animals.json')) as List<dynamic>;
+    final attacksJson =
+        jsonDecode(await rootBundle.loadString('assets/data/attacken.json')) as Map<String, dynamic>;
+    final attackList = (attacksJson['attacken'] as List<dynamic>)
+        .map((e) => Attack.fromJson(e as Map<String, dynamic>))
+        .toList();
     return GameData(
       countries: countriesJson.map((e) => Country.fromJson(e as Map<String, dynamic>)).toList(),
       animals: animalsJson.map((e) => Animal.fromJson(e as Map<String, dynamic>)).toList(),
+      attacks: {for (final a in attackList) a.id: a},
     );
   }
 

@@ -1,138 +1,3321 @@
 [
-  {"id": "grauwolf", "name": "Grauwolf", "emoji": "🐺", "type": "land", "rarity": 1, "stats": {"hp": 55, "atk": 60, "def": 45, "spd": 60},
-   "countries": ["PT","ES","FR","IT","DE","PL","CZ","SK","AT","CH","SI","HR","HU","RO","BG","GR","UA","BY","LT","LV","EE","SE","NO","FI","AL","RS"]},
-  {"id": "braunbaer", "name": "Braunbär", "emoji": "🐻", "type": "land", "rarity": 3, "stats": {"hp": 85, "atk": 80, "def": 60, "spd": 40},
-   "countries": ["SE","NO","FI","PL","SK","RO","BG","GR","HR","SI","AT","IT","ES","FR","UA","BY","LT","LV","EE","AL","RS"]},
-  {"id": "elch", "name": "Elch", "emoji": "🦌", "type": "land", "rarity": 2, "stats": {"hp": 80, "atk": 70, "def": 55, "spd": 45},
-   "countries": ["SE","NO","FI","EE","LV","LT","BY","PL"]},
-  {"id": "eurasischer_luchs", "name": "Eurasischer Luchs", "emoji": "🐱", "type": "land", "rarity": 2, "stats": {"hp": 65, "atk": 65, "def": 50, "spd": 60},
-   "countries": ["SE","NO","FI","DE","PL","CZ","SK","AT","CH","IT","SI","HR","FR","RO","BG","LV","EE","LT","BY","UA"]},
-  {"id": "pardelluchs", "name": "Pardelluchs", "emoji": "🐱", "type": "land", "rarity": 3, "stats": {"hp": 60, "atk": 70, "def": 45, "spd": 75},
-   "countries": ["ES","PT"]},
-  {"id": "vielfrass", "name": "Vielfraß", "emoji": "🦡", "type": "land", "rarity": 3, "stats": {"hp": 75, "atk": 70, "def": 60, "spd": 50},
-   "countries": ["SE","NO","FI"]},
-  {"id": "rentier", "name": "Rentier", "emoji": "🦌", "type": "land", "rarity": 2, "stats": {"hp": 70, "atk": 45, "def": 55, "spd": 55},
-   "countries": ["NO","SE","FI"]},
-  {"id": "polarfuchs", "name": "Polarfuchs", "emoji": "🦊", "type": "land", "rarity": 2, "stats": {"hp": 50, "atk": 50, "def": 40, "spd": 70},
-   "countries": ["IS","NO","SE","FI"]},
-  {"id": "rotfuchs", "name": "Rotfuchs", "emoji": "🦊", "type": "land", "rarity": 1, "stats": {"hp": 45, "atk": 45, "def": 35, "spd": 70},
-   "countries": ["IE","GB","PT","ES","FR","BE","NL","DE","DK","NO","SE","FI","PL","CZ","SK","AT","CH","IT","SI","HR","HU","RO","BG","GR","UA","BY","LT","LV","EE","RS","AL"]},
-  {"id": "rothirsch", "name": "Rothirsch", "emoji": "🦌", "type": "land", "rarity": 1, "stats": {"hp": 60, "atk": 50, "def": 50, "spd": 60},
-   "countries": ["IE","GB","PT","ES","FR","BE","NL","DE","DK","NO","SE","FI","PL","CZ","SK","AT","CH","IT","SI","HR","HU","RO","BG","GR","UA","BY","LT","LV","EE","RS","AL"]},
-  {"id": "wildschwein", "name": "Wildschwein", "emoji": "🐗", "type": "land", "rarity": 1, "stats": {"hp": 60, "atk": 60, "def": 50, "spd": 45},
-   "countries": ["GB","PT","ES","FR","BE","NL","DE","DK","SE","PL","CZ","SK","AT","CH","IT","SI","HR","HU","RO","BG","GR","UA","BY","LT","LV","EE","RS","AL"]},
-  {"id": "wildkatze", "name": "Wildkatze", "emoji": "🐱", "type": "land", "rarity": 2, "stats": {"hp": 55, "atk": 60, "def": 50, "spd": 65},
-   "countries": ["GB","PT","ES","FR","DE","PL","CZ","SK","AT","CH","IT","SI","HR","HU","RO","BG","GR","RS","AL"]},
-  {"id": "igel", "name": "Europäischer Igel", "emoji": "🦔", "type": "land", "rarity": 1, "stats": {"hp": 40, "atk": 30, "def": 50, "spd": 40},
-   "countries": ["GB","IE","PT","ES","FR","BE","NL","DE","DK","SE","PL","CZ","SK","AT","CH","IT","SI","HR","HU","RO","BG","GR","UA","BY","LT","LV","EE","RS","AL"]},
-  {"id": "eichhoernchen", "name": "Eichhörnchen", "emoji": "🐿️", "type": "land", "rarity": 1, "stats": {"hp": 40, "atk": 35, "def": 35, "spd": 80},
-   "countries": ["GB","IE","PT","ES","FR","BE","NL","DE","DK","NO","SE","FI","PL","CZ","SK","AT","CH","IT","SI","HR","HU","RO","BG","GR","UA","BY","LT","LV","EE","RS","AL"]},
-  {"id": "biber", "name": "Biber", "emoji": "🦫", "type": "land", "rarity": 2, "stats": {"hp": 60, "atk": 40, "def": 60, "spd": 40},
-   "countries": ["SE","NO","FI","PL","DE","FR","CZ","SK","AT","HU","RO","BG","UA","BY","LT","LV","EE"]},
-  {"id": "fischotter", "name": "Fischotter", "emoji": "🦦", "type": "wasser", "rarity": 2, "stats": {"hp": 55, "atk": 50, "def": 45, "spd": 65},
-   "countries": ["GB","IE","PT","ES","FR","BE","NL","DE","DK","NO","SE","FI","PL","CZ","SK","AT","CH","IT","SI","HR","HU","RO","BG","GR","UA","BY","LT","LV","EE","RS","AL"]},
-  {"id": "alpensteinbock", "name": "Alpensteinbock", "emoji": "🐐", "type": "land", "rarity": 3, "stats": {"hp": 75, "atk": 65, "def": 65, "spd": 55},
-   "countries": ["AT","CH","IT","FR","DE","SI"]},
-  {"id": "spanischer_steinbock", "name": "Spanischer Steinbock", "emoji": "🐐", "type": "land", "rarity": 3, "stats": {"hp": 75, "atk": 65, "def": 60, "spd": 60},
-   "countries": ["ES","PT"]},
-  {"id": "gaemse", "name": "Gämse", "emoji": "🐐", "type": "land", "rarity": 2, "stats": {"hp": 60, "atk": 50, "def": 55, "spd": 75},
-   "countries": ["AT","CH","IT","FR","DE","SI","HR","PL","SK","RO","BG","ES"]},
-  {"id": "alpenmurmeltier", "name": "Alpenmurmeltier", "emoji": "🐿️", "type": "land", "rarity": 2, "stats": {"hp": 50, "atk": 35, "def": 55, "spd": 45},
-   "countries": ["AT","CH","IT","FR","DE","SI","PL","SK"]},
-  {"id": "mufflon", "name": "Mufflon", "emoji": "🐏", "type": "land", "rarity": 3, "stats": {"hp": 70, "atk": 60, "def": 60, "spd": 60},
-   "countries": ["FR","IT"]},
-  {"id": "wisent", "name": "Wisent", "emoji": "🐃", "type": "land", "rarity": 3, "stats": {"hp": 90, "atk": 80, "def": 70, "spd": 40},
-   "countries": ["PL","BY","LT","RO"]},
-  {"id": "schneehase", "name": "Schneehase", "emoji": "🐇", "type": "land", "rarity": 1, "stats": {"hp": 45, "atk": 35, "def": 40, "spd": 70},
-   "countries": ["SE","NO","FI","AT","CH","IT","FR","SI"]},
-  {"id": "feldhase", "name": "Feldhase", "emoji": "🐇", "type": "land", "rarity": 1, "stats": {"hp": 45, "atk": 35, "def": 40, "spd": 70},
-   "countries": ["IE","GB","PT","ES","FR","BE","NL","DE","DK","SE","PL","CZ","SK","AT","CH","IT","SI","HR","HU","RO","BG","GR","UA","BY","LT","LV","EE","RS","AL"]},
-  {"id": "wildkaninchen", "name": "Wildkaninchen", "emoji": "🐇", "type": "land", "rarity": 1, "stats": {"hp": 40, "atk": 35, "def": 35, "spd": 75},
-   "countries": ["PT","ES","FR"]},
-  {"id": "dachs", "name": "Dachs", "emoji": "🦡", "type": "land", "rarity": 1, "stats": {"hp": 60, "atk": 50, "def": 55, "spd": 40},
-   "countries": ["GB","IE","PT","ES","FR","BE","NL","DE","DK","SE","PL","CZ","SK","AT","CH","IT","SI","HR","HU","RO","BG","UA","BY","LT","LV","RS","AL"]},
-  {"id": "europaeische_sumpfschildkroete", "name": "Europäische Sumpfschildkröte", "emoji": "🐢", "type": "land", "rarity": 3, "stats": {"hp": 70, "atk": 40, "def": 70, "spd": 30},
-   "countries": ["PT","ES","FR","IT","GR","HR","RO","BG","AL"]},
-  {"id": "smaragdeidechse", "name": "Smaragdeidechse", "emoji": "🦎", "type": "land", "rarity": 2, "stats": {"hp": 45, "atk": 45, "def": 45, "spd": 60},
-   "countries": ["FR","ES","PT","IT","CH","AT","DE","HR","SI","BG","RO","GR","RS","AL"]},
-  {"id": "mauereidechse", "name": "Mauereidechse", "emoji": "🦎", "type": "land", "rarity": 1, "stats": {"hp": 40, "atk": 40, "def": 40, "spd": 70},
-   "countries": ["FR","ES","PT","IT","CH","AT","DE","SI","HR","HU","SK","CZ","BG","RO","GR","RS","AL"]},
-  {"id": "kreuzotter", "name": "Kreuzotter", "emoji": "🐍", "type": "land", "rarity": 2, "stats": {"hp": 50, "atk": 65, "def": 40, "spd": 60},
-   "countries": ["SE","NO","FI","DE","PL","CZ","SK","AT","CH","IT","FR","GB","LT","LV","EE","BY","UA","RO","BG","RS"]},
-  {"id": "aspisviper", "name": "Aspisviper", "emoji": "🐍", "type": "land", "rarity": 3, "stats": {"hp": 55, "atk": 70, "def": 40, "spd": 60},
-   "countries": ["FR","IT","CH","AT","SI","HR","ES"]},
-  {"id": "feuersalamander", "name": "Feuersalamander", "emoji": "🦎", "type": "land", "rarity": 2, "stats": {"hp": 50, "atk": 50, "def": 50, "spd": 40},
-   "countries": ["DE","FR","CH","AT","IT","ES","PL","SI","HR","CZ","SK","RO","BG","RS"]},
-  {"id": "alpensalamander", "name": "Alpensalamander", "emoji": "🦎", "type": "land", "rarity": 3, "stats": {"hp": 50, "atk": 40, "def": 55, "spd": 35},
-   "countries": ["AT","CH","IT","FR","SI"]},
-  {"id": "teichfrosch", "name": "Teichfrosch", "emoji": "🐸", "type": "land", "rarity": 1, "stats": {"hp": 40, "atk": 30, "def": 35, "spd": 55},
-   "countries": ["PT","ES","FR","BE","NL","DE","DK","SE","FI","PL","CZ","SK","AT","CH","IT","SI","HR","HU","RO","BG","GR","UA","BY","LT","LV","EE","RS","AL"]},
-  {"id": "hirschkaefer", "name": "Hirschkäfer", "emoji": "🪲", "type": "land", "rarity": 2, "stats": {"hp": 40, "atk": 60, "def": 50, "spd": 45},
-   "countries": ["GB","FR","BE","NL","DE","DK","SE","PL","CZ","SK","AT","CH","IT","ES","PT","GR","HR","SI","HU","RO","BG","UA","BY","LT","LV","EE","RS","AL"]},
-  {"id": "maikaefer", "name": "Maikäfer", "emoji": "🪲", "type": "land", "rarity": 1, "stats": {"hp": 35, "atk": 35, "def": 35, "spd": 55},
-   "countries": ["IE","GB","PT","ES","FR","BE","NL","DE","DK","NO","SE","FI","PL","CZ","SK","AT","CH","IT","SI","HR","HU","RO","BG","GR","UA","BY","LT","LV","EE","RS","AL"]},
-  {"id": "apollofalter", "name": "Apollofalter", "emoji": "🦋", "type": "luft", "rarity": 3, "stats": {"hp": 40, "atk": 30, "def": 35, "spd": 80},
-   "countries": ["AT","CH","IT","FR","ES","DE","PL","SI","RO","BG","GR","UA","HR","SK","CZ","HU","RS","AL"]},
-  {"id": "honigbiene", "name": "Honigbiene", "emoji": "🐝", "type": "luft", "rarity": 1, "stats": {"hp": 35, "atk": 40, "def": 30, "spd": 80},
-   "countries": ["IE","GB","PT","ES","FR","BE","NL","DE","DK","NO","SE","FI","PL","CZ","SK","AT","CH","IT","SI","HR","HU","RO","BG","GR","UA","BY","LT","LV","EE","RS","AL"]},
-  {"id": "erdhummel", "name": "Erdhummel", "emoji": "🐝", "type": "luft", "rarity": 1, "stats": {"hp": 35, "atk": 35, "def": 30, "spd": 70},
-   "countries": ["IE","GB","PT","ES","FR","BE","NL","DE","DK","NO","SE","FI","PL","CZ","SK","AT","CH","IT","SI","HR","HU","RO","BG","GR","UA","BY","LT","LV","EE","RS","AL"]},
-  {"id": "grosser_tuemmler", "name": "Großer Tümmler", "emoji": "🐬", "type": "wasser", "rarity": 3, "stats": {"hp": 75, "atk": 60, "def": 50, "spd": 70},
-   "countries": ["PT","ES","FR","IT","GR","HR","GB","IE","AL"]},
-  {"id": "schweinswal", "name": "Schweinswal", "emoji": "🐬", "type": "wasser", "rarity": 2, "stats": {"hp": 60, "atk": 45, "def": 45, "spd": 70},
-   "countries": ["NO","SE","FI","DK","DE","NL","GB","IE","IS","FR","ES","PT","PL","LV","LT","EE"]},
-  {"id": "pottwal", "name": "Pottwal", "emoji": "🐋", "type": "wasser", "rarity": 3, "stats": {"hp": 95, "atk": 85, "def": 60, "spd": 40},
-   "countries": ["PT","ES","IT","GR","NO","IS","GB"]},
-  {"id": "buckelwal", "name": "Buckelwal", "emoji": "🐳", "type": "wasser", "rarity": 3, "stats": {"hp": 90, "atk": 75, "def": 55, "spd": 45},
-   "countries": ["NO","IS","GB","IE","PT","ES"]},
-  {"id": "schwertwal", "name": "Schwertwal", "emoji": "🐬", "type": "wasser", "rarity": 3, "stats": {"hp": 85, "atk": 85, "def": 55, "spd": 65},
-   "countries": ["NO","IS","GB"]},
-  {"id": "blauhai", "name": "Blauhai", "emoji": "🦈", "type": "wasser", "rarity": 2, "stats": {"hp": 70, "atk": 70, "def": 40, "spd": 60},
-   "countries": ["GB","IE","FR","ES","PT","IT","GR"]},
-  {"id": "seehund", "name": "Seehund", "emoji": "🦭", "type": "wasser", "rarity": 2, "stats": {"hp": 70, "atk": 50, "def": 60, "spd": 45},
-   "countries": ["NO","SE","FI","GB","IE","IS","DK","DE","NL","FR"]},
-  {"id": "kegelrobbe", "name": "Kegelrobbe", "emoji": "🦭", "type": "wasser", "rarity": 2, "stats": {"hp": 75, "atk": 55, "def": 65, "spd": 45},
-   "countries": ["NO","SE","FI","GB","IE","IS","DK","DE","NL","FR"]},
-  {"id": "moenchsrobbe", "name": "Mittelmeer-Mönchsrobbe", "emoji": "🦭", "type": "wasser", "rarity": 3, "stats": {"hp": 85, "atk": 60, "def": 70, "spd": 40},
-   "countries": ["GR"]},
-  {"id": "atlantischer_lachs", "name": "Atlantischer Lachs", "emoji": "🐟", "type": "wasser", "rarity": 2, "stats": {"hp": 60, "atk": 55, "def": 45, "spd": 55},
-   "countries": ["NO","SE","FI","IS","GB","IE","FR","ES","DE","DK","PL","LV","LT","EE"]},
-  {"id": "europaeischer_aal", "name": "Europäischer Aal", "emoji": "🐟", "type": "wasser", "rarity": 2, "stats": {"hp": 55, "atk": 50, "def": 40, "spd": 65},
-   "countries": ["GB","IE","PT","ES","FR","BE","NL","DE","DK","NO","SE","FI","PL","IT","GR","HR","SI","RS","AL"]},
-  {"id": "gemeiner_krake", "name": "Gemeiner Krake", "emoji": "🐙", "type": "wasser", "rarity": 3, "stats": {"hp": 70, "atk": 65, "def": 50, "spd": 60},
-   "countries": ["PT","ES","FR","IT","GR","HR","GB","IE","AL"]},
-  {"id": "gemeine_sepia", "name": "Gemeine Sepia", "emoji": "🦑", "type": "wasser", "rarity": 2, "stats": {"hp": 60, "atk": 55, "def": 50, "spd": 55},
-   "countries": ["PT","ES","FR","IT","GR","HR","GB","IE","AL"]},
-  {"id": "europaeischer_hummer", "name": "Europäischer Hummer", "emoji": "🦞", "type": "wasser", "rarity": 3, "stats": {"hp": 70, "atk": 60, "def": 70, "spd": 30},
-   "countries": ["NO","SE","DK","GB","IE","FR","ES"]},
-  {"id": "seeadler", "name": "Seeadler", "emoji": "🦅", "type": "luft", "rarity": 3, "stats": {"hp": 80, "atk": 75, "def": 60, "spd": 60},
-   "countries": ["NO","SE","FI","IS","DK","DE","PL","LT","LV","EE","BY","UA","RO","BG","GR"]},
-  {"id": "steinadler", "name": "Steinadler", "emoji": "🦅", "type": "luft", "rarity": 3, "stats": {"hp": 75, "atk": 80, "def": 55, "spd": 65},
-   "countries": ["NO","SE","FI","GB","DE","PL","CZ","SK","AT","CH","IT","FR","ES","PT","GR","BG","RO","SI","HR","AL","RS","UA","BY"]},
-  {"id": "kaiseradler", "name": "Kaiseradler", "emoji": "🦅", "type": "luft", "rarity": 3, "stats": {"hp": 80, "atk": 75, "def": 60, "spd": 60},
-   "countries": ["ES","PT","RO","HU","SK","GR","BG","UA","RS"]},
-  {"id": "uhu", "name": "Uhu", "emoji": "🦉", "type": "luft", "rarity": 2, "stats": {"hp": 65, "atk": 60, "def": 55, "spd": 60},
-   "countries": ["SE","NO","FI","DE","PL","FR","IT","ES","PT","GR","AT","CH","CZ","SK","HU","BG","RO","HR","SI","UA","BY","LV","LT","EE","RS","AL"]},
-  {"id": "auerhuhn", "name": "Auerhuhn", "emoji": "🐦", "type": "luft", "rarity": 3, "stats": {"hp": 70, "atk": 55, "def": 55, "spd": 45},
-   "countries": ["SE","NO","FI","DE","PL","AT","CH","IT","FR","SI","SK","CZ","RO","BY","UA","LV","LT","EE"]},
-  {"id": "birkhuhn", "name": "Birkhuhn", "emoji": "🐦", "type": "luft", "rarity": 2, "stats": {"hp": 60, "atk": 45, "def": 50, "spd": 60},
-   "countries": ["SE","NO","FI","DE","PL","AT","CH","IT","FR","SI","SK","CZ","GB","BY","LT","LV","EE","UA"]},
-  {"id": "alpenschneehuhn", "name": "Alpenschneehuhn", "emoji": "🐦", "type": "luft", "rarity": 2, "stats": {"hp": 55, "atk": 40, "def": 45, "spd": 55},
-   "countries": ["NO","SE","FI","IS","GB","AT","CH","IT","FR"]},
-  {"id": "weisstorch", "name": "Weißstorch", "emoji": "🐦", "type": "luft", "rarity": 1, "stats": {"hp": 60, "atk": 50, "def": 50, "spd": 55},
-   "countries": ["DE","PL","FR","ES","PT","IT","GR","HU","AT","CH","BE","NL","DK","SE","FI","BY","UA","RO","BG","CZ","SK","SI","HR","LT","LV","EE","RS","AL"]},
-  {"id": "eisvogel", "name": "Eisvogel", "emoji": "🐦", "type": "luft", "rarity": 1, "stats": {"hp": 45, "atk": 45, "def": 35, "spd": 80},
-   "countries": ["GB","IE","PT","ES","FR","BE","NL","DE","DK","NO","SE","FI","PL","CZ","SK","AT","CH","IT","SI","HR","HU","RO","BG","GR","UA","BY","LT","LV","EE","RS","AL"]},
-  {"id": "rosaflamingo", "name": "Rosaflamingo", "emoji": "🦩", "type": "luft", "rarity": 2, "stats": {"hp": 60, "atk": 45, "def": 45, "spd": 55},
-   "countries": ["ES","FR","IT","GR"]},
-  {"id": "papageitaucher", "name": "Papageientaucher", "emoji": "🐦", "type": "luft", "rarity": 3, "stats": {"hp": 55, "atk": 40, "def": 50, "spd": 55},
-   "countries": ["IS","GB","IE","NO"]},
-  {"id": "basstoelpel", "name": "Basstölpel", "emoji": "🐦", "type": "luft", "rarity": 2, "stats": {"hp": 60, "atk": 55, "def": 45, "spd": 65},
-   "countries": ["GB","IE","NO","IS","FR","DE","DK"]},
-  {"id": "wiedehopf", "name": "Wiedehopf", "emoji": "🐦", "type": "luft", "rarity": 1, "stats": {"hp": 45, "atk": 40, "def": 40, "spd": 60},
-   "countries": ["PT","ES","FR","IT","DE","AT","CH","GR","BG","RO","HR","SI","HU","SK","CZ","PL","UA","BY","RS","AL"]},
-  {"id": "bienenfresser", "name": "Bienenfresser", "emoji": "🐦", "type": "luft", "rarity": 2, "stats": {"hp": 50, "atk": 45, "def": 40, "spd": 75},
-   "countries": ["ES","PT","FR","IT","GR","BG","RO","HU","HR","SI","AT","SK","UA","RS","AL"]},
-  {"id": "kuckuck", "name": "Kuckuck", "emoji": "🐦", "type": "luft", "rarity": 1, "stats": {"hp": 45, "atk": 35, "def": 40, "spd": 65},
-   "countries": ["IE","GB","PT","ES","FR","BE","NL","DE","DK","NO","SE","FI","PL","CZ","SK","AT","CH","IT","SI","HR","HU","RO","BG","GR","UA","BY","LT","LV","EE","RS","AL"]}
+  {
+    "id": "grauwolf",
+    "name": "Grauwolf",
+    "emoji": "🐺",
+    "type": "land",
+    "rarity": 1,
+    "stats": {
+      "hp": 55,
+      "atk": 60,
+      "def": 45,
+      "spd": 60
+    },
+    "countries": [
+      "PT",
+      "ES",
+      "FR",
+      "IT",
+      "DE",
+      "PL",
+      "CZ",
+      "SK",
+      "AT",
+      "CH",
+      "SI",
+      "HR",
+      "HU",
+      "RO",
+      "BG",
+      "GR",
+      "UA",
+      "BY",
+      "LT",
+      "LV",
+      "EE",
+      "SE",
+      "NO",
+      "FI",
+      "AL",
+      "RS"
+    ],
+    "gattung": "saeugetier",
+    "talent": "angriff",
+    "talentStufe": 1,
+    "learnset": [
+      {
+        "id": "biss",
+        "level": 1
+      },
+      {
+        "id": "kratzen",
+        "level": 1
+      },
+      {
+        "id": "schrei",
+        "level": 6
+      }
+    ]
+  },
+  {
+    "id": "braunbaer",
+    "name": "Braunbär",
+    "emoji": "🐻",
+    "type": "land",
+    "rarity": 3,
+    "stats": {
+      "hp": 85,
+      "atk": 80,
+      "def": 60,
+      "spd": 40
+    },
+    "countries": [
+      "SE",
+      "NO",
+      "FI",
+      "PL",
+      "SK",
+      "RO",
+      "BG",
+      "GR",
+      "HR",
+      "SI",
+      "AT",
+      "IT",
+      "ES",
+      "FR",
+      "UA",
+      "BY",
+      "LT",
+      "LV",
+      "EE",
+      "AL",
+      "RS"
+    ],
+    "gattung": "saeugetier",
+    "talent": "angriff",
+    "talentStufe": 2,
+    "learnset": [
+      {
+        "id": "biss",
+        "level": 1
+      },
+      {
+        "id": "kratzen",
+        "level": 1
+      },
+      {
+        "id": "schrei",
+        "level": 8
+      }
+    ]
+  },
+  {
+    "id": "elch",
+    "name": "Elch",
+    "emoji": "🦌",
+    "type": "land",
+    "rarity": 2,
+    "stats": {
+      "hp": 80,
+      "atk": 70,
+      "def": 55,
+      "spd": 45
+    },
+    "countries": [
+      "SE",
+      "NO",
+      "FI",
+      "EE",
+      "LV",
+      "LT",
+      "BY",
+      "PL"
+    ],
+    "gattung": "saeugetier",
+    "talent": "verteidigung",
+    "talentStufe": 1,
+    "learnset": [
+      {
+        "id": "kratzen",
+        "level": 1
+      },
+      {
+        "id": "biss",
+        "level": 5
+      },
+      {
+        "id": "schrei",
+        "level": 8
+      },
+      {
+        "id": "fluchtsprung",
+        "level": 12
+      }
+    ]
+  },
+  {
+    "id": "eurasischer_luchs",
+    "name": "Eurasischer Luchs",
+    "emoji": "🐱",
+    "type": "land",
+    "rarity": 2,
+    "stats": {
+      "hp": 65,
+      "atk": 65,
+      "def": 50,
+      "spd": 60
+    },
+    "countries": [
+      "SE",
+      "NO",
+      "FI",
+      "DE",
+      "PL",
+      "CZ",
+      "SK",
+      "AT",
+      "CH",
+      "IT",
+      "SI",
+      "HR",
+      "FR",
+      "RO",
+      "BG",
+      "LV",
+      "EE",
+      "LT",
+      "BY",
+      "UA"
+    ],
+    "gattung": "saeugetier",
+    "talent": "angriff",
+    "talentStufe": 1,
+    "learnset": [
+      {
+        "id": "kratzen",
+        "level": 1
+      },
+      {
+        "id": "biss",
+        "level": 5
+      },
+      {
+        "id": "fluchtsprung",
+        "level": 8
+      }
+    ]
+  },
+  {
+    "id": "pardelluchs",
+    "name": "Pardelluchs",
+    "emoji": "🐱",
+    "type": "land",
+    "rarity": 3,
+    "stats": {
+      "hp": 60,
+      "atk": 70,
+      "def": 45,
+      "spd": 75
+    },
+    "countries": [
+      "ES",
+      "PT"
+    ],
+    "gattung": "saeugetier",
+    "talent": "angriff",
+    "talentStufe": 2,
+    "learnset": [
+      {
+        "id": "kratzen",
+        "level": 1
+      },
+      {
+        "id": "biss",
+        "level": 5
+      },
+      {
+        "id": "fluchtsprung",
+        "level": 8
+      }
+    ]
+  },
+  {
+    "id": "vielfrass",
+    "name": "Vielfraß",
+    "emoji": "🦡",
+    "type": "land",
+    "rarity": 3,
+    "stats": {
+      "hp": 75,
+      "atk": 70,
+      "def": 60,
+      "spd": 50
+    },
+    "countries": [
+      "SE",
+      "NO",
+      "FI"
+    ],
+    "gattung": "saeugetier",
+    "talent": "angriff",
+    "talentStufe": 2,
+    "learnset": [
+      {
+        "id": "kratzen",
+        "level": 1
+      },
+      {
+        "id": "biss",
+        "level": 5
+      },
+      {
+        "id": "schrei",
+        "level": 8
+      },
+      {
+        "id": "fluchtsprung",
+        "level": 12
+      }
+    ]
+  },
+  {
+    "id": "rentier",
+    "name": "Rentier",
+    "emoji": "🦌",
+    "type": "land",
+    "rarity": 2,
+    "stats": {
+      "hp": 70,
+      "atk": 45,
+      "def": 55,
+      "spd": 55
+    },
+    "countries": [
+      "NO",
+      "SE",
+      "FI"
+    ],
+    "gattung": "saeugetier",
+    "talent": "verteidigung",
+    "talentStufe": 1,
+    "learnset": [
+      {
+        "id": "kratzen",
+        "level": 1
+      },
+      {
+        "id": "biss",
+        "level": 5
+      },
+      {
+        "id": "schrei",
+        "level": 8
+      },
+      {
+        "id": "fluchtsprung",
+        "level": 12
+      }
+    ]
+  },
+  {
+    "id": "polarfuchs",
+    "name": "Polarfuchs",
+    "emoji": "🦊",
+    "type": "land",
+    "rarity": 2,
+    "stats": {
+      "hp": 50,
+      "atk": 50,
+      "def": 40,
+      "spd": 70
+    },
+    "countries": [
+      "IS",
+      "NO",
+      "SE",
+      "FI"
+    ],
+    "gattung": "saeugetier",
+    "talent": "tempo",
+    "talentStufe": 1,
+    "learnset": [
+      {
+        "id": "biss",
+        "level": 1
+      },
+      {
+        "id": "kratzen",
+        "level": 1
+      },
+      {
+        "id": "fluchtsprung",
+        "level": 10
+      }
+    ]
+  },
+  {
+    "id": "rotfuchs",
+    "name": "Rotfuchs",
+    "emoji": "🦊",
+    "type": "land",
+    "rarity": 1,
+    "stats": {
+      "hp": 45,
+      "atk": 45,
+      "def": 35,
+      "spd": 70
+    },
+    "countries": [
+      "IE",
+      "GB",
+      "PT",
+      "ES",
+      "FR",
+      "BE",
+      "NL",
+      "DE",
+      "DK",
+      "NO",
+      "SE",
+      "FI",
+      "PL",
+      "CZ",
+      "SK",
+      "AT",
+      "CH",
+      "IT",
+      "SI",
+      "HR",
+      "HU",
+      "RO",
+      "BG",
+      "GR",
+      "UA",
+      "BY",
+      "LT",
+      "LV",
+      "EE",
+      "RS",
+      "AL"
+    ],
+    "gattung": "saeugetier",
+    "talent": "tempo",
+    "talentStufe": 1,
+    "learnset": [
+      {
+        "id": "biss",
+        "level": 1
+      },
+      {
+        "id": "kratzen",
+        "level": 1
+      },
+      {
+        "id": "fluchtsprung",
+        "level": 10
+      }
+    ]
+  },
+  {
+    "id": "rothirsch",
+    "name": "Rothirsch",
+    "emoji": "🦌",
+    "type": "land",
+    "rarity": 1,
+    "stats": {
+      "hp": 60,
+      "atk": 50,
+      "def": 50,
+      "spd": 60
+    },
+    "countries": [
+      "IE",
+      "GB",
+      "PT",
+      "ES",
+      "FR",
+      "BE",
+      "NL",
+      "DE",
+      "DK",
+      "NO",
+      "SE",
+      "FI",
+      "PL",
+      "CZ",
+      "SK",
+      "AT",
+      "CH",
+      "IT",
+      "SI",
+      "HR",
+      "HU",
+      "RO",
+      "BG",
+      "GR",
+      "UA",
+      "BY",
+      "LT",
+      "LV",
+      "EE",
+      "RS",
+      "AL"
+    ],
+    "gattung": "saeugetier",
+    "talent": "verteidigung",
+    "talentStufe": 1,
+    "learnset": [
+      {
+        "id": "kratzen",
+        "level": 1
+      },
+      {
+        "id": "biss",
+        "level": 5
+      },
+      {
+        "id": "schrei",
+        "level": 8
+      },
+      {
+        "id": "fluchtsprung",
+        "level": 12
+      }
+    ]
+  },
+  {
+    "id": "wildschwein",
+    "name": "Wildschwein",
+    "emoji": "🐗",
+    "type": "land",
+    "rarity": 1,
+    "stats": {
+      "hp": 60,
+      "atk": 60,
+      "def": 50,
+      "spd": 45
+    },
+    "countries": [
+      "GB",
+      "PT",
+      "ES",
+      "FR",
+      "BE",
+      "NL",
+      "DE",
+      "DK",
+      "SE",
+      "PL",
+      "CZ",
+      "SK",
+      "AT",
+      "CH",
+      "IT",
+      "SI",
+      "HR",
+      "HU",
+      "RO",
+      "BG",
+      "GR",
+      "UA",
+      "BY",
+      "LT",
+      "LV",
+      "EE",
+      "RS",
+      "AL"
+    ],
+    "gattung": "saeugetier",
+    "talent": "verteidigung",
+    "talentStufe": 1,
+    "learnset": [
+      {
+        "id": "kratzen",
+        "level": 1
+      },
+      {
+        "id": "biss",
+        "level": 5
+      },
+      {
+        "id": "schrei",
+        "level": 8
+      },
+      {
+        "id": "fluchtsprung",
+        "level": 12
+      }
+    ]
+  },
+  {
+    "id": "wildkatze",
+    "name": "Wildkatze",
+    "emoji": "🐱",
+    "type": "land",
+    "rarity": 2,
+    "stats": {
+      "hp": 55,
+      "atk": 60,
+      "def": 50,
+      "spd": 65
+    },
+    "countries": [
+      "GB",
+      "PT",
+      "ES",
+      "FR",
+      "DE",
+      "PL",
+      "CZ",
+      "SK",
+      "AT",
+      "CH",
+      "IT",
+      "SI",
+      "HR",
+      "HU",
+      "RO",
+      "BG",
+      "GR",
+      "RS",
+      "AL"
+    ],
+    "gattung": "saeugetier",
+    "talent": "glueck",
+    "talentStufe": 1,
+    "learnset": [
+      {
+        "id": "kratzen",
+        "level": 1
+      },
+      {
+        "id": "biss",
+        "level": 5
+      },
+      {
+        "id": "schrei",
+        "level": 8
+      },
+      {
+        "id": "fluchtsprung",
+        "level": 12
+      }
+    ]
+  },
+  {
+    "id": "igel",
+    "name": "Europäischer Igel",
+    "emoji": "🦔",
+    "type": "land",
+    "rarity": 1,
+    "stats": {
+      "hp": 40,
+      "atk": 30,
+      "def": 50,
+      "spd": 40
+    },
+    "countries": [
+      "GB",
+      "IE",
+      "PT",
+      "ES",
+      "FR",
+      "BE",
+      "NL",
+      "DE",
+      "DK",
+      "SE",
+      "PL",
+      "CZ",
+      "SK",
+      "AT",
+      "CH",
+      "IT",
+      "SI",
+      "HR",
+      "HU",
+      "RO",
+      "BG",
+      "GR",
+      "UA",
+      "BY",
+      "LT",
+      "LV",
+      "EE",
+      "RS",
+      "AL"
+    ],
+    "gattung": "saeugetier",
+    "talent": "verteidigung",
+    "talentStufe": 1,
+    "learnset": [
+      {
+        "id": "kratzen",
+        "level": 1
+      },
+      {
+        "id": "schrei",
+        "level": 4
+      },
+      {
+        "id": "biss",
+        "level": 8
+      }
+    ]
+  },
+  {
+    "id": "eichhoernchen",
+    "name": "Eichhörnchen",
+    "emoji": "🐿️",
+    "type": "land",
+    "rarity": 1,
+    "stats": {
+      "hp": 40,
+      "atk": 35,
+      "def": 35,
+      "spd": 80
+    },
+    "countries": [
+      "GB",
+      "IE",
+      "PT",
+      "ES",
+      "FR",
+      "BE",
+      "NL",
+      "DE",
+      "DK",
+      "NO",
+      "SE",
+      "FI",
+      "PL",
+      "CZ",
+      "SK",
+      "AT",
+      "CH",
+      "IT",
+      "SI",
+      "HR",
+      "HU",
+      "RO",
+      "BG",
+      "GR",
+      "UA",
+      "BY",
+      "LT",
+      "LV",
+      "EE",
+      "RS",
+      "AL"
+    ],
+    "gattung": "saeugetier",
+    "talent": "tempo",
+    "talentStufe": 1,
+    "learnset": [
+      {
+        "id": "nagen",
+        "level": 1
+      },
+      {
+        "id": "kratzen",
+        "level": 1
+      },
+      {
+        "id": "fluchtsprung",
+        "level": 5
+      },
+      {
+        "id": "schrei",
+        "level": 9
+      }
+    ]
+  },
+  {
+    "id": "biber",
+    "name": "Biber",
+    "emoji": "🦫",
+    "type": "land",
+    "rarity": 2,
+    "stats": {
+      "hp": 60,
+      "atk": 40,
+      "def": 60,
+      "spd": 40
+    },
+    "countries": [
+      "SE",
+      "NO",
+      "FI",
+      "PL",
+      "DE",
+      "FR",
+      "CZ",
+      "SK",
+      "AT",
+      "HU",
+      "RO",
+      "BG",
+      "UA",
+      "BY",
+      "LT",
+      "LV",
+      "EE"
+    ],
+    "gattung": "saeugetier",
+    "talent": "verteidigung",
+    "talentStufe": 1,
+    "learnset": [
+      {
+        "id": "kratzen",
+        "level": 1
+      },
+      {
+        "id": "biss",
+        "level": 5
+      },
+      {
+        "id": "schrei",
+        "level": 8
+      },
+      {
+        "id": "fluchtsprung",
+        "level": 12
+      }
+    ]
+  },
+  {
+    "id": "fischotter",
+    "name": "Fischotter",
+    "emoji": "🦦",
+    "type": "wasser",
+    "rarity": 2,
+    "stats": {
+      "hp": 55,
+      "atk": 50,
+      "def": 45,
+      "spd": 65
+    },
+    "countries": [
+      "GB",
+      "IE",
+      "PT",
+      "ES",
+      "FR",
+      "BE",
+      "NL",
+      "DE",
+      "DK",
+      "NO",
+      "SE",
+      "FI",
+      "PL",
+      "CZ",
+      "SK",
+      "AT",
+      "CH",
+      "IT",
+      "SI",
+      "HR",
+      "HU",
+      "RO",
+      "BG",
+      "GR",
+      "UA",
+      "BY",
+      "LT",
+      "LV",
+      "EE",
+      "RS",
+      "AL"
+    ],
+    "gattung": "saeugetier",
+    "talent": "tempo",
+    "talentStufe": 1,
+    "learnset": [
+      {
+        "id": "kratzen",
+        "level": 1
+      },
+      {
+        "id": "biss",
+        "level": 5
+      },
+      {
+        "id": "schrei",
+        "level": 8
+      },
+      {
+        "id": "fluchtsprung",
+        "level": 12
+      }
+    ]
+  },
+  {
+    "id": "alpensteinbock",
+    "name": "Alpensteinbock",
+    "emoji": "🐐",
+    "type": "land",
+    "rarity": 3,
+    "stats": {
+      "hp": 75,
+      "atk": 65,
+      "def": 65,
+      "spd": 55
+    },
+    "countries": [
+      "AT",
+      "CH",
+      "IT",
+      "FR",
+      "DE",
+      "SI"
+    ],
+    "gattung": "saeugetier",
+    "talent": "verteidigung",
+    "talentStufe": 2,
+    "learnset": [
+      {
+        "id": "kratzen",
+        "level": 1
+      },
+      {
+        "id": "biss",
+        "level": 5
+      },
+      {
+        "id": "schrei",
+        "level": 8
+      },
+      {
+        "id": "fluchtsprung",
+        "level": 12
+      }
+    ]
+  },
+  {
+    "id": "spanischer_steinbock",
+    "name": "Spanischer Steinbock",
+    "emoji": "🐐",
+    "type": "land",
+    "rarity": 3,
+    "stats": {
+      "hp": 75,
+      "atk": 65,
+      "def": 60,
+      "spd": 60
+    },
+    "countries": [
+      "ES",
+      "PT"
+    ],
+    "gattung": "saeugetier",
+    "talent": "verteidigung",
+    "talentStufe": 2,
+    "learnset": [
+      {
+        "id": "kratzen",
+        "level": 1
+      },
+      {
+        "id": "biss",
+        "level": 5
+      },
+      {
+        "id": "schrei",
+        "level": 8
+      },
+      {
+        "id": "fluchtsprung",
+        "level": 12
+      }
+    ]
+  },
+  {
+    "id": "gaemse",
+    "name": "Gämse",
+    "emoji": "🐐",
+    "type": "land",
+    "rarity": 2,
+    "stats": {
+      "hp": 60,
+      "atk": 50,
+      "def": 55,
+      "spd": 75
+    },
+    "countries": [
+      "AT",
+      "CH",
+      "IT",
+      "FR",
+      "DE",
+      "SI",
+      "HR",
+      "PL",
+      "SK",
+      "RO",
+      "BG",
+      "ES"
+    ],
+    "gattung": "saeugetier",
+    "talent": "tempo",
+    "talentStufe": 1,
+    "learnset": [
+      {
+        "id": "kratzen",
+        "level": 1
+      },
+      {
+        "id": "biss",
+        "level": 5
+      },
+      {
+        "id": "schrei",
+        "level": 8
+      },
+      {
+        "id": "fluchtsprung",
+        "level": 12
+      }
+    ]
+  },
+  {
+    "id": "alpenmurmeltier",
+    "name": "Alpenmurmeltier",
+    "emoji": "🐿️",
+    "type": "land",
+    "rarity": 2,
+    "stats": {
+      "hp": 50,
+      "atk": 35,
+      "def": 55,
+      "spd": 45
+    },
+    "countries": [
+      "AT",
+      "CH",
+      "IT",
+      "FR",
+      "DE",
+      "SI",
+      "PL",
+      "SK"
+    ],
+    "gattung": "saeugetier",
+    "talent": "glueck",
+    "talentStufe": 1,
+    "learnset": [
+      {
+        "id": "kratzen",
+        "level": 1
+      },
+      {
+        "id": "biss",
+        "level": 5
+      },
+      {
+        "id": "schrei",
+        "level": 8
+      },
+      {
+        "id": "fluchtsprung",
+        "level": 12
+      }
+    ]
+  },
+  {
+    "id": "mufflon",
+    "name": "Mufflon",
+    "emoji": "🐏",
+    "type": "land",
+    "rarity": 3,
+    "stats": {
+      "hp": 70,
+      "atk": 60,
+      "def": 60,
+      "spd": 60
+    },
+    "countries": [
+      "FR",
+      "IT"
+    ],
+    "gattung": "saeugetier",
+    "talent": "verteidigung",
+    "talentStufe": 2,
+    "learnset": [
+      {
+        "id": "kratzen",
+        "level": 1
+      },
+      {
+        "id": "biss",
+        "level": 5
+      },
+      {
+        "id": "schrei",
+        "level": 8
+      },
+      {
+        "id": "fluchtsprung",
+        "level": 12
+      }
+    ]
+  },
+  {
+    "id": "wisent",
+    "name": "Wisent",
+    "emoji": "🐃",
+    "type": "land",
+    "rarity": 3,
+    "stats": {
+      "hp": 90,
+      "atk": 80,
+      "def": 70,
+      "spd": 40
+    },
+    "countries": [
+      "PL",
+      "BY",
+      "LT",
+      "RO"
+    ],
+    "gattung": "saeugetier",
+    "talent": "verteidigung",
+    "talentStufe": 2,
+    "learnset": [
+      {
+        "id": "kratzen",
+        "level": 1
+      },
+      {
+        "id": "biss",
+        "level": 5
+      },
+      {
+        "id": "schrei",
+        "level": 8
+      },
+      {
+        "id": "fluchtsprung",
+        "level": 12
+      }
+    ]
+  },
+  {
+    "id": "schneehase",
+    "name": "Schneehase",
+    "emoji": "🐇",
+    "type": "land",
+    "rarity": 1,
+    "stats": {
+      "hp": 45,
+      "atk": 35,
+      "def": 40,
+      "spd": 70
+    },
+    "countries": [
+      "SE",
+      "NO",
+      "FI",
+      "AT",
+      "CH",
+      "IT",
+      "FR",
+      "SI"
+    ],
+    "gattung": "saeugetier",
+    "talent": "tempo",
+    "talentStufe": 1,
+    "learnset": [
+      {
+        "id": "nagen",
+        "level": 1
+      },
+      {
+        "id": "kratzen",
+        "level": 1
+      },
+      {
+        "id": "fluchtsprung",
+        "level": 6
+      }
+    ]
+  },
+  {
+    "id": "feldhase",
+    "name": "Feldhase",
+    "emoji": "🐇",
+    "type": "land",
+    "rarity": 1,
+    "stats": {
+      "hp": 45,
+      "atk": 35,
+      "def": 40,
+      "spd": 70
+    },
+    "countries": [
+      "IE",
+      "GB",
+      "PT",
+      "ES",
+      "FR",
+      "BE",
+      "NL",
+      "DE",
+      "DK",
+      "SE",
+      "PL",
+      "CZ",
+      "SK",
+      "AT",
+      "CH",
+      "IT",
+      "SI",
+      "HR",
+      "HU",
+      "RO",
+      "BG",
+      "GR",
+      "UA",
+      "BY",
+      "LT",
+      "LV",
+      "EE",
+      "RS",
+      "AL"
+    ],
+    "gattung": "saeugetier",
+    "talent": "tempo",
+    "talentStufe": 1,
+    "learnset": [
+      {
+        "id": "nagen",
+        "level": 1
+      },
+      {
+        "id": "kratzen",
+        "level": 1
+      },
+      {
+        "id": "fluchtsprung",
+        "level": 6
+      }
+    ]
+  },
+  {
+    "id": "wildkaninchen",
+    "name": "Wildkaninchen",
+    "emoji": "🐇",
+    "type": "land",
+    "rarity": 1,
+    "stats": {
+      "hp": 40,
+      "atk": 35,
+      "def": 35,
+      "spd": 75
+    },
+    "countries": [
+      "PT",
+      "ES",
+      "FR"
+    ],
+    "gattung": "saeugetier",
+    "talent": "tempo",
+    "talentStufe": 1,
+    "learnset": [
+      {
+        "id": "nagen",
+        "level": 1
+      },
+      {
+        "id": "kratzen",
+        "level": 1
+      },
+      {
+        "id": "fluchtsprung",
+        "level": 6
+      }
+    ]
+  },
+  {
+    "id": "dachs",
+    "name": "Dachs",
+    "emoji": "🦡",
+    "type": "land",
+    "rarity": 1,
+    "stats": {
+      "hp": 60,
+      "atk": 50,
+      "def": 55,
+      "spd": 40
+    },
+    "countries": [
+      "GB",
+      "IE",
+      "PT",
+      "ES",
+      "FR",
+      "BE",
+      "NL",
+      "DE",
+      "DK",
+      "SE",
+      "PL",
+      "CZ",
+      "SK",
+      "AT",
+      "CH",
+      "IT",
+      "SI",
+      "HR",
+      "HU",
+      "RO",
+      "BG",
+      "UA",
+      "BY",
+      "LT",
+      "LV",
+      "RS",
+      "AL"
+    ],
+    "gattung": "saeugetier",
+    "talent": "verteidigung",
+    "talentStufe": 1,
+    "learnset": [
+      {
+        "id": "kratzen",
+        "level": 1
+      },
+      {
+        "id": "biss",
+        "level": 5
+      },
+      {
+        "id": "schrei",
+        "level": 8
+      },
+      {
+        "id": "fluchtsprung",
+        "level": 12
+      }
+    ]
+  },
+  {
+    "id": "europaeische_sumpfschildkroete",
+    "name": "Europäische Sumpfschildkröte",
+    "emoji": "🐢",
+    "type": "land",
+    "rarity": 3,
+    "stats": {
+      "hp": 70,
+      "atk": 40,
+      "def": 70,
+      "spd": 30
+    },
+    "countries": [
+      "PT",
+      "ES",
+      "FR",
+      "IT",
+      "GR",
+      "HR",
+      "RO",
+      "BG",
+      "AL"
+    ],
+    "gattung": "reptil",
+    "talent": "verteidigung",
+    "talentStufe": 2,
+    "learnset": [
+      {
+        "id": "schwanzschlag",
+        "level": 1
+      },
+      {
+        "id": "zischen",
+        "level": 5
+      }
+    ]
+  },
+  {
+    "id": "smaragdeidechse",
+    "name": "Smaragdeidechse",
+    "emoji": "🦎",
+    "type": "land",
+    "rarity": 2,
+    "stats": {
+      "hp": 45,
+      "atk": 45,
+      "def": 45,
+      "spd": 60
+    },
+    "countries": [
+      "FR",
+      "ES",
+      "PT",
+      "IT",
+      "CH",
+      "AT",
+      "DE",
+      "HR",
+      "SI",
+      "BG",
+      "RO",
+      "GR",
+      "RS",
+      "AL"
+    ],
+    "gattung": "reptil",
+    "talent": "tempo",
+    "talentStufe": 1,
+    "learnset": [
+      {
+        "id": "schwanzschlag",
+        "level": 1
+      },
+      {
+        "id": "zischen",
+        "level": 4
+      },
+      {
+        "id": "giftbiss",
+        "level": 8
+      }
+    ]
+  },
+  {
+    "id": "mauereidechse",
+    "name": "Mauereidechse",
+    "emoji": "🦎",
+    "type": "land",
+    "rarity": 1,
+    "stats": {
+      "hp": 40,
+      "atk": 40,
+      "def": 40,
+      "spd": 70
+    },
+    "countries": [
+      "FR",
+      "ES",
+      "PT",
+      "IT",
+      "CH",
+      "AT",
+      "DE",
+      "SI",
+      "HR",
+      "HU",
+      "SK",
+      "CZ",
+      "BG",
+      "RO",
+      "GR",
+      "RS",
+      "AL"
+    ],
+    "gattung": "reptil",
+    "talent": "tempo",
+    "talentStufe": 1,
+    "learnset": [
+      {
+        "id": "schwanzschlag",
+        "level": 1
+      },
+      {
+        "id": "zischen",
+        "level": 4
+      },
+      {
+        "id": "giftbiss",
+        "level": 8
+      }
+    ]
+  },
+  {
+    "id": "kreuzotter",
+    "name": "Kreuzotter",
+    "emoji": "🐍",
+    "type": "land",
+    "rarity": 2,
+    "stats": {
+      "hp": 50,
+      "atk": 65,
+      "def": 40,
+      "spd": 60
+    },
+    "countries": [
+      "SE",
+      "NO",
+      "FI",
+      "DE",
+      "PL",
+      "CZ",
+      "SK",
+      "AT",
+      "CH",
+      "IT",
+      "FR",
+      "GB",
+      "LT",
+      "LV",
+      "EE",
+      "BY",
+      "UA",
+      "RO",
+      "BG",
+      "RS"
+    ],
+    "gattung": "reptil",
+    "talent": "angriff",
+    "talentStufe": 1,
+    "learnset": [
+      {
+        "id": "giftbiss",
+        "level": 1
+      },
+      {
+        "id": "zischen",
+        "level": 4
+      }
+    ]
+  },
+  {
+    "id": "aspisviper",
+    "name": "Aspisviper",
+    "emoji": "🐍",
+    "type": "land",
+    "rarity": 3,
+    "stats": {
+      "hp": 55,
+      "atk": 70,
+      "def": 40,
+      "spd": 60
+    },
+    "countries": [
+      "FR",
+      "IT",
+      "CH",
+      "AT",
+      "SI",
+      "HR",
+      "ES"
+    ],
+    "gattung": "reptil",
+    "talent": "angriff",
+    "talentStufe": 2,
+    "learnset": [
+      {
+        "id": "giftbiss",
+        "level": 1
+      },
+      {
+        "id": "zischen",
+        "level": 4
+      }
+    ]
+  },
+  {
+    "id": "feuersalamander",
+    "name": "Feuersalamander",
+    "emoji": "🦎",
+    "type": "land",
+    "rarity": 2,
+    "stats": {
+      "hp": 50,
+      "atk": 50,
+      "def": 50,
+      "spd": 40
+    },
+    "countries": [
+      "DE",
+      "FR",
+      "CH",
+      "AT",
+      "IT",
+      "ES",
+      "PL",
+      "SI",
+      "HR",
+      "CZ",
+      "SK",
+      "RO",
+      "BG",
+      "RS"
+    ],
+    "gattung": "reptil",
+    "talent": "glueck",
+    "talentStufe": 1,
+    "learnset": [
+      {
+        "id": "schwanzschlag",
+        "level": 1
+      },
+      {
+        "id": "zischen",
+        "level": 4
+      },
+      {
+        "id": "giftbiss",
+        "level": 8
+      }
+    ]
+  },
+  {
+    "id": "alpensalamander",
+    "name": "Alpensalamander",
+    "emoji": "🦎",
+    "type": "land",
+    "rarity": 3,
+    "stats": {
+      "hp": 50,
+      "atk": 40,
+      "def": 55,
+      "spd": 35
+    },
+    "countries": [
+      "AT",
+      "CH",
+      "IT",
+      "FR",
+      "SI"
+    ],
+    "gattung": "reptil",
+    "talent": "glueck",
+    "talentStufe": 2,
+    "learnset": [
+      {
+        "id": "schwanzschlag",
+        "level": 1
+      },
+      {
+        "id": "zischen",
+        "level": 4
+      },
+      {
+        "id": "giftbiss",
+        "level": 8
+      }
+    ]
+  },
+  {
+    "id": "teichfrosch",
+    "name": "Teichfrosch",
+    "emoji": "🐸",
+    "type": "land",
+    "rarity": 1,
+    "stats": {
+      "hp": 40,
+      "atk": 30,
+      "def": 35,
+      "spd": 55
+    },
+    "countries": [
+      "PT",
+      "ES",
+      "FR",
+      "BE",
+      "NL",
+      "DE",
+      "DK",
+      "SE",
+      "FI",
+      "PL",
+      "CZ",
+      "SK",
+      "AT",
+      "CH",
+      "IT",
+      "SI",
+      "HR",
+      "HU",
+      "RO",
+      "BG",
+      "GR",
+      "UA",
+      "BY",
+      "LT",
+      "LV",
+      "EE",
+      "RS",
+      "AL"
+    ],
+    "gattung": "reptil",
+    "talent": "glueck",
+    "talentStufe": 1,
+    "learnset": [
+      {
+        "id": "schwanzschlag",
+        "level": 1
+      },
+      {
+        "id": "zischen",
+        "level": 4
+      },
+      {
+        "id": "giftbiss",
+        "level": 8
+      }
+    ]
+  },
+  {
+    "id": "hirschkaefer",
+    "name": "Hirschkäfer",
+    "emoji": "🪲",
+    "type": "land",
+    "rarity": 2,
+    "stats": {
+      "hp": 40,
+      "atk": 60,
+      "def": 50,
+      "spd": 45
+    },
+    "countries": [
+      "GB",
+      "FR",
+      "BE",
+      "NL",
+      "DE",
+      "DK",
+      "SE",
+      "PL",
+      "CZ",
+      "SK",
+      "AT",
+      "CH",
+      "IT",
+      "ES",
+      "PT",
+      "GR",
+      "HR",
+      "SI",
+      "HU",
+      "RO",
+      "BG",
+      "UA",
+      "BY",
+      "LT",
+      "LV",
+      "EE",
+      "RS",
+      "AL"
+    ],
+    "gattung": "insekt",
+    "talent": "verteidigung",
+    "talentStufe": 1,
+    "learnset": [
+      {
+        "id": "stich",
+        "level": 1
+      },
+      {
+        "id": "schwarmangriff",
+        "level": 8
+      }
+    ]
+  },
+  {
+    "id": "maikaefer",
+    "name": "Maikäfer",
+    "emoji": "🪲",
+    "type": "land",
+    "rarity": 1,
+    "stats": {
+      "hp": 35,
+      "atk": 35,
+      "def": 35,
+      "spd": 55
+    },
+    "countries": [
+      "IE",
+      "GB",
+      "PT",
+      "ES",
+      "FR",
+      "BE",
+      "NL",
+      "DE",
+      "DK",
+      "NO",
+      "SE",
+      "FI",
+      "PL",
+      "CZ",
+      "SK",
+      "AT",
+      "CH",
+      "IT",
+      "SI",
+      "HR",
+      "HU",
+      "RO",
+      "BG",
+      "GR",
+      "UA",
+      "BY",
+      "LT",
+      "LV",
+      "EE",
+      "RS",
+      "AL"
+    ],
+    "gattung": "insekt",
+    "talent": "glueck",
+    "talentStufe": 1,
+    "learnset": [
+      {
+        "id": "stich",
+        "level": 1
+      },
+      {
+        "id": "schwarmangriff",
+        "level": 8
+      }
+    ]
+  },
+  {
+    "id": "apollofalter",
+    "name": "Apollofalter",
+    "emoji": "🦋",
+    "type": "luft",
+    "rarity": 3,
+    "stats": {
+      "hp": 40,
+      "atk": 30,
+      "def": 35,
+      "spd": 80
+    },
+    "countries": [
+      "AT",
+      "CH",
+      "IT",
+      "FR",
+      "ES",
+      "DE",
+      "PL",
+      "SI",
+      "RO",
+      "BG",
+      "GR",
+      "UA",
+      "HR",
+      "SK",
+      "CZ",
+      "HU",
+      "RS",
+      "AL"
+    ],
+    "gattung": "insekt",
+    "talent": "tempo",
+    "talentStufe": 2,
+    "learnset": [
+      {
+        "id": "stich",
+        "level": 1
+      },
+      {
+        "id": "schwarmangriff",
+        "level": 8
+      }
+    ]
+  },
+  {
+    "id": "honigbiene",
+    "name": "Honigbiene",
+    "emoji": "🐝",
+    "type": "luft",
+    "rarity": 1,
+    "stats": {
+      "hp": 35,
+      "atk": 40,
+      "def": 30,
+      "spd": 80
+    },
+    "countries": [
+      "IE",
+      "GB",
+      "PT",
+      "ES",
+      "FR",
+      "BE",
+      "NL",
+      "DE",
+      "DK",
+      "NO",
+      "SE",
+      "FI",
+      "PL",
+      "CZ",
+      "SK",
+      "AT",
+      "CH",
+      "IT",
+      "SI",
+      "HR",
+      "HU",
+      "RO",
+      "BG",
+      "GR",
+      "UA",
+      "BY",
+      "LT",
+      "LV",
+      "EE",
+      "RS",
+      "AL"
+    ],
+    "gattung": "insekt",
+    "talent": "tempo",
+    "talentStufe": 1,
+    "learnset": [
+      {
+        "id": "stich",
+        "level": 1
+      },
+      {
+        "id": "schwarmangriff",
+        "level": 5
+      }
+    ]
+  },
+  {
+    "id": "erdhummel",
+    "name": "Erdhummel",
+    "emoji": "🐝",
+    "type": "luft",
+    "rarity": 1,
+    "stats": {
+      "hp": 35,
+      "atk": 35,
+      "def": 30,
+      "spd": 70
+    },
+    "countries": [
+      "IE",
+      "GB",
+      "PT",
+      "ES",
+      "FR",
+      "BE",
+      "NL",
+      "DE",
+      "DK",
+      "NO",
+      "SE",
+      "FI",
+      "PL",
+      "CZ",
+      "SK",
+      "AT",
+      "CH",
+      "IT",
+      "SI",
+      "HR",
+      "HU",
+      "RO",
+      "BG",
+      "GR",
+      "UA",
+      "BY",
+      "LT",
+      "LV",
+      "EE",
+      "RS",
+      "AL"
+    ],
+    "gattung": "insekt",
+    "talent": "tempo",
+    "talentStufe": 1,
+    "learnset": [
+      {
+        "id": "stich",
+        "level": 1
+      },
+      {
+        "id": "schwarmangriff",
+        "level": 8
+      }
+    ]
+  },
+  {
+    "id": "grosser_tuemmler",
+    "name": "Großer Tümmler",
+    "emoji": "🐬",
+    "type": "wasser",
+    "rarity": 3,
+    "stats": {
+      "hp": 75,
+      "atk": 60,
+      "def": 50,
+      "spd": 70
+    },
+    "countries": [
+      "PT",
+      "ES",
+      "FR",
+      "IT",
+      "GR",
+      "HR",
+      "GB",
+      "IE",
+      "AL"
+    ],
+    "gattung": "saeugetier",
+    "talent": "verteidigung",
+    "talentStufe": 2,
+    "learnset": [
+      {
+        "id": "kratzen",
+        "level": 1
+      },
+      {
+        "id": "biss",
+        "level": 5
+      },
+      {
+        "id": "schrei",
+        "level": 8
+      },
+      {
+        "id": "fluchtsprung",
+        "level": 12
+      }
+    ]
+  },
+  {
+    "id": "schweinswal",
+    "name": "Schweinswal",
+    "emoji": "🐬",
+    "type": "wasser",
+    "rarity": 2,
+    "stats": {
+      "hp": 60,
+      "atk": 45,
+      "def": 45,
+      "spd": 70
+    },
+    "countries": [
+      "NO",
+      "SE",
+      "FI",
+      "DK",
+      "DE",
+      "NL",
+      "GB",
+      "IE",
+      "IS",
+      "FR",
+      "ES",
+      "PT",
+      "PL",
+      "LV",
+      "LT",
+      "EE"
+    ],
+    "gattung": "saeugetier",
+    "talent": "tempo",
+    "talentStufe": 1,
+    "learnset": [
+      {
+        "id": "kratzen",
+        "level": 1
+      },
+      {
+        "id": "biss",
+        "level": 5
+      },
+      {
+        "id": "schrei",
+        "level": 8
+      },
+      {
+        "id": "fluchtsprung",
+        "level": 12
+      }
+    ]
+  },
+  {
+    "id": "pottwal",
+    "name": "Pottwal",
+    "emoji": "🐋",
+    "type": "wasser",
+    "rarity": 3,
+    "stats": {
+      "hp": 95,
+      "atk": 85,
+      "def": 60,
+      "spd": 40
+    },
+    "countries": [
+      "PT",
+      "ES",
+      "IT",
+      "GR",
+      "NO",
+      "IS",
+      "GB"
+    ],
+    "gattung": "saeugetier",
+    "talent": "angriff",
+    "talentStufe": 2,
+    "learnset": [
+      {
+        "id": "kratzen",
+        "level": 1
+      },
+      {
+        "id": "biss",
+        "level": 5
+      },
+      {
+        "id": "schrei",
+        "level": 8
+      },
+      {
+        "id": "fluchtsprung",
+        "level": 12
+      }
+    ]
+  },
+  {
+    "id": "buckelwal",
+    "name": "Buckelwal",
+    "emoji": "🐳",
+    "type": "wasser",
+    "rarity": 3,
+    "stats": {
+      "hp": 90,
+      "atk": 75,
+      "def": 55,
+      "spd": 45
+    },
+    "countries": [
+      "NO",
+      "IS",
+      "GB",
+      "IE",
+      "PT",
+      "ES"
+    ],
+    "gattung": "saeugetier",
+    "talent": "glueck",
+    "talentStufe": 2,
+    "learnset": [
+      {
+        "id": "kratzen",
+        "level": 1
+      },
+      {
+        "id": "biss",
+        "level": 5
+      },
+      {
+        "id": "schrei",
+        "level": 8
+      },
+      {
+        "id": "fluchtsprung",
+        "level": 12
+      }
+    ]
+  },
+  {
+    "id": "schwertwal",
+    "name": "Schwertwal",
+    "emoji": "🐬",
+    "type": "wasser",
+    "rarity": 3,
+    "stats": {
+      "hp": 85,
+      "atk": 85,
+      "def": 55,
+      "spd": 65
+    },
+    "countries": [
+      "NO",
+      "IS",
+      "GB"
+    ],
+    "gattung": "saeugetier",
+    "talent": "angriff",
+    "talentStufe": 2,
+    "learnset": [
+      {
+        "id": "kratzen",
+        "level": 1
+      },
+      {
+        "id": "biss",
+        "level": 5
+      },
+      {
+        "id": "schrei",
+        "level": 8
+      },
+      {
+        "id": "fluchtsprung",
+        "level": 12
+      }
+    ]
+  },
+  {
+    "id": "blauhai",
+    "name": "Blauhai",
+    "emoji": "🦈",
+    "type": "wasser",
+    "rarity": 2,
+    "stats": {
+      "hp": 70,
+      "atk": 70,
+      "def": 40,
+      "spd": 60
+    },
+    "countries": [
+      "GB",
+      "IE",
+      "FR",
+      "ES",
+      "PT",
+      "IT",
+      "GR"
+    ],
+    "gattung": "wassertier",
+    "talent": "angriff",
+    "talentStufe": 1,
+    "learnset": [
+      {
+        "id": "biss",
+        "level": 1
+      },
+      {
+        "id": "flossenschlag",
+        "level": 5
+      }
+    ]
+  },
+  {
+    "id": "seehund",
+    "name": "Seehund",
+    "emoji": "🦭",
+    "type": "wasser",
+    "rarity": 2,
+    "stats": {
+      "hp": 70,
+      "atk": 50,
+      "def": 60,
+      "spd": 45
+    },
+    "countries": [
+      "NO",
+      "SE",
+      "FI",
+      "GB",
+      "IE",
+      "IS",
+      "DK",
+      "DE",
+      "NL",
+      "FR"
+    ],
+    "gattung": "saeugetier",
+    "talent": "glueck",
+    "talentStufe": 1,
+    "learnset": [
+      {
+        "id": "kratzen",
+        "level": 1
+      },
+      {
+        "id": "biss",
+        "level": 5
+      },
+      {
+        "id": "schrei",
+        "level": 8
+      },
+      {
+        "id": "fluchtsprung",
+        "level": 12
+      }
+    ]
+  },
+  {
+    "id": "kegelrobbe",
+    "name": "Kegelrobbe",
+    "emoji": "🦭",
+    "type": "wasser",
+    "rarity": 2,
+    "stats": {
+      "hp": 75,
+      "atk": 55,
+      "def": 65,
+      "spd": 45
+    },
+    "countries": [
+      "NO",
+      "SE",
+      "FI",
+      "GB",
+      "IE",
+      "IS",
+      "DK",
+      "DE",
+      "NL",
+      "FR"
+    ],
+    "gattung": "saeugetier",
+    "talent": "angriff",
+    "talentStufe": 1,
+    "learnset": [
+      {
+        "id": "kratzen",
+        "level": 1
+      },
+      {
+        "id": "biss",
+        "level": 5
+      },
+      {
+        "id": "schrei",
+        "level": 8
+      },
+      {
+        "id": "fluchtsprung",
+        "level": 12
+      }
+    ]
+  },
+  {
+    "id": "moenchsrobbe",
+    "name": "Mittelmeer-Mönchsrobbe",
+    "emoji": "🦭",
+    "type": "wasser",
+    "rarity": 3,
+    "stats": {
+      "hp": 85,
+      "atk": 60,
+      "def": 70,
+      "spd": 40
+    },
+    "countries": [
+      "GR"
+    ],
+    "gattung": "saeugetier",
+    "talent": "verteidigung",
+    "talentStufe": 2,
+    "learnset": [
+      {
+        "id": "kratzen",
+        "level": 1
+      },
+      {
+        "id": "biss",
+        "level": 5
+      },
+      {
+        "id": "schrei",
+        "level": 8
+      },
+      {
+        "id": "fluchtsprung",
+        "level": 12
+      }
+    ]
+  },
+  {
+    "id": "atlantischer_lachs",
+    "name": "Atlantischer Lachs",
+    "emoji": "🐟",
+    "type": "wasser",
+    "rarity": 2,
+    "stats": {
+      "hp": 60,
+      "atk": 55,
+      "def": 45,
+      "spd": 55
+    },
+    "countries": [
+      "NO",
+      "SE",
+      "FI",
+      "IS",
+      "GB",
+      "IE",
+      "FR",
+      "ES",
+      "DE",
+      "DK",
+      "PL",
+      "LV",
+      "LT",
+      "EE"
+    ],
+    "gattung": "wassertier",
+    "talent": "tempo",
+    "talentStufe": 1,
+    "learnset": [
+      {
+        "id": "flossenschlag",
+        "level": 1
+      },
+      {
+        "id": "spucken",
+        "level": 4
+      }
+    ]
+  },
+  {
+    "id": "europaeischer_aal",
+    "name": "Europäischer Aal",
+    "emoji": "🐟",
+    "type": "wasser",
+    "rarity": 2,
+    "stats": {
+      "hp": 55,
+      "atk": 50,
+      "def": 40,
+      "spd": 65
+    },
+    "countries": [
+      "GB",
+      "IE",
+      "PT",
+      "ES",
+      "FR",
+      "BE",
+      "NL",
+      "DE",
+      "DK",
+      "NO",
+      "SE",
+      "FI",
+      "PL",
+      "IT",
+      "GR",
+      "HR",
+      "SI",
+      "RS",
+      "AL"
+    ],
+    "gattung": "wassertier",
+    "talent": "glueck",
+    "talentStufe": 1,
+    "learnset": [
+      {
+        "id": "flossenschlag",
+        "level": 1
+      },
+      {
+        "id": "schwanzschlag",
+        "level": 5
+      }
+    ]
+  },
+  {
+    "id": "gemeiner_krake",
+    "name": "Gemeiner Krake",
+    "emoji": "🐙",
+    "type": "wasser",
+    "rarity": 3,
+    "stats": {
+      "hp": 70,
+      "atk": 65,
+      "def": 50,
+      "spd": 60
+    },
+    "countries": [
+      "PT",
+      "ES",
+      "FR",
+      "IT",
+      "GR",
+      "HR",
+      "GB",
+      "IE",
+      "AL"
+    ],
+    "gattung": "wassertier",
+    "talent": "angriff",
+    "talentStufe": 2,
+    "learnset": [
+      {
+        "id": "tintenwolke",
+        "level": 1
+      },
+      {
+        "id": "spucken",
+        "level": 5
+      },
+      {
+        "id": "flossenschlag",
+        "level": 8
+      }
+    ]
+  },
+  {
+    "id": "gemeine_sepia",
+    "name": "Gemeine Sepia",
+    "emoji": "🦑",
+    "type": "wasser",
+    "rarity": 2,
+    "stats": {
+      "hp": 60,
+      "atk": 55,
+      "def": 50,
+      "spd": 55
+    },
+    "countries": [
+      "PT",
+      "ES",
+      "FR",
+      "IT",
+      "GR",
+      "HR",
+      "GB",
+      "IE",
+      "AL"
+    ],
+    "gattung": "wassertier",
+    "talent": "tempo",
+    "talentStufe": 1,
+    "learnset": [
+      {
+        "id": "tintenwolke",
+        "level": 1
+      },
+      {
+        "id": "flossenschlag",
+        "level": 4
+      }
+    ]
+  },
+  {
+    "id": "europaeischer_hummer",
+    "name": "Europäischer Hummer",
+    "emoji": "🦞",
+    "type": "wasser",
+    "rarity": 3,
+    "stats": {
+      "hp": 70,
+      "atk": 60,
+      "def": 70,
+      "spd": 30
+    },
+    "countries": [
+      "NO",
+      "SE",
+      "DK",
+      "GB",
+      "IE",
+      "FR",
+      "ES"
+    ],
+    "gattung": "wassertier",
+    "talent": "verteidigung",
+    "talentStufe": 2,
+    "learnset": [
+      {
+        "id": "schwanzschlag",
+        "level": 1
+      },
+      {
+        "id": "spucken",
+        "level": 6
+      }
+    ]
+  },
+  {
+    "id": "seeadler",
+    "name": "Seeadler",
+    "emoji": "🦅",
+    "type": "luft",
+    "rarity": 3,
+    "stats": {
+      "hp": 80,
+      "atk": 75,
+      "def": 60,
+      "spd": 60
+    },
+    "countries": [
+      "NO",
+      "SE",
+      "FI",
+      "IS",
+      "DK",
+      "DE",
+      "PL",
+      "LT",
+      "LV",
+      "EE",
+      "BY",
+      "UA",
+      "RO",
+      "BG",
+      "GR"
+    ],
+    "gattung": "vogel",
+    "talent": "angriff",
+    "talentStufe": 2,
+    "learnset": [
+      {
+        "id": "schnabelhieb",
+        "level": 1
+      },
+      {
+        "id": "fluegelschlag",
+        "level": 4
+      },
+      {
+        "id": "warnruf",
+        "level": 6
+      },
+      {
+        "id": "sturzflug",
+        "level": 9
+      }
+    ]
+  },
+  {
+    "id": "steinadler",
+    "name": "Steinadler",
+    "emoji": "🦅",
+    "type": "luft",
+    "rarity": 3,
+    "stats": {
+      "hp": 75,
+      "atk": 80,
+      "def": 55,
+      "spd": 65
+    },
+    "countries": [
+      "NO",
+      "SE",
+      "FI",
+      "GB",
+      "DE",
+      "PL",
+      "CZ",
+      "SK",
+      "AT",
+      "CH",
+      "IT",
+      "FR",
+      "ES",
+      "PT",
+      "GR",
+      "BG",
+      "RO",
+      "SI",
+      "HR",
+      "AL",
+      "RS",
+      "UA",
+      "BY"
+    ],
+    "gattung": "vogel",
+    "talent": "angriff",
+    "talentStufe": 2,
+    "learnset": [
+      {
+        "id": "schnabelhieb",
+        "level": 1
+      },
+      {
+        "id": "fluegelschlag",
+        "level": 4
+      },
+      {
+        "id": "warnruf",
+        "level": 6
+      },
+      {
+        "id": "sturzflug",
+        "level": 9
+      }
+    ]
+  },
+  {
+    "id": "kaiseradler",
+    "name": "Kaiseradler",
+    "emoji": "🦅",
+    "type": "luft",
+    "rarity": 3,
+    "stats": {
+      "hp": 80,
+      "atk": 75,
+      "def": 60,
+      "spd": 60
+    },
+    "countries": [
+      "ES",
+      "PT",
+      "RO",
+      "HU",
+      "SK",
+      "GR",
+      "BG",
+      "UA",
+      "RS"
+    ],
+    "gattung": "vogel",
+    "talent": "angriff",
+    "talentStufe": 2,
+    "learnset": [
+      {
+        "id": "schnabelhieb",
+        "level": 1
+      },
+      {
+        "id": "fluegelschlag",
+        "level": 4
+      },
+      {
+        "id": "warnruf",
+        "level": 6
+      },
+      {
+        "id": "sturzflug",
+        "level": 9
+      }
+    ]
+  },
+  {
+    "id": "uhu",
+    "name": "Uhu",
+    "emoji": "🦉",
+    "type": "luft",
+    "rarity": 2,
+    "stats": {
+      "hp": 65,
+      "atk": 60,
+      "def": 55,
+      "spd": 60
+    },
+    "countries": [
+      "SE",
+      "NO",
+      "FI",
+      "DE",
+      "PL",
+      "FR",
+      "IT",
+      "ES",
+      "PT",
+      "GR",
+      "AT",
+      "CH",
+      "CZ",
+      "SK",
+      "HU",
+      "BG",
+      "RO",
+      "HR",
+      "SI",
+      "UA",
+      "BY",
+      "LV",
+      "LT",
+      "EE",
+      "RS",
+      "AL"
+    ],
+    "gattung": "vogel",
+    "talent": "angriff",
+    "talentStufe": 1,
+    "learnset": [
+      {
+        "id": "schnabelhieb",
+        "level": 1
+      },
+      {
+        "id": "fluegelschlag",
+        "level": 4
+      },
+      {
+        "id": "warnruf",
+        "level": 6
+      },
+      {
+        "id": "sturzflug",
+        "level": 9
+      }
+    ]
+  },
+  {
+    "id": "auerhuhn",
+    "name": "Auerhuhn",
+    "emoji": "🐦",
+    "type": "luft",
+    "rarity": 3,
+    "stats": {
+      "hp": 70,
+      "atk": 55,
+      "def": 55,
+      "spd": 45
+    },
+    "countries": [
+      "SE",
+      "NO",
+      "FI",
+      "DE",
+      "PL",
+      "AT",
+      "CH",
+      "IT",
+      "FR",
+      "SI",
+      "SK",
+      "CZ",
+      "RO",
+      "BY",
+      "UA",
+      "LV",
+      "LT",
+      "EE"
+    ],
+    "gattung": "vogel",
+    "talent": "glueck",
+    "talentStufe": 2,
+    "learnset": [
+      {
+        "id": "schnabelhieb",
+        "level": 1
+      },
+      {
+        "id": "fluegelschlag",
+        "level": 4
+      },
+      {
+        "id": "warnruf",
+        "level": 7
+      },
+      {
+        "id": "sturzflug",
+        "level": 12
+      }
+    ]
+  },
+  {
+    "id": "birkhuhn",
+    "name": "Birkhuhn",
+    "emoji": "🐦",
+    "type": "luft",
+    "rarity": 2,
+    "stats": {
+      "hp": 60,
+      "atk": 45,
+      "def": 50,
+      "spd": 60
+    },
+    "countries": [
+      "SE",
+      "NO",
+      "FI",
+      "DE",
+      "PL",
+      "AT",
+      "CH",
+      "IT",
+      "FR",
+      "SI",
+      "SK",
+      "CZ",
+      "GB",
+      "BY",
+      "LT",
+      "LV",
+      "EE",
+      "UA"
+    ],
+    "gattung": "vogel",
+    "talent": "glueck",
+    "talentStufe": 1,
+    "learnset": [
+      {
+        "id": "schnabelhieb",
+        "level": 1
+      },
+      {
+        "id": "fluegelschlag",
+        "level": 4
+      },
+      {
+        "id": "warnruf",
+        "level": 7
+      },
+      {
+        "id": "sturzflug",
+        "level": 12
+      }
+    ]
+  },
+  {
+    "id": "alpenschneehuhn",
+    "name": "Alpenschneehuhn",
+    "emoji": "🐦",
+    "type": "luft",
+    "rarity": 2,
+    "stats": {
+      "hp": 55,
+      "atk": 40,
+      "def": 45,
+      "spd": 55
+    },
+    "countries": [
+      "NO",
+      "SE",
+      "FI",
+      "IS",
+      "GB",
+      "AT",
+      "CH",
+      "IT",
+      "FR"
+    ],
+    "gattung": "vogel",
+    "talent": "glueck",
+    "talentStufe": 1,
+    "learnset": [
+      {
+        "id": "schnabelhieb",
+        "level": 1
+      },
+      {
+        "id": "fluegelschlag",
+        "level": 4
+      },
+      {
+        "id": "warnruf",
+        "level": 7
+      },
+      {
+        "id": "sturzflug",
+        "level": 12
+      }
+    ]
+  },
+  {
+    "id": "weisstorch",
+    "name": "Weißstorch",
+    "emoji": "🐦",
+    "type": "luft",
+    "rarity": 1,
+    "stats": {
+      "hp": 60,
+      "atk": 50,
+      "def": 50,
+      "spd": 55
+    },
+    "countries": [
+      "DE",
+      "PL",
+      "FR",
+      "ES",
+      "PT",
+      "IT",
+      "GR",
+      "HU",
+      "AT",
+      "CH",
+      "BE",
+      "NL",
+      "DK",
+      "SE",
+      "FI",
+      "BY",
+      "UA",
+      "RO",
+      "BG",
+      "CZ",
+      "SK",
+      "SI",
+      "HR",
+      "LT",
+      "LV",
+      "EE",
+      "RS",
+      "AL"
+    ],
+    "gattung": "vogel",
+    "talent": "tempo",
+    "talentStufe": 1,
+    "learnset": [
+      {
+        "id": "schnabelhieb",
+        "level": 1
+      },
+      {
+        "id": "fluegelschlag",
+        "level": 4
+      },
+      {
+        "id": "warnruf",
+        "level": 7
+      },
+      {
+        "id": "sturzflug",
+        "level": 12
+      }
+    ]
+  },
+  {
+    "id": "eisvogel",
+    "name": "Eisvogel",
+    "emoji": "🐦",
+    "type": "luft",
+    "rarity": 1,
+    "stats": {
+      "hp": 45,
+      "atk": 45,
+      "def": 35,
+      "spd": 80
+    },
+    "countries": [
+      "GB",
+      "IE",
+      "PT",
+      "ES",
+      "FR",
+      "BE",
+      "NL",
+      "DE",
+      "DK",
+      "NO",
+      "SE",
+      "FI",
+      "PL",
+      "CZ",
+      "SK",
+      "AT",
+      "CH",
+      "IT",
+      "SI",
+      "HR",
+      "HU",
+      "RO",
+      "BG",
+      "GR",
+      "UA",
+      "BY",
+      "LT",
+      "LV",
+      "EE",
+      "RS",
+      "AL"
+    ],
+    "gattung": "vogel",
+    "talent": "tempo",
+    "talentStufe": 1,
+    "learnset": [
+      {
+        "id": "schnabelhieb",
+        "level": 1
+      },
+      {
+        "id": "fluegelschlag",
+        "level": 4
+      },
+      {
+        "id": "warnruf",
+        "level": 7
+      },
+      {
+        "id": "sturzflug",
+        "level": 12
+      }
+    ]
+  },
+  {
+    "id": "rosaflamingo",
+    "name": "Rosaflamingo",
+    "emoji": "🦩",
+    "type": "luft",
+    "rarity": 2,
+    "stats": {
+      "hp": 60,
+      "atk": 45,
+      "def": 45,
+      "spd": 55
+    },
+    "countries": [
+      "ES",
+      "FR",
+      "IT",
+      "GR"
+    ],
+    "gattung": "vogel",
+    "talent": "tempo",
+    "talentStufe": 1,
+    "learnset": [
+      {
+        "id": "schnabelhieb",
+        "level": 1
+      },
+      {
+        "id": "fluegelschlag",
+        "level": 4
+      },
+      {
+        "id": "warnruf",
+        "level": 7
+      },
+      {
+        "id": "sturzflug",
+        "level": 12
+      }
+    ]
+  },
+  {
+    "id": "papageitaucher",
+    "name": "Papageientaucher",
+    "emoji": "🐦",
+    "type": "luft",
+    "rarity": 3,
+    "stats": {
+      "hp": 55,
+      "atk": 40,
+      "def": 50,
+      "spd": 55
+    },
+    "countries": [
+      "IS",
+      "GB",
+      "IE",
+      "NO"
+    ],
+    "gattung": "vogel",
+    "talent": "glueck",
+    "talentStufe": 2,
+    "learnset": [
+      {
+        "id": "schnabelhieb",
+        "level": 1
+      },
+      {
+        "id": "fluegelschlag",
+        "level": 4
+      },
+      {
+        "id": "warnruf",
+        "level": 7
+      },
+      {
+        "id": "sturzflug",
+        "level": 12
+      }
+    ]
+  },
+  {
+    "id": "basstoelpel",
+    "name": "Basstölpel",
+    "emoji": "🐦",
+    "type": "luft",
+    "rarity": 2,
+    "stats": {
+      "hp": 60,
+      "atk": 55,
+      "def": 45,
+      "spd": 65
+    },
+    "countries": [
+      "GB",
+      "IE",
+      "NO",
+      "IS",
+      "FR",
+      "DE",
+      "DK"
+    ],
+    "gattung": "vogel",
+    "talent": "glueck",
+    "talentStufe": 1,
+    "learnset": [
+      {
+        "id": "schnabelhieb",
+        "level": 1
+      },
+      {
+        "id": "fluegelschlag",
+        "level": 4
+      },
+      {
+        "id": "warnruf",
+        "level": 7
+      },
+      {
+        "id": "sturzflug",
+        "level": 12
+      }
+    ]
+  },
+  {
+    "id": "wiedehopf",
+    "name": "Wiedehopf",
+    "emoji": "🐦",
+    "type": "luft",
+    "rarity": 1,
+    "stats": {
+      "hp": 45,
+      "atk": 40,
+      "def": 40,
+      "spd": 60
+    },
+    "countries": [
+      "PT",
+      "ES",
+      "FR",
+      "IT",
+      "DE",
+      "AT",
+      "CH",
+      "GR",
+      "BG",
+      "RO",
+      "HR",
+      "SI",
+      "HU",
+      "SK",
+      "CZ",
+      "PL",
+      "UA",
+      "BY",
+      "RS",
+      "AL"
+    ],
+    "gattung": "vogel",
+    "talent": "tempo",
+    "talentStufe": 1,
+    "learnset": [
+      {
+        "id": "schnabelhieb",
+        "level": 1
+      },
+      {
+        "id": "fluegelschlag",
+        "level": 4
+      },
+      {
+        "id": "warnruf",
+        "level": 7
+      },
+      {
+        "id": "sturzflug",
+        "level": 12
+      }
+    ]
+  },
+  {
+    "id": "bienenfresser",
+    "name": "Bienenfresser",
+    "emoji": "🐦",
+    "type": "luft",
+    "rarity": 2,
+    "stats": {
+      "hp": 50,
+      "atk": 45,
+      "def": 40,
+      "spd": 75
+    },
+    "countries": [
+      "ES",
+      "PT",
+      "FR",
+      "IT",
+      "GR",
+      "BG",
+      "RO",
+      "HU",
+      "HR",
+      "SI",
+      "AT",
+      "SK",
+      "UA",
+      "RS",
+      "AL"
+    ],
+    "gattung": "vogel",
+    "talent": "tempo",
+    "talentStufe": 1,
+    "learnset": [
+      {
+        "id": "schnabelhieb",
+        "level": 1
+      },
+      {
+        "id": "fluegelschlag",
+        "level": 4
+      },
+      {
+        "id": "warnruf",
+        "level": 7
+      },
+      {
+        "id": "sturzflug",
+        "level": 12
+      }
+    ]
+  },
+  {
+    "id": "kuckuck",
+    "name": "Kuckuck",
+    "emoji": "🐦",
+    "type": "luft",
+    "rarity": 1,
+    "stats": {
+      "hp": 45,
+      "atk": 35,
+      "def": 40,
+      "spd": 65
+    },
+    "countries": [
+      "IE",
+      "GB",
+      "PT",
+      "ES",
+      "FR",
+      "BE",
+      "NL",
+      "DE",
+      "DK",
+      "NO",
+      "SE",
+      "FI",
+      "PL",
+      "CZ",
+      "SK",
+      "AT",
+      "CH",
+      "IT",
+      "SI",
+      "HR",
+      "HU",
+      "RO",
+      "BG",
+      "GR",
+      "UA",
+      "BY",
+      "LT",
+      "LV",
+      "EE",
+      "RS",
+      "AL"
+    ],
+    "gattung": "vogel",
+    "talent": "tempo",
+    "talentStufe": 1,
+    "learnset": [
+      {
+        "id": "schnabelhieb",
+        "level": 1
+      },
+      {
+        "id": "warnruf",
+        "level": 3
+      },
+      {
+        "id": "fluegelschlag",
+        "level": 8
+      }
+    ]
+  }
 ]

@@ -17,8 +17,6 @@ import '../game/world.dart';
 import '../widgets/dpad.dart';
 import 'battle_screen.dart';
 import 'character_screen.dart';
-import 'fishing_view.dart';
-import 'starter_screen.dart';
 import 'tierdex_screen.dart';
 import 'city_screen.dart';
 import 'menu_screens.dart';
@@ -50,6 +48,8 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
   PlayerState? _player;
   bool _busy = false;
   int _lastRegion = -1;
+  late final AnimationController _fishCtrl = AnimationController(vsync: this, duration: const Duration(milliseconds: 1400));
+  Offset? _bobber;
   late final SmoothWalker _walker = SmoothWalker(this);
   String _toast = '';
   bool _toastVisible = false;
@@ -58,6 +58,7 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
 
   @override
   void dispose() {
+    _fishCtrl.dispose();
     _walker.dispose();
     _toastTimer?.cancel();
     super.dispose();
@@ -89,28 +90,39 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
       MaterialPageRoute(builder: (_) => const CharacterScreen(), fullscreenDialog: true),
     );
     if (!mounted) return;
-    final starter = await _chooseStarter();
-    if (!mounted || starter == null) return;
     final player = PlayerState.newGame(
       _world,
-      starter,
       name: choice?.name ?? 'Trainer',
       avatar: choice?.avatar ?? 0,
     );
     setState(() => _player = player);
     _lastRegion = _world.startTown.index;
+    await _openGehege(player);
+    if (!mounted) return;
     await SaveStore.save(player);
+    setState(() {});
   }
 
-  Future<Animal?> _chooseStarter() {
-    const ids = ['igel', 'rotfuchs', 'eichhoernchen'];
-    final options = ids.map(widget.data.animalById).whereType<Animal>().toList();
-    return Navigator.of(context).push<Animal>(
+  /// Das Gehege zu Beginn: hier wählt man das Starttier. Danach ist es nicht mehr zugänglich.
+  Future<void> _openGehege(PlayerState player) async {
+    final gehege = await CityMap.load('gehege_start', folder: 'interiors');
+    if (!mounted) return;
+    await Navigator.of(context).push(
       MaterialPageRoute(
-        fullscreenDialog: true,
-        builder: (_) => StarterScreen(options: options),
+        builder: (_) => CityScreen(city: gehege, player: player, onStarter: _chooseStarter),
       ),
     );
+  }
+
+  /// Starttier aus dem Gehege übernehmen.
+  void _chooseStarter(String animalId) {
+    final player = _player;
+    final species = widget.data.animalById(animalId);
+    if (player == null || species == null) return;
+    player.party.add(Creature(species: species, level: 5));
+    player.caught.add(species.id);
+    player.seen.add(species.id);
+    SaveStore.save(player);
   }
 
   void _showSnack(String text) {
@@ -180,7 +192,7 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
     final fx = player.x + player.facingX;
     final fy = player.y + player.facingY;
     if (_world.inBounds(fx, fy) && (_world.tileAt(fx, fy) == Tile.water || _world.tileAt(fx, fy) == Tile.sea)) {
-      await _fish(_world.regionAt(fx, fy).country.code);
+      await _fish(_world.regionAt(fx, fy).country.code, Offset(fx + 0.5, fy + 0.5));
       return;
     }
     final town = _world.regionAt(player.x, player.y);
@@ -239,8 +251,8 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
     setState(() {});
   }
 
-  /// Angeln am Wasser: erst die Angelszene, danach ein Kampf nur bei Biss.
-  Future<void> _fish(String countryCode) async {
+  /// Angeln am Wasser: die Angel wird ausgeworfen, dann beißt ein Tier an oder nicht.
+  Future<void> _fish(String countryCode, Offset target) async {
     final player = _player;
     if (player == null || _busy) return;
     final hasWater = widget.data.nativeAnimals(countryCode).any((a) => a.type == AnimalType.wasser);
@@ -249,17 +261,21 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
       return;
     }
     _busy = true;
-    Audio.instance.sfx('menue');
-    final bite = await Navigator.of(context).push<bool>(
-      PageRouteBuilder<bool>(
-        opaque: false,
-        transitionDuration: Duration.zero,
-        pageBuilder: (_, __, ___) => FishingView(rng: _rng),
-      ),
-    );
+    setState(() => _bobber = target);
+    _fishCtrl.repeat(period: const Duration(milliseconds: 1400));
+    _showSnack('Du wirfst die Angel aus …');
+    await Future<void>.delayed(Duration(milliseconds: 1600 + _rng.nextInt(1400)));
     if (!mounted) return;
+    final bite = _rng.nextDouble() < 0.55;
+    if (bite) {
+      _showSnack('Ein Tier beißt an!');
+      await Future<void>.delayed(const Duration(milliseconds: 800));
+    }
+    if (!mounted) return;
+    _fishCtrl.stop();
+    setState(() => _bobber = null);
     _busy = false;
-    if (bite != true) {
+    if (!bite) {
       _showSnack('Diesmal hat nichts angebissen.');
       return;
     }
@@ -299,7 +315,7 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
     _busy = true;
     final outcome = await battleTransition<BattleOutcome>(
       context,
-      () => BattleScreen(player: player, wild: wild, rng: _rng),
+      () => BattleScreen(player: player, data: widget.data, wild: wild, rng: _rng),
     );
     if (!mounted) return;
     _busy = false;
@@ -401,13 +417,15 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
           children: [
             Positioned.fill(
               child: AnimatedBuilder(
-                animation: _walker.controller,
+                animation: Listenable.merge([_walker.controller, _fishCtrl]),
                 builder: (context, _) => CustomPaint(
                   painter: WorldPainter(
                     world: _world,
                     player: player,
                     playerPos: _walker.position(Offset(player.x + 0.5, player.y + 0.5)),
                     bob: _walker.bob,
+                    bobber: _bobber,
+                    bobT: _fishCtrl.value,
                   ),
                 ),
               ),

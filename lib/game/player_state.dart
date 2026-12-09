@@ -47,19 +47,19 @@ class PlayerState {
     Set<String>? seen,
   }) : seen = seen ?? <String>{};
 
-  factory PlayerState.newGame(World world, Animal starter, {String name = 'Trainer', int avatar = 0}) =>
+  factory PlayerState.newGame(World world, {String name = 'Trainer', int avatar = 0}) =>
       PlayerState(
         name: name,
         avatar: avatar,
         x: world.startTown.entryX,
         y: world.startTown.entryY,
-        party: [Creature(species: starter, level: 5)],
+        party: [],
         box: [],
         coins: 100,
         nets: 10,
         greatNets: 2,
-        caught: {starter.id},
-        seen: {starter.id},
+        caught: {},
+        seen: {},
       );
 
   Map<String, dynamic> toJson() => {

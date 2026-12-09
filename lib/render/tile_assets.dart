@@ -71,7 +71,8 @@ class TileAssets {
   void drawTile(Canvas canvas, String name, Rect dst, Paint paint) {
     final e = tiles[name];
     if (e == null) {
-      canvas.drawRect(dst, Paint()..color = const Color(0xFFFF00FF));
+      // Unbekannter Name: stattdessen Wiese, nie eine Fehlfarbe.
+      if (name != 'wiese_1') drawTile(canvas, 'wiese_1', dst, paint);
       return;
     }
     canvas.drawImageRect(atlases[e.atlas]!, e.rect, dst, paint);

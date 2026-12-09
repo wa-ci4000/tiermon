@@ -31,6 +31,7 @@ String terrainName({
   required String prefix,
   required SameTerrain same,
   required int hash,
+  String? fill,
 }) {
   final n = same(0, -1);
   final e = same(1, 0);
@@ -50,7 +51,7 @@ String terrainName({
     if (!same(1, 1)) return '${prefix}_innenecke_so';
     if (!same(-1, 1)) return '${prefix}_innenecke_sw';
     if (!same(-1, -1)) return '${prefix}_innenecke_nw';
-    return '${prefix}_dicht_${hash.isEven ? 1 : 2}';
+    return fill ?? '${prefix}_dicht_${hash.isEven ? 1 : 2}';
   }
   if (sides.length == 1) return '${prefix}_kante_${sides.first}';
   if (sides.length == 2) {

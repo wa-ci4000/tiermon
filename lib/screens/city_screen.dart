@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math';
 
 import 'package:flutter/material.dart';
 
@@ -22,8 +23,10 @@ const double kCityTile = 32;
 class CityScreen extends StatefulWidget {
   final CityMap city;
   final PlayerState player;
+  /// Wird beim Wählen eines Starttiers im Gehege mit der Tier-ID aufgerufen.
+  final void Function(String animalId)? onStarter;
 
-  const CityScreen({super.key, required this.city, required this.player});
+  const CityScreen({super.key, required this.city, required this.player, this.onStarter});
 
   @override
   State<CityScreen> createState() => _CityScreenState();
@@ -33,6 +36,9 @@ class _CityScreenState extends State<CityScreen> with TickerProviderStateMixin {
   late int _x;
   late int _y;
   bool _busy = false;
+  /// Aktuelle Position der Starttiere im Gehege (sie wandern umher).
+  final Map<String, Offset> _npcPos = {};
+  Timer? _wander;
   late final SmoothWalker _walker = SmoothWalker(this);
   String _toast = '';
   bool _toastVisible = false;
@@ -59,6 +65,12 @@ class _CityScreenState extends State<CityScreen> with TickerProviderStateMixin {
     super.initState();
     _x = widget.city.spawnX;
     _y = widget.city.spawnY;
+    for (final n in widget.city.npcs) {
+      _npcPos[n.id] = Offset(n.x.toDouble(), n.y.toDouble());
+    }
+    if (widget.city.npcs.any((n) => n.role == 'starter')) {
+      _wander = Timer.periodic(const Duration(milliseconds: 1100), (_) => _wanderStarters());
+    }
     Audio.instance.setScene(widget.city.tileset == 'stadt' ? 'stadt' : 'innenraum');
   }
 
@@ -66,9 +78,88 @@ class _CityScreenState extends State<CityScreen> with TickerProviderStateMixin {
   void dispose() {
     _cross.dispose();
     _courier.dispose();
+    _wander?.cancel();
     _walker.dispose();
     _toastTimer?.cancel();
     super.dispose();
+  }
+
+  CityNpc? _npcAt(int x, int y) {
+    for (final n in widget.city.npcs) {
+      final p = _npcPos[n.id] ?? Offset(n.x.toDouble(), n.y.toDouble());
+      if (p.dx.toInt() == x && p.dy.toInt() == y) return n;
+    }
+    return null;
+  }
+
+  bool _npcOccupied(int x, int y, {required String except}) {
+    for (final n in widget.city.npcs) {
+      if (n.id == except) continue;
+      final p = _npcPos[n.id] ?? Offset(n.x.toDouble(), n.y.toDouble());
+      if (p.dx.toInt() == x && p.dy.toInt() == y) return true;
+    }
+    return false;
+  }
+
+  /// Starttiere schlendern zufällig durchs Gehege.
+  void _wanderStarters() {
+    if (!mounted) return;
+    final rng = Random();
+    final dirs = [
+      [1, 0],
+      [-1, 0],
+      [0, 1],
+      [0, -1],
+      [0, 0],
+    ];
+    setState(() {
+      for (final n in widget.city.npcs) {
+        if (n.role != 'starter') continue;
+        final cur = _npcPos[n.id]!;
+        final d = dirs[rng.nextInt(dirs.length)];
+        final nx = cur.dx.toInt() + d[0];
+        final ny = cur.dy.toInt() + d[1];
+        if (!widget.city.isWalkable(nx, ny)) continue;
+        if (nx == _x && ny == _y) continue;
+        if (_npcOccupied(nx, ny, except: n.id)) continue;
+        _npcPos[n.id] = Offset(nx.toDouble(), ny.toDouble());
+      }
+    });
+  }
+
+  /// Ein Starttier ansprechen: groß zeigen und fragen.
+  Future<void> _starterTalk(CityNpc npc) async {
+    if (widget.player.party.isNotEmpty) {
+      _snack('Du hast schon ein Starttier.');
+      return;
+    }
+    final yes = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(npc.name),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Image.asset(
+              'assets/kampf/front/${npc.id}.png',
+              width: 180,
+              height: 180,
+              filterQuality: FilterQuality.none,
+            ),
+            const SizedBox(height: 8),
+            Text('Möchtest du ${npc.name} als Starttier haben?', textAlign: TextAlign.center),
+          ],
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Nein')),
+          FilledButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('Ja')),
+        ],
+      ),
+    );
+    if (yes != true || !mounted) return;
+    widget.onStarter?.call(npc.id);
+    _snack('${npc.name} ist jetzt dein Starttier!');
+    setState(() {});
   }
 
   void _snack(String text) {
@@ -92,7 +183,7 @@ class _CityScreenState extends State<CityScreen> with TickerProviderStateMixin {
     widget.player.facingX = dx;
     widget.player.facingY = dy;
 
-    final npc = city.npcAt(nx, ny);
+    final npc = _npcAt(nx, ny);
     if (npc != null) {
       setState(() {});
       _talk(npc);
@@ -110,6 +201,10 @@ class _CityScreenState extends State<CityScreen> with TickerProviderStateMixin {
     });
     _walker.step(from, Offset(nx + 0.5, ny + 0.5));
     if (city.isExit(nx, ny)) {
+      if (city.id == 'gehege_start' && widget.player.party.isEmpty) {
+        _snack('Wähle zuerst dein Starttier.');
+        return false;
+      }
       Navigator.pop(context);
       return false;
     }
@@ -146,6 +241,8 @@ class _CityScreenState extends State<CityScreen> with TickerProviderStateMixin {
         await _shopTalk(npc);
       case 'home':
         await _homeTalk(npc);
+      case 'starter':
+        await _starterTalk(npc);
     }
   }
 
@@ -358,11 +455,18 @@ class _CityScreenState extends State<CityScreen> with TickerProviderStateMixin {
                   ),
                 for (final n in city.npcs)
                   Positioned(
-                    left: n.x * kCityTile,
-                    top: n.y * kCityTile,
+                    left: (_npcPos[n.id]?.dx ?? n.x.toDouble()) * kCityTile,
+                    top: (_npcPos[n.id]?.dy ?? n.y.toDouble()) * kCityTile,
                     width: kCityTile,
                     height: kCityTile,
-                    child: FigurePreview(sheet: n.id, size: kCityTile),
+                    child: n.role == 'starter'
+                        ? Image.asset(
+                            'assets/kampf/front/${n.id}.png',
+                            width: kCityTile,
+                            height: kCityTile,
+                            filterQuality: FilterQuality.none,
+                          )
+                        : FigurePreview(sheet: n.id, size: kCityTile),
                   ),
                 Positioned(
                   left: (pos.dx - 0.5) * kCityTile,
@@ -556,7 +660,7 @@ class CityPainter extends CustomPainter {
           case '~':
             a.drawTile(
               canvas,
-              terrainName(prefix: 'binnenwasser', same: (dx, dy) => _at(x + dx, y + dy) == '~', hash: h),
+              terrainName(prefix: 'binnenwasser', same: (dx, dy) => _at(x + dx, y + dy) == '~', hash: h, fill: 'binnenwasser_mitte'),
               dst,
               paint,
             );
