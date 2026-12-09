@@ -14,14 +14,16 @@ class TileAssets {
   final Map<String, _Entry> tiles;
   final Map<String, ui.Image> sheets;
   final Map<String, ui.Image> strips;
+  final Map<String, ui.Image> sprites;
 
-  TileAssets._(this.atlases, this.tiles, this.sheets, this.strips);
+  TileAssets._(this.atlases, this.tiles, this.sheets, this.strips, this.sprites);
 
   static const _sheetNames = [
     'figur1', 'figur2', 'figur3', 'figur4', 'dr_lena', 'greta', 'mila', 'oma_ilse', 'kurier',
   ];
 
   static const _stripNames = ['kampfbeginn', 'netzwurf', 'koeder', 'abwehrspray'];
+  static const _buildingSprites = ['tierarztpraxis', 'supermarkt', 'baeckerei', 'postfiliale', 'wohnhaus'];
 
   static Future<void> load() async {
     if (_instance != null) return;
@@ -51,7 +53,11 @@ class TileAssets {
     for (final s in _stripNames) {
       strips[s] = await _decode('assets/kampf/effekte/$s.png');
     }
-    _instance = TileAssets._(atlases, tiles, sheets, strips);
+    final sprites = <String, ui.Image>{};
+    for (final s in _buildingSprites) {
+      sprites[s] = await _decode('assets/sprites/buildings/$s.png');
+    }
+    _instance = TileAssets._(atlases, tiles, sheets, strips, sprites);
   }
 
   static Future<ui.Image> _decode(String asset) async {
