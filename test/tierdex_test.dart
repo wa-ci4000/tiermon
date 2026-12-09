@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tiermon/game/player_state.dart';
-import 'package:tiermon/screens/lexikon_screen.dart';
+import 'package:tiermon/screens/tierdex_screen.dart';
 
 PlayerState _player({Set<String> caught = const {}, Set<String> seen = const {}}) => PlayerState(
       name: 'Test',
@@ -17,7 +17,7 @@ PlayerState _player({Set<String> caught = const {}, Set<String> seen = const {}}
     );
 
 void main() {
-  test('Lexikon-Status: gefangen, begegnet, unbekannt', () {
+  test('Tierdex-Status: gefangen, begegnet, unbekannt', () {
     final p = _player(caught: {'elch'}, seen: {'elch', 'wolf'});
     expect(dexStatus(p, 'elch'), DexStatus.caught);
     expect(dexStatus(p, 'wolf'), DexStatus.seen);

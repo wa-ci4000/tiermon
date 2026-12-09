@@ -11,7 +11,7 @@ import '../game/world.dart';
 import '../widgets/dpad.dart';
 import 'battle_screen.dart';
 import 'character_screen.dart';
-import 'lexikon_screen.dart';
+import 'tierdex_screen.dart';
 import 'city_screen.dart';
 import 'menu_screens.dart';
 import 'world_painter.dart';
@@ -102,9 +102,10 @@ class _OverworldScreenState extends State<OverworldScreen> {
     );
   }
 
-  Future<void> _move(int dx, int dy) async {
+  /// Ein Schritt. Gibt true zurück, wenn der Schritt gelungen ist und das Halten weiterlaufen darf.
+  bool _move(int dx, int dy) {
     final player = _player;
-    if (player == null || _busy) return;
+    if (player == null || _busy) return false;
     setState(() {
       player.facingX = dx;
       player.facingY = dy;
@@ -112,16 +113,16 @@ class _OverworldScreenState extends State<OverworldScreen> {
 
     final nx = player.x + dx;
     final ny = player.y + dy;
-    if (!_world.inBounds(nx, ny)) return;
+    if (!_world.inBounds(nx, ny)) return false;
 
     final door = _world.doorAt(nx, ny);
     if (door != null) {
-      await _enterBuilding(door);
-      return;
+      _enterBuilding(door);
+      return false;
     }
 
     final tile = _world.tileAt(nx, ny);
-    if (!World.isWalkable(tile)) return;
+    if (!World.isWalkable(tile)) return false;
 
     setState(() {
       player.x = nx;
@@ -137,13 +138,14 @@ class _OverworldScreenState extends State<OverworldScreen> {
     }
 
     if (tile == Tile.cave) {
-      await _enterCave();
-      return;
+      _enterCave();
+      return false;
     }
-
     if (tile == Tile.tall && player.repellentSteps == 0 && _rng.nextDouble() < tallGrassEncounterChance) {
-      await _wildEncounter(region.country.code, fishing: false);
+      _wildEncounter(region.country.code, fishing: false);
+      return false;
     }
+    return true;
   }
 
   Future<void> _onActionPressed() async {
@@ -330,12 +332,12 @@ class _OverworldScreenState extends State<OverworldScreen> {
             ),
             ListTile(
               leading: const Icon(Icons.menu_book),
-              title: const Text('Lexikon'),
+              title: const Text('Tierdex'),
               onTap: () {
                 Navigator.pop(ctx);
                 Navigator.push(
                   context,
-                  MaterialPageRoute(builder: (_) => LexikonScreen(data: widget.data, player: player)),
+                  MaterialPageRoute(builder: (_) => TierdexScreen(data: widget.data, player: player)),
                 );
               },
             ),

@@ -64,19 +64,25 @@ class _CityScreenState extends State<CityScreen> with TickerProviderStateMixin {
     );
   }
 
-  void _move(int dx, int dy) {
-    if (_busy) return;
+  /// Ein Schritt. Gibt true zurück, wenn das Halten weiterlaufen darf.
+  bool _move(int dx, int dy) {
+    if (_busy) return false;
     final nx = _x + dx;
     final ny = _y + dy;
     final city = widget.city;
     widget.player.facingX = dx;
     widget.player.facingY = dy;
+
     final npc = city.npcAt(nx, ny);
     if (npc != null) {
+      setState(() {});
       _talk(npc);
-      return;
+      return false;
     }
-    if (!city.isWalkable(nx, ny)) return;
+    if (!city.isWalkable(nx, ny)) {
+      setState(() {});
+      return false;
+    }
     widget.player.stepFrame = 1 - widget.player.stepFrame;
     setState(() {
       _x = nx;
@@ -84,10 +90,14 @@ class _CityScreenState extends State<CityScreen> with TickerProviderStateMixin {
     });
     if (city.isExit(nx, ny)) {
       Navigator.pop(context);
-      return;
+      return false;
     }
     final building = city.buildingAtEntrance(nx, ny);
-    if (building != null) _enter(building);
+    if (building != null) {
+      _enter(building);
+      return false;
+    }
+    return true;
   }
 
   /// Betritt ein Gebäude. Gebäude mit Innenraum öffnen die Innenraum-Karte.

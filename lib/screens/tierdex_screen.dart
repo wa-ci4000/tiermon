@@ -5,7 +5,7 @@ import '../data/models.dart';
 import '../game/player_state.dart';
 import '../widgets/animal_sprite.dart';
 
-/// Status eines Tieres im Lexikon.
+/// Status eines Tieres in der Tierdex.
 enum DexStatus { unknown, seen, caught }
 
 DexStatus dexStatus(PlayerState player, String id) {
@@ -16,12 +16,12 @@ DexStatus dexStatus(PlayerState player, String id) {
 
 const _silhouette = ColorFilter.mode(Color(0xFF202020), BlendMode.srcATop);
 
-/// Lexikon nach Vorbild des Pokédex: jedes Tier mit Nummer und Status.
-class LexikonScreen extends StatelessWidget {
+/// Tierdex nach Vorbild des Pokédex: jedes Tier mit Nummer und Status.
+class TierdexScreen extends StatelessWidget {
   final GameData data;
   final PlayerState player;
 
-  const LexikonScreen({super.key, required this.data, required this.player});
+  const TierdexScreen({super.key, required this.data, required this.player});
 
   @override
   Widget build(BuildContext context) {
@@ -29,7 +29,7 @@ class LexikonScreen extends StatelessWidget {
     final caught = data.animals.where((a) => dexStatus(player, a.id) == DexStatus.caught).length;
     final seen = data.animals.where((a) => dexStatus(player, a.id) != DexStatus.unknown).length;
     return Scaffold(
-      appBar: AppBar(title: const Text('Lexikon')),
+      appBar: AppBar(title: const Text('Tierdex')),
       body: Column(
         children: [
           Padding(
@@ -63,7 +63,7 @@ class LexikonScreen extends StatelessWidget {
                       ? null
                       : () => Navigator.push(
                             context,
-                            MaterialPageRoute(builder: (_) => LexikonDetail(data: data, player: player, animal: a)),
+                            MaterialPageRoute(builder: (_) => TierdexDetail(data: data, player: player, animal: a)),
                           ),
                 );
               },
@@ -120,12 +120,12 @@ Color _statusColor(DexStatus status) {
 }
 
 /// Detailseite eines Tieres. Gesehene Tiere zeigen nur die Silhouette.
-class LexikonDetail extends StatelessWidget {
+class TierdexDetail extends StatelessWidget {
   final GameData data;
   final PlayerState player;
   final Animal animal;
 
-  const LexikonDetail({super.key, required this.data, required this.player, required this.animal});
+  const TierdexDetail({super.key, required this.data, required this.player, required this.animal});
 
   @override
   Widget build(BuildContext context) {
@@ -133,7 +133,7 @@ class LexikonDetail extends StatelessWidget {
     final countries = animal.countries.map((c) => data.countryByCode(c)?.name ?? c).join(', ');
     final stars = List.generate(animal.rarity, (_) => '★').join();
     return Scaffold(
-      appBar: AppBar(title: Text(status == DexStatus.caught ? animal.name : 'Lexikon')),
+      appBar: AppBar(title: Text(status == DexStatus.caught ? animal.name : 'Tierdex')),
       body: ListView(
         padding: const EdgeInsets.all(20),
         children: [

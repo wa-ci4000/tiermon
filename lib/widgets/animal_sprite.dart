@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../data/models.dart';
 
-/// Zeigt das Pixel-Sprite eines Tieres. Fällt auf das Emoji zurück, falls die Datei fehlt.
+/// Zeigt das Tier von vorne aus dem Kampf-Set (kampf/front). Fällt auf das Emoji zurück.
 class AnimalSprite extends StatelessWidget {
   final Animal animal;
   final double size;
@@ -12,7 +12,7 @@ class AnimalSprite extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Image.asset(
-      'assets/sprites/animals/${animal.id}.png',
+      'assets/kampf/front/${animal.id}.png',
       width: size,
       height: size,
       filterQuality: FilterQuality.none,
