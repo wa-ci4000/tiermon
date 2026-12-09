@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import '../data/models.dart';
@@ -9,7 +11,9 @@ import '../data/texte.dart';
 import '../game/shop.dart';
 import '../render/tile_assets.dart';
 import '../widgets/dpad.dart';
+import '../render/walker.dart';
 import '../widgets/tile_widgets.dart';
+import '../widgets/toast.dart';
 import '../render/autotile.dart';
 
 const double kCityTile = 32;
@@ -29,6 +33,10 @@ class _CityScreenState extends State<CityScreen> with TickerProviderStateMixin {
   late int _x;
   late int _y;
   bool _busy = false;
+  late final SmoothWalker _walker = SmoothWalker(this);
+  String _toast = '';
+  bool _toastVisible = false;
+  Timer? _toastTimer;
 
   /// Rotes Kreuz über der Tierärztin beim Heilen.
   late final AnimationController _cross = AnimationController(
@@ -58,18 +66,26 @@ class _CityScreenState extends State<CityScreen> with TickerProviderStateMixin {
   void dispose() {
     _cross.dispose();
     _courier.dispose();
+    _walker.dispose();
+    _toastTimer?.cancel();
     super.dispose();
   }
 
   void _snack(String text) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(text), duration: const Duration(seconds: 2)),
-    );
+    if (!mounted) return;
+    _toastTimer?.cancel();
+    setState(() {
+      _toast = text;
+      _toastVisible = true;
+    });
+    _toastTimer = Timer(const Duration(seconds: 2), () {
+      if (mounted) setState(() => _toastVisible = false);
+    });
   }
 
-  /// Ein Schritt. Gibt true zurück, wenn das Halten weiterlaufen darf.
   bool _move(int dx, int dy) {
     if (_busy) return false;
+    if (_walker.busy) return true;
     final nx = _x + dx;
     final ny = _y + dy;
     final city = widget.city;
@@ -86,12 +102,13 @@ class _CityScreenState extends State<CityScreen> with TickerProviderStateMixin {
       setState(() {});
       return false;
     }
-    Audio.instance.sfx('schritt');
+    final from = Offset(_x + 0.5, _y + 0.5);
     widget.player.stepFrame = 1 - widget.player.stepFrame;
     setState(() {
       _x = nx;
       _y = ny;
     });
+    _walker.step(from, Offset(nx + 0.5, ny + 0.5));
     if (city.isExit(nx, ny)) {
       Navigator.pop(context);
       return false;
@@ -104,7 +121,6 @@ class _CityScreenState extends State<CityScreen> with TickerProviderStateMixin {
     return true;
   }
 
-  /// Betritt ein Gebäude. Gebäude mit Innenraum öffnen die Innenraum-Karte.
   Future<void> _enter(CityBuilding building) async {
     final interiorId = building.interior;
     if (interiorId == null) {
@@ -302,8 +318,9 @@ class _CityScreenState extends State<CityScreen> with TickerProviderStateMixin {
     final city = widget.city;
     final mapW = city.width * kCityTile;
     final mapH = city.height * kCityTile;
-    final cx = (_x + 0.5) * kCityTile;
-    final cy = (_y + 0.5) * kCityTile;
+    final pos = _walker.position(Offset(_x + 0.5, _y + 0.5));
+    final cx = pos.dx * kCityTile;
+    final cy = pos.dy * kCityTile;
     final double ox = mapW <= box.maxWidth
         ? (box.maxWidth - mapW) / 2
         : (box.maxWidth / 2 - cx).clamp(box.maxWidth - mapW, 0.0).toDouble();
@@ -314,6 +331,12 @@ class _CityScreenState extends State<CityScreen> with TickerProviderStateMixin {
     return ClipRect(
       child: Stack(
         children: [
+          Positioned(
+            top: 8,
+            left: 12,
+            right: 12,
+            child: IgnorePointer(child: ToastBubble(text: _toast, visible: _toastVisible)),
+          ),
           Positioned(
             left: ox,
             top: oy,
@@ -342,8 +365,8 @@ class _CityScreenState extends State<CityScreen> with TickerProviderStateMixin {
                     child: FigurePreview(sheet: n.id, size: kCityTile),
                   ),
                 Positioned(
-                  left: _x * kCityTile,
-                  top: _y * kCityTile,
+                  left: (pos.dx - 0.5) * kCityTile,
+                  top: (pos.dy - 0.5 - _walker.bob * 0.1) * kCityTile,
                   width: kCityTile,
                   height: kCityTile,
                   child: FigurePreview(sheet: 'figur${widget.player.avatar + 1}', col: widget.player.stepFrame, row: sheetRowFor(dx: widget.player.facingX, dy: widget.player.facingY), size: kCityTile),
@@ -443,7 +466,14 @@ class _CityScreenState extends State<CityScreen> with TickerProviderStateMixin {
       appBar: AppBar(title: Text(widget.city.name)),
       body: Column(
         children: [
-          Expanded(child: LayoutBuilder(builder: (context, box) => _viewport(box))),
+          Expanded(
+            child: LayoutBuilder(
+              builder: (context, box) => AnimatedBuilder(
+                animation: _walker.controller,
+                builder: (context, _) => _viewport(box),
+              ),
+            ),
+          ),
           Padding(
             padding: const EdgeInsets.all(12),
             child: Row(

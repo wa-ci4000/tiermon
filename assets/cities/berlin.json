@@ -72,7 +72,7 @@
     {
       "id": "tierarztpraxis",
       "name": "Tierarztpraxis",
-      "sprite": "tierarztpraxis",
+      "sprite": "tierarztpraxis_top",
       "x": 20,
       "y": 2,
       "action": "interior",

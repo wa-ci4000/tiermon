@@ -1,0 +1,34 @@
+# Noch offene Arten
+
+- Alpensalamander (*Salamandra atra*) – `alpensalamander`
+- Alpensteinbock (*Capra ibex*) – `alpensteinbock`
+- Aspisviper (*Vipera aspis*) – `aspisviper`
+- Europäische Sumpfschildkröte (*Emys orbicularis*) – `europaeische_sumpfschildkroete`
+- Feldhase (*Lepus europaeus*) – `feldhase`
+- Feuersalamander (*Salamandra salamandra*) – `feuersalamander`
+- Hirschkäfer (*Lucanus cervus*) – `hirschkaefer`
+- Kreuzotter (*Vipera berus*) – `kreuzotter`
+- Maikäfer (*Melolontha melolontha*) – `maikaefer`
+- Mauereidechse (*Podarcis muralis*) – `mauereidechse`
+- Mufflon (*Ovis gmelini*) – `mufflon`
+- Pardelluchs (*Lynx pardinus*) – `pardelluchs`
+- Polarfuchs (*Vulpes lagopus*) – `polarfuchs`
+- Rentier (*Rangifer tarandus*) – `rentier`
+- Schneehase (*Lepus timidus*) – `schneehase`
+- Smaragdeidechse (*Lacerta viridis*) – `smaragdeidechse`
+- Spanischer Steinbock (*Capra pyrenaica*) – `spanischer_steinbock`
+- Vielfraß (*Gulo gulo*) – `vielfrass`
+- Wildkaninchen (*Oryctolagus cuniculus*) – `wildkaninchen`
+- Wildkatze (*Felis silvestris*) – `wildkatze`
+- Atlantischer Lachs (*Salmo salar*) – `atlantischer_lachs`
+- Blauhai (*Prionace glauca*) – `blauhai`
+- Europäischer Aal (*Anguilla anguilla*) – `europaeischer_aal`
+- Europäischer Hummer (*Homarus gammarus*) – `europaeischer_hummer`
+- Fischotter (*Lutra lutra*) – `fischotter`
+- Gemeine Sepia (*Sepia officinalis*) – `gemeine_sepia`
+- Gemeiner Krake (*Octopus vulgaris*) – `gemeiner_krake`
+- Großer Tümmler (*Tursiops truncatus*) – `grosser_tuemmler`
+- Mittelmeer-Mönchsrobbe (*Monachus monachus*) – `moenchsrobbe`
+- Schweinswal (*Phocoena phocoena*) – `schweinswal`
+- Apollofalter (*Parnassius apollo*) – `apollofalter`
+- Kaiseradler (*Aquila heliaca*) – `kaiseradler`

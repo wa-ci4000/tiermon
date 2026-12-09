@@ -1,0 +1,330 @@
+{
+  "tierlaute": [
+    {
+      "id": "alpenmurmeltier",
+      "tier": "Alpenmurmeltier",
+      "titel": "File:Alpine marmot call.wav",
+      "urheber": "TanguyLoïs",
+      "lizenz": "CC BY-SA 4.0",
+      "lizenzlink": "https://creativecommons.org/licenses/by-sa/4.0",
+      "quelle": "https://commons.wikimedia.org/wiki/File:Alpine_marmot_call.wav"
+    },
+    {
+      "id": "biber",
+      "tier": "Biber",
+      "titel": "iNaturalist Sound 2228242",
+      "urheber": "(c) Andrejus Gaidamavičius, some rights reserved (CC BY)",
+      "lizenz": "CC BY 4.0",
+      "lizenzlink": "https://creativecommons.org/licenses/by/4.0/",
+      "quelle": "https://www.inaturalist.org/observations/414556307"
+    },
+    {
+      "id": "braunbaer",
+      "tier": "Braunbär",
+      "titel": "File:Yellowstone sound library - Grizzly Bear vocalizations - 001.mp3",
+      "urheber": "NPS & MSU Acoustic Atlas / Jennifer Jerrett",
+      "lizenz": "Public domain",
+      "lizenzlink": "",
+      "quelle": "https://commons.wikimedia.org/wiki/File:Yellowstone_sound_library_-_Grizzly_Bear_vocalizations_-_001.mp3"
+    },
+    {
+      "id": "dachs",
+      "tier": "Dachs",
+      "titel": "File:European Badger (Meles meles) (W1CDR0001490 BD4).ogg",
+      "urheber": "This file has been provided by the British Library from its digital collections. Links to the British Library's website may be broken as the library recovers from a October 2023 cyber attack, and will be updated once material becomes accessible online. For more information on the attack see:  https://www.bl.uk/about/cyber-attack  It is also  made available on a British Library website .",
+      "lizenz": "CC BY-SA 4.0",
+      "lizenzlink": "https://creativecommons.org/licenses/by-sa/4.0",
+      "quelle": "https://commons.wikimedia.org/wiki/File:European_Badger_(Meles_meles)_(W1CDR0001490_BD4).ogg"
+    },
+    {
+      "id": "eichhoernchen",
+      "tier": "Eichhörnchen",
+      "titel": "iNaturalist Sound 1741686",
+      "urheber": "(c) Slaven Kljucanin, some rights reserved (CC BY)",
+      "lizenz": "CC BY 4.0",
+      "lizenzlink": "https://creativecommons.org/licenses/by/4.0/",
+      "quelle": "https://www.inaturalist.org/observations/334825241"
+    },
+    {
+      "id": "elch",
+      "tier": "Elch",
+      "titel": "iNaturalist Sound 1125768",
+      "urheber": "(c) Linda Lötjönen, some rights reserved (CC BY)",
+      "lizenz": "CC BY 4.0",
+      "lizenzlink": "https://creativecommons.org/licenses/by/4.0/",
+      "quelle": "https://www.inaturalist.org/observations/228107348"
+    },
+    {
+      "id": "eurasischer_luchs",
+      "tier": "Eurasischer Luchs",
+      "titel": "iNaturalist Sound 1810241",
+      "urheber": "(c) Aurelijus Narbutas, some rights reserved (CC BY)",
+      "lizenz": "CC BY 4.0",
+      "lizenzlink": "https://creativecommons.org/licenses/by/4.0/",
+      "quelle": "https://www.inaturalist.org/observations/343477386"
+    },
+    {
+      "id": "igel",
+      "tier": "Europäischer Igel",
+      "titel": "File:Braunigel Drohgeräusche.ogg",
+      "urheber": "Richard Huber",
+      "lizenz": "CC BY-SA 4.0",
+      "lizenzlink": "https://creativecommons.org/licenses/by-sa/4.0",
+      "quelle": "https://commons.wikimedia.org/wiki/File:Braunigel_Drohger%C3%A4usche.ogg"
+    },
+    {
+      "id": "grauwolf",
+      "tier": "Grauwolf",
+      "titel": "iNaturalist Sound 2162391",
+      "urheber": "(c) Konshau Duman, some rights reserved (CC BY)",
+      "lizenz": "CC BY 4.0",
+      "lizenzlink": "https://creativecommons.org/licenses/by/4.0/",
+      "quelle": "https://www.inaturalist.org/observations/400494698"
+    },
+    {
+      "id": "gaemse",
+      "tier": "Gämse",
+      "titel": "iNaturalist Sound 842341",
+      "urheber": "(c) Luca Milan Neuhaus, some rights reserved (CC BY)",
+      "lizenz": "CC BY 4.0",
+      "lizenzlink": "https://creativecommons.org/licenses/by/4.0/",
+      "quelle": "https://www.inaturalist.org/observations/190197357"
+    },
+    {
+      "id": "rotfuchs",
+      "tier": "Rotfuchs",
+      "titel": "File:Bellender Fuchs.ogg",
+      "urheber": "Jugrü",
+      "lizenz": "CC BY-SA 3.0",
+      "lizenzlink": "https://creativecommons.org/licenses/by-sa/3.0",
+      "quelle": "https://commons.wikimedia.org/wiki/File:Bellender_Fuchs.ogg"
+    },
+    {
+      "id": "rothirsch",
+      "tier": "Rothirsch",
+      "titel": "File:Hirsch roehrt.ogg",
+      "urheber": "Jugrü",
+      "lizenz": "CC BY-SA 3.0",
+      "lizenzlink": "https://creativecommons.org/licenses/by-sa/3.0",
+      "quelle": "https://commons.wikimedia.org/wiki/File:Hirsch_roehrt.ogg"
+    },
+    {
+      "id": "teichfrosch",
+      "tier": "Teichfrosch",
+      "titel": "File:Edible frogs, sounds. May. The Village of Krzemienica, Łódź Voivodeship, Poland.ogg",
+      "urheber": "WrS.tm.pl",
+      "lizenz": "Public domain",
+      "lizenzlink": "",
+      "quelle": "https://commons.wikimedia.org/wiki/File:Edible_frogs,_sounds._May._The_Village_of_Krzemienica,_%C5%81%C3%B3d%C5%BA_Voivodeship,_Poland.ogg"
+    },
+    {
+      "id": "wildschwein",
+      "tier": "Wildschwein",
+      "titel": "iNaturalist Sound 1726840",
+      "urheber": "(c) Leon Haag-Fank, some rights reserved (CC BY)",
+      "lizenz": "CC BY 4.0",
+      "lizenzlink": "https://creativecommons.org/licenses/by/4.0/",
+      "quelle": "https://www.inaturalist.org/observations/332453179"
+    },
+    {
+      "id": "wisent",
+      "tier": "Wisent",
+      "titel": "File:Two.european.bison.grunting.ogg",
+      "urheber": "LokYYs",
+      "lizenz": "CC BY-SA 4.0",
+      "lizenzlink": "https://creativecommons.org/licenses/by-sa/4.0",
+      "quelle": "https://commons.wikimedia.org/wiki/File:Two.european.bison.grunting.ogg"
+    },
+    {
+      "id": "buckelwal",
+      "tier": "Buckelwal",
+      "titel": "File:Humpback whale moo.ogg",
+      "urheber": "\"The recordings available here were made by the National Park Service, using a hydrophone that is anchored near the mouth of Glacier Bay, Alaska for the purpose of monitoring ambient noise.\"",
+      "lizenz": "Public domain",
+      "lizenzlink": "",
+      "quelle": "https://commons.wikimedia.org/wiki/File:Humpback_whale_moo.ogg"
+    },
+    {
+      "id": "kegelrobbe",
+      "tier": "Kegelrobbe",
+      "titel": "iNaturalist Sound 2189642",
+      "urheber": "(c) Sam Hambly, some rights reserved (CC BY)",
+      "lizenz": "CC BY 4.0",
+      "lizenzlink": "https://creativecommons.org/licenses/by/4.0/",
+      "quelle": "https://www.inaturalist.org/observations/406850446"
+    },
+    {
+      "id": "pottwal",
+      "tier": "Pottwal",
+      "titel": "File:Sperm Whale Normal Clicks.ogg",
+      "urheber": "National Oceanic and Atmospheric Administration",
+      "lizenz": "Public domain",
+      "lizenzlink": "",
+      "quelle": "https://commons.wikimedia.org/wiki/File:Sperm_Whale_Normal_Clicks.ogg"
+    },
+    {
+      "id": "schwertwal",
+      "tier": "Schwertwal",
+      "titel": "File:Killer whale residents broadband.ogg",
+      "urheber": "Namensnennung gemäß Commons-Dateiseite",
+      "lizenz": "Public domain",
+      "lizenzlink": "",
+      "quelle": "https://commons.wikimedia.org/wiki/File:Killer_whale_residents_broadband.ogg"
+    },
+    {
+      "id": "seehund",
+      "tier": "Seehund",
+      "titel": "iNaturalist Sound 2230372",
+      "urheber": "no rights reserved",
+      "lizenz": "CC0 1.0",
+      "lizenzlink": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "quelle": "https://www.inaturalist.org/observations/414909800"
+    },
+    {
+      "id": "alpenschneehuhn",
+      "tier": "Alpenschneehuhn",
+      "titel": "File:Ptarmigan (Lagopus mutus) (W1CDR0001418 BD38).ogg",
+      "urheber": "This file has been provided by the British Library from its digital collections. Links to the British Library's website may be broken as the library recovers from a October 2023 cyber attack, and will be updated once material becomes accessible online. For more information on the attack see:  https://www.bl.uk/about/cyber-attack  It is also  made available on a British Library website .",
+      "lizenz": "CC BY-SA 4.0",
+      "lizenzlink": "https://creativecommons.org/licenses/by-sa/4.0",
+      "quelle": "https://commons.wikimedia.org/wiki/File:Ptarmigan_(Lagopus_mutus)_(W1CDR0001418_BD38).ogg"
+    },
+    {
+      "id": "auerhuhn",
+      "tier": "Auerhuhn",
+      "titel": "File:Western Capercaillie (Tetrao urogallus) (W1CDR0001418 BD47).ogg",
+      "urheber": "This file has been provided by the British Library from its digital collections. Links to the British Library's website may be broken as the library recovers from a October 2023 cyber attack, and will be updated once material becomes accessible online. For more information on the attack see:  https://www.bl.uk/about/cyber-attack  It is also  made available on a British Library website .",
+      "lizenz": "CC BY-SA 4.0",
+      "lizenzlink": "https://creativecommons.org/licenses/by-sa/4.0",
+      "quelle": "https://commons.wikimedia.org/wiki/File:Western_Capercaillie_(Tetrao_urogallus)_(W1CDR0001418_BD47).ogg"
+    },
+    {
+      "id": "basstoelpel",
+      "tier": "Basstölpel",
+      "titel": "File:Northern Gannet (Morus bassanus) (W1CDR0001422 BD11).ogg",
+      "urheber": "This file has been provided by the British Library from its digital collections. Links to the British Library's website may be broken as the library recovers from a October 2023 cyber attack, and will be updated once material becomes accessible online. For more information on the attack see:  https://www.bl.uk/about/cyber-attack  It is also  made available on a British Library website .",
+      "lizenz": "CC BY-SA 4.0",
+      "lizenzlink": "https://creativecommons.org/licenses/by-sa/4.0",
+      "quelle": "https://commons.wikimedia.org/wiki/File:Northern_Gannet_(Morus_bassanus)_(W1CDR0001422_BD11).ogg"
+    },
+    {
+      "id": "bienenfresser",
+      "tier": "Bienenfresser",
+      "titel": "File:Bijeneter - SoundCloud - Beeld en Geluid.ogg",
+      "urheber": "Beeld en Geluid",
+      "lizenz": "CC BY-SA 3.0",
+      "lizenzlink": "https://creativecommons.org/licenses/by-sa/3.0",
+      "quelle": "https://commons.wikimedia.org/wiki/File:Bijeneter_-_SoundCloud_-_Beeld_en_Geluid.ogg"
+    },
+    {
+      "id": "birkhuhn",
+      "tier": "Birkhuhn",
+      "titel": "iNaturalist Sound 1958483",
+      "urheber": "(c) Ron de Goede, some rights reserved (CC BY)",
+      "lizenz": "CC BY 4.0",
+      "lizenzlink": "https://creativecommons.org/licenses/by/4.0/",
+      "quelle": "https://www.inaturalist.org/observations/362483548"
+    },
+    {
+      "id": "eisvogel",
+      "tier": "Eisvogel",
+      "titel": "iNaturalist Sound 2228297",
+      "urheber": "(c) Andrejus Gaidamavičius, some rights reserved (CC BY)",
+      "lizenz": "CC BY 4.0",
+      "lizenzlink": "https://creativecommons.org/licenses/by/4.0/",
+      "quelle": "https://www.inaturalist.org/observations/414556390"
+    },
+    {
+      "id": "erdhummel",
+      "tier": "Erdhummel",
+      "titel": "iNaturalist Sound 715556",
+      "urheber": "(c) Tony Wills, some rights reserved (CC BY-SA)",
+      "lizenz": "CC BY-SA 4.0",
+      "lizenzlink": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "quelle": "https://www.inaturalist.org/observations/164155236"
+    },
+    {
+      "id": "honigbiene",
+      "tier": "Honigbiene",
+      "titel": "iNaturalist Sound 2129088",
+      "urheber": "(c) smathichong, some rights reserved (CC BY)",
+      "lizenz": "CC BY 4.0",
+      "lizenzlink": "https://creativecommons.org/licenses/by/4.0/",
+      "quelle": "https://www.inaturalist.org/observations/393363936"
+    },
+    {
+      "id": "kuckuck",
+      "tier": "Kuckuck",
+      "titel": "iNaturalist Sound 2250311",
+      "urheber": "(c) Joos Van Rompaey, some rights reserved (CC BY)",
+      "lizenz": "CC BY 4.0",
+      "lizenzlink": "https://creativecommons.org/licenses/by/4.0/",
+      "quelle": "https://www.inaturalist.org/observations/418621442"
+    },
+    {
+      "id": "papageitaucher",
+      "tier": "Papageientaucher",
+      "titel": "iNaturalist Sound 742086",
+      "urheber": "(c) Steve Lawson, some rights reserved (CC BY)",
+      "lizenz": "CC BY 4.0",
+      "lizenzlink": "https://creativecommons.org/licenses/by/4.0/",
+      "quelle": "https://www.inaturalist.org/observations/167903634"
+    },
+    {
+      "id": "rosaflamingo",
+      "tier": "Rosaflamingo",
+      "titel": "iNaturalist Sound 86493",
+      "urheber": "(c) Benoit NABHOLZ, some rights reserved (CC BY-SA)",
+      "lizenz": "CC BY-SA 4.0",
+      "lizenzlink": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "quelle": "https://www.inaturalist.org/observations/45524805"
+    },
+    {
+      "id": "seeadler",
+      "tier": "Seeadler",
+      "titel": "iNaturalist Sound 1501268",
+      "urheber": "(c) Andrejus Gaidamavičius, some rights reserved (CC BY)",
+      "lizenz": "CC BY 4.0",
+      "lizenzlink": "https://creativecommons.org/licenses/by/4.0/",
+      "quelle": "https://www.inaturalist.org/observations/286316868"
+    },
+    {
+      "id": "steinadler",
+      "tier": "Steinadler",
+      "titel": "iNaturalist Sound 1701963",
+      "urheber": "(c) Yves Bas, some rights reserved (CC BY)",
+      "lizenz": "CC BY 4.0",
+      "lizenzlink": "https://creativecommons.org/licenses/by/4.0/",
+      "quelle": "https://www.inaturalist.org/observations/328098417"
+    },
+    {
+      "id": "uhu",
+      "tier": "Uhu",
+      "titel": "iNaturalist Sound 2255088",
+      "urheber": "(c) Gratzer Archives, some rights reserved (CC BY)",
+      "lizenz": "CC BY 4.0",
+      "lizenzlink": "https://creativecommons.org/licenses/by/4.0/",
+      "quelle": "https://www.inaturalist.org/observations/419285170"
+    },
+    {
+      "id": "weisstorch",
+      "tier": "Weißstorch",
+      "titel": "iNaturalist Sound 1362296",
+      "urheber": "(c) Jono, some rights reserved (CC BY)",
+      "lizenz": "CC BY 4.0",
+      "lizenzlink": "https://creativecommons.org/licenses/by/4.0/",
+      "quelle": "https://www.inaturalist.org/observations/268703661"
+    },
+    {
+      "id": "wiedehopf",
+      "tier": "Wiedehopf",
+      "titel": "iNaturalist Sound 1998935",
+      "urheber": "(c) S.R., some rights reserved (CC BY)",
+      "lizenz": "CC BY 4.0",
+      "lizenzlink": "https://creativecommons.org/licenses/by/4.0/",
+      "quelle": "https://www.inaturalist.org/observations/367996044"
+    }
+  ],
+  "hinweis": "Tierlaute aus Wikimedia Commons und iNaturalist. Ausschnitte von 1,2 Sekunden, normalisiert. Bei CC BY-SA gelten die Share-Alike-Bedingungen.",
+  "kartenpaket": "Kacheln, Figuren, Gebäude und Effekte: Tiermon (CC0 1.0)."
+}

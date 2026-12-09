@@ -3,16 +3,25 @@ import 'package:flutter/material.dart';
 import '../audio/audio.dart';
 import '../data/game_data.dart';
 import '../game/player_state.dart';
+import 'credits_screen.dart';
+import 'intro_screen.dart';
 import 'overworld_screen.dart';
 
-/// Startbildschirm mit Titelgrafik. „Weiter“ erscheint nur, wenn ein Spielstand existiert.
+/// Startbildschirm. Ein neues Spiel beginnt mit der Einleitung.
 class TitleScreen extends StatelessWidget {
   final GameData data;
 
   const TitleScreen({super.key, required this.data});
 
-  void _start(BuildContext context, {required bool startNew}) {
+  Future<void> _start(BuildContext context, {required bool startNew}) async {
     Audio.instance.setScene('karte');
+    if (startNew) {
+      final done = await Navigator.of(context).push<bool>(
+        MaterialPageRoute(builder: (_) => const IntroScreen()),
+      );
+      if (done != true || !context.mounted) return;
+    }
+    if (!context.mounted) return;
     Navigator.of(context).pushReplacement(
       MaterialPageRoute(builder: (_) => OverworldScreen(data: data, startNew: startNew)),
     );
@@ -51,6 +60,13 @@ class TitleScreen extends StatelessWidget {
                     FilledButton.tonal(
                       onPressed: () => _start(context, startNew: true),
                       child: const Text('Neues Spiel'),
+                    ),
+                    const SizedBox(height: 8),
+                    TextButton(
+                      onPressed: () => Navigator.of(context).push(
+                        MaterialPageRoute(builder: (_) => const CreditsScreen()),
+                      ),
+                      child: const Text('Quellen & Lizenzen'),
                     ),
                   ],
                 );

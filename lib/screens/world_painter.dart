@@ -14,17 +14,20 @@ class WorldPainter extends CustomPainter {
 
   final World world;
   final PlayerState player;
+  /// Gezeichnete Position der Figur in Kacheln (Feldmitte) und Wipp-Höhe.
+  final Offset playerPos;
+  final double bob;
   final Paint _paint = Paint()..filterQuality = FilterQuality.none;
 
-  WorldPainter({required this.world, required this.player});
+  WorldPainter({required this.world, required this.player, required this.playerPos, this.bob = 0});
 
   @override
   void paint(Canvas canvas, Size size) {
     final assets = TileAssets.instance;
     final mapW = world.width * tileSize;
     final mapH = world.height * tileSize;
-    final camX = size.width / 2 - (player.x + 0.5) * tileSize;
-    final camY = size.height / 2 - (player.y + 0.5) * tileSize;
+    final camX = size.width / 2 - playerPos.dx * tileSize;
+    final camY = size.height / 2 - playerPos.dy * tileSize;
     final double ox = mapW <= size.width
         ? (size.width - mapW) / 2
         : camX.clamp(size.width - mapW, 0.0).toDouble();
@@ -134,7 +137,7 @@ class WorldPainter extends CustomPainter {
   void _drawTowns(Canvas canvas, TileAssets assets, int x0, int x1, int y0, int y1) {
     for (final town in world.towns) {
       if (town.cx < x0 - 8 || town.cx > x1 + 8 || town.cy < y0 - 8 || town.cy > y1 + 8) continue;
-      _drawBuilding(canvas, assets.sprites['tierarztpraxis']!, (town.cx - 4) * tileSize, (town.cy - 4) * tileSize);
+      _drawBuilding(canvas, assets.sprites['tierarztpraxis_top']!, (town.cx - 4) * tileSize, (town.cy - 4) * tileSize);
       _drawBuilding(canvas, assets.sprites['supermarkt']!, (town.cx + 2) * tileSize, (town.cy - 4) * tileSize);
 
       final tp = TextPainter(
@@ -159,7 +162,12 @@ class WorldPainter extends CustomPainter {
   }
 
   void _drawPlayer(Canvas canvas, TileAssets assets) {
-    final dst = Rect.fromLTWH(player.x * tileSize, player.y * tileSize, tileSize, tileSize);
+    final dst = Rect.fromLTWH(
+      (playerPos.dx - 0.5) * tileSize,
+      (playerPos.dy - 0.5 - bob * 0.1) * tileSize,
+      tileSize,
+      tileSize,
+    );
     assets.drawSheetFrame(
       canvas,
       'figur${player.avatar + 1}',

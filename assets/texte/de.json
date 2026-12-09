@@ -2,11 +2,13 @@
   "dialoge": {
     "mila": [
       "Willkommen! Für hohes Gras habe ich Köder und Fangnetze im Regal.",
-      "Falls dein Rucksack voll ist, kannst du vor der nächsten Tour umpacken."
+      "Falls dein Rucksack voll ist, kannst du vor der nächsten Tour umpacken.",
+      "Dein Vater war oft hier. Er hat immer gesagt: Gute Ausrüstung macht Beobachtungen erst möglich."
     ],
     "oma_ilse": [
       "Setz dich einen Moment. Am frühen Morgen höre ich die Vögel bis zum Lindenplatz.",
-      "Sieh im Tierdex nach, bevor du ans Ufer gehst. So erkennst du, was du schon beobachtet hast."
+      "Sieh im Tierdex nach, bevor du ans Ufer gehst. So erkennst du, was du schon beobachtet hast.",
+      "Dein Papa hat jeden Abend an diesem Tisch in seinem Notizbuch geschrieben. Ich habe ihm versprochen, dass du die Seiten liest."
     ]
   },
   "orte": {

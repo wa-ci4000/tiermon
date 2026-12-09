@@ -111,6 +111,7 @@ class _BattleScreenState extends State<BattleScreen> with TickerProviderStateMix
       _effectName = _effectFor(attacker.species.type);
       _add('${attacker.species.name} greift an!');
     });
+    Audio.instance.attack(attacker.species.id);
     await _attack.forward(from: 0);
     if (!mounted) return;
 

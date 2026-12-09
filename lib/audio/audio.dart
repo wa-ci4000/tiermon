@@ -1,7 +1,46 @@
 import 'package:audioplayers/audioplayers.dart';
 
-/// Musik pro Szene und kurze Effekte. Fehler beim Abspielen werden ignoriert,
-/// damit das Spiel ohne Ton weiterläuft.
+/// Tiere mit eigener Aufnahme (assets/laute). Alle anderen spielen den Standard-Treffersound.
+const Set<String> _tierlaute = {
+  'alpenmurmeltier',
+  'alpenschneehuhn',
+  'auerhuhn',
+  'basstoelpel',
+  'biber',
+  'bienenfresser',
+  'birkhuhn',
+  'braunbaer',
+  'buckelwal',
+  'dachs',
+  'eichhoernchen',
+  'eisvogel',
+  'elch',
+  'erdhummel',
+  'eurasischer_luchs',
+  'gaemse',
+  'grauwolf',
+  'honigbiene',
+  'igel',
+  'kegelrobbe',
+  'kuckuck',
+  'papageitaucher',
+  'pottwal',
+  'rosaflamingo',
+  'rotfuchs',
+  'rothirsch',
+  'schwertwal',
+  'seeadler',
+  'seehund',
+  'steinadler',
+  'teichfrosch',
+  'uhu',
+  'weisstorch',
+  'wiedehopf',
+  'wildschwein',
+  'wisent',
+};
+
+/// Musik pro Szene und kurze Effekte. Fehler beim Abspielen werden ignoriert.
 class Audio {
   static final Audio instance = Audio._();
 
@@ -20,12 +59,27 @@ class Audio {
     } catch (_) {}
   }
 
-  /// Einmaliger Effekt, z. B. 'schritt', 'treffer', 'fangen', 'heilung', 'menue'.
+  /// Einmaliger Effekt, z. B. 'treffer', 'fangen', 'heilung', 'menue', 'angeln'.
   Future<void> sfx(String name) async {
     try {
       final player = AudioPlayer();
       await player.play(AssetSource('audio/sfx/$name.ogg'));
       player.onPlayerComplete.first.then((_) => player.dispose());
     } catch (_) {}
+  }
+
+  /// Tierlaut beim Angriff. Ohne Aufnahme ertönt der Standard-Treffersound.
+  Future<void> attack(String animalId) async {
+    if (!_tierlaute.contains(animalId)) {
+      await sfx('treffer');
+      return;
+    }
+    try {
+      final player = AudioPlayer();
+      await player.play(AssetSource('laute/$animalId.ogg'), volume: 0.9);
+      player.onPlayerComplete.first.then((_) => player.dispose());
+    } catch (_) {
+      await sfx('treffer');
+    }
   }
 }

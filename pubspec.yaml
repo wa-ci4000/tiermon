@@ -30,6 +30,7 @@ flutter:
     - assets/karte/
     - assets/audio/loops/
     - assets/audio/sfx/
+    - assets/laute/
     - assets/app/
     - assets/texte/
     - assets/figuren/

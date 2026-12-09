@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
@@ -7,6 +8,8 @@ import '../audio/audio.dart';
 import '../data/models.dart';
 import '../data/texte.dart';
 import '../render/transitions.dart';
+import '../render/walker.dart';
+import '../widgets/toast.dart';
 import '../game/city.dart';
 import '../game/player_state.dart';
 import '../game/rules.dart';
@@ -14,6 +17,7 @@ import '../game/world.dart';
 import '../widgets/dpad.dart';
 import 'battle_screen.dart';
 import 'character_screen.dart';
+import 'fishing_view.dart';
 import 'starter_screen.dart';
 import 'tierdex_screen.dart';
 import 'city_screen.dart';
@@ -40,13 +44,24 @@ class OverworldScreen extends StatefulWidget {
   State<OverworldScreen> createState() => _OverworldScreenState();
 }
 
-class _OverworldScreenState extends State<OverworldScreen> {
+class _OverworldScreenState extends State<OverworldScreen> with TickerProviderStateMixin {
   final _rng = Random();
   late final World _world;
   PlayerState? _player;
   bool _busy = false;
   int _lastRegion = -1;
+  late final SmoothWalker _walker = SmoothWalker(this);
+  String _toast = '';
+  bool _toastVisible = false;
+  Timer? _toastTimer;
   final Map<String, CityMap> _cities = {};
+
+  @override
+  void dispose() {
+    _walker.dispose();
+    _toastTimer?.cancel();
+    super.dispose();
+  }
 
   @override
   void initState() {
@@ -100,41 +115,48 @@ class _OverworldScreenState extends State<OverworldScreen> {
 
   void _showSnack(String text) {
     if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(text), duration: const Duration(seconds: 2)),
-    );
+    _toastTimer?.cancel();
+    setState(() {
+      _toast = text;
+      _toastVisible = true;
+    });
+    _toastTimer = Timer(const Duration(seconds: 2), () {
+      if (mounted) setState(() => _toastVisible = false);
+    });
   }
 
-  /// Ein Schritt. Gibt true zurück, wenn der Schritt gelungen ist und das Halten weiterlaufen darf.
+  /// Ein Schritt. Gibt true zurück, wenn das Halten weiterlaufen darf.
   bool _move(int dx, int dy) {
     final player = _player;
     if (player == null || _busy) return false;
+    if (_walker.busy) return true; // Schritt läuft noch: Halten weiterlaufen lassen
+
     setState(() {
       player.facingX = dx;
       player.facingY = dy;
     });
-
     final nx = player.x + dx;
     final ny = player.y + dy;
     if (!_world.inBounds(nx, ny)) return false;
 
     final door = _world.doorAt(nx, ny);
     if (door != null) {
-      _enterBuilding(door);
+      _enterHouse(door);
       return false;
     }
 
     final tile = _world.tileAt(nx, ny);
     if (!World.isWalkable(tile)) return false;
 
+    final from = Offset(player.x + 0.5, player.y + 0.5);
     setState(() {
       player.x = nx;
       player.y = ny;
       player.stepFrame = 1 - player.stepFrame;
       if (player.repellentSteps > 0) player.repellentSteps--;
     });
+    _walker.step(from, Offset(nx + 0.5, ny + 0.5));
 
-    Audio.instance.sfx('schritt');
     final region = _world.regionAt(nx, ny);
     if (region.index != _lastRegion) {
       _lastRegion = region.index;
@@ -158,7 +180,7 @@ class _OverworldScreenState extends State<OverworldScreen> {
     final fx = player.x + player.facingX;
     final fy = player.y + player.facingY;
     if (_world.inBounds(fx, fy) && (_world.tileAt(fx, fy) == Tile.water || _world.tileAt(fx, fy) == Tile.sea)) {
-      await _wildEncounter(_world.regionAt(fx, fy).country.code, fishing: true);
+      await _fish(_world.regionAt(fx, fy).country.code);
       return;
     }
     final town = _world.regionAt(player.x, player.y);
@@ -199,68 +221,49 @@ class _OverworldScreenState extends State<OverworldScreen> {
     setState(() {});
   }
 
-  Future<void> _enterBuilding(DoorKind kind) async {
+  /// Tür der Tierarztpraxis oder des Supermarkts: das Innere öffnet sich. Die Aktion löst der NPC aus.
+  Future<void> _enterHouse(DoorKind kind) async {
     final player = _player;
-    if (player == null) return;
-    if (kind == DoorKind.clinic) {
-      setState(() {
-        for (final c in [...player.party, ...player.box]) {
-          c.heal();
-        }
-      });
-      _showSnack('Deine Tiere sind wieder fit!');
-    } else {
-      await _openShop(player);
-    }
+    if (player == null || _busy) return;
+    _busy = true;
+    final id = kind == DoorKind.clinic ? 'tierarztpraxis' : 'supermarkt';
+    final interior = await CityMap.load(id, folder: 'interiors');
+    if (!mounted) return;
+    await Navigator.of(context).push(
+      MaterialPageRoute(builder: (_) => CityScreen(city: interior, player: player)),
+    );
+    if (!mounted) return;
+    _busy = false;
+    Audio.instance.setScene('karte');
     await SaveStore.save(player);
+    setState(() {});
   }
 
-  Future<void> _openShop(PlayerState player) {
-    return showDialog<void>(
-      context: context,
-      builder: (ctx) => StatefulBuilder(
-        builder: (ctx, setDialog) => AlertDialog(
-          title: const Text('Fangladen'),
-          content: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text('Münzen: ${player.coins}'),
-              Text('Netze: ${player.nets} · Großnetze: ${player.greatNets}'),
-              const SizedBox(height: 12),
-              ElevatedButton(
-                onPressed: player.coins >= 10
-                    ? () {
-                        setState(() {
-                          player.coins -= 10;
-                          player.nets += 5;
-                        });
-                        setDialog(() {});
-                      }
-                    : null,
-                child: const Text('5 Netze – 10 Münzen'),
-              ),
-              const SizedBox(height: 8),
-              ElevatedButton(
-                onPressed: player.coins >= 30
-                    ? () {
-                        setState(() {
-                          player.coins -= 30;
-                          player.greatNets += 3;
-                        });
-                        setDialog(() {});
-                      }
-                    : null,
-                child: const Text('3 Großnetze – 30 Münzen'),
-              ),
-            ],
-          ),
-          actions: [
-            TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Schließen')),
-          ],
-        ),
+  /// Angeln am Wasser: erst die Angelszene, danach ein Kampf nur bei Biss.
+  Future<void> _fish(String countryCode) async {
+    final player = _player;
+    if (player == null || _busy) return;
+    final hasWater = widget.data.nativeAnimals(countryCode).any((a) => a.type == AnimalType.wasser);
+    if (!hasWater) {
+      _showSnack('Hier gibt es keine heimischen Wassertiere.');
+      return;
+    }
+    _busy = true;
+    Audio.instance.sfx('menue');
+    final bite = await Navigator.of(context).push<bool>(
+      PageRouteBuilder<bool>(
+        opaque: false,
+        transitionDuration: Duration.zero,
+        pageBuilder: (_, __, ___) => FishingView(rng: _rng),
       ),
     );
+    if (!mounted) return;
+    _busy = false;
+    if (bite != true) {
+      _showSnack('Diesmal hat nichts angebissen.');
+      return;
+    }
+    await _wildEncounter(countryCode, fishing: true);
   }
 
   /// Begegnung: nur Tiere, die im jeweiligen Land heimisch sind.
@@ -397,7 +400,17 @@ class _OverworldScreenState extends State<OverworldScreen> {
         child: Stack(
           children: [
             Positioned.fill(
-              child: CustomPaint(painter: WorldPainter(world: _world, player: player)),
+              child: AnimatedBuilder(
+                animation: _walker.controller,
+                builder: (context, _) => CustomPaint(
+                  painter: WorldPainter(
+                    world: _world,
+                    player: player,
+                    playerPos: _walker.position(Offset(player.x + 0.5, player.y + 0.5)),
+                    bob: _walker.bob,
+                  ),
+                ),
+              ),
             ),
             Positioned(
               top: 8,
@@ -408,6 +421,12 @@ class _OverworldScreenState extends State<OverworldScreen> {
                     '💰 ${player.coins}   🥅 ${player.nets} / ${player.greatNets}   🪱 ${player.bait}'
                     '${player.repellentSteps > 0 ? '   🧴 ${player.repellentSteps}' : ''}',
               ),
+            ),
+            Positioned(
+              top: 84,
+              left: 12,
+              right: 12,
+              child: IgnorePointer(child: ToastBubble(text: _toast, visible: _toastVisible)),
             ),
             Positioned(
               top: 4,
