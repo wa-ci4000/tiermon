@@ -31,9 +31,14 @@ for f in android/app/build.gradle.kts android/app/build.gradle; do
   grep -n "minSdk" "$f" || true
 done
 
-# iOS: Plattformversion explizit setzen (Podfile-Kommentar aktivieren).
+# iOS: Mindestversion 15.0 (benötigt von audioplayers). Vorhandene platform-Zeilen werden ersetzt.
 if [ -f ios/Podfile ]; then
-  sed -i.bak -E "s/^# *platform :ios, .*/platform :ios, '13.0'/" ios/Podfile
+  sed -i.bak -E '/^ *#? *platform :ios/d' ios/Podfile
+  { echo "platform :ios, '15.0'"; cat ios/Podfile; } > ios/Podfile.new && mv ios/Podfile.new ios/Podfile
   rm -f ios/Podfile.bak
   grep -n "platform :ios" ios/Podfile || true
+fi
+if [ -f ios/Runner.xcodeproj/project.pbxproj ]; then
+  sed -i.bak -E 's/IPHONEOS_DEPLOYMENT_TARGET = [0-9.]+;/IPHONEOS_DEPLOYMENT_TARGET = 15.0;/g' ios/Runner.xcodeproj/project.pbxproj
+  rm -f ios/Runner.xcodeproj/project.pbxproj.bak
 fi
