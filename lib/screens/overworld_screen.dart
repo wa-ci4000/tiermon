@@ -14,6 +14,7 @@ import '../game/world.dart';
 import '../widgets/dpad.dart';
 import 'battle_screen.dart';
 import 'character_screen.dart';
+import 'starter_screen.dart';
 import 'tierdex_screen.dart';
 import 'city_screen.dart';
 import 'menu_screens.dart';
@@ -89,19 +90,10 @@ class _OverworldScreenState extends State<OverworldScreen> {
   Future<Animal?> _chooseStarter() {
     const ids = ['igel', 'rotfuchs', 'eichhoernchen'];
     final options = ids.map(widget.data.animalById).whereType<Animal>().toList();
-    return showDialog<Animal>(
-      context: context,
-      barrierDismissible: false,
-      builder: (ctx) => AlertDialog(
-        title: const Text('Willkommen bei Tiermon!'),
-        content: const Text('Du startest in Deutschland. Wähle dein erstes Tier:'),
-        actions: [
-          for (final a in options)
-            TextButton(
-              onPressed: () => Navigator.pop(ctx, a),
-              child: Text('${a.emoji} ${a.name}'),
-            ),
-        ],
+    return Navigator.of(context).push<Animal>(
+      MaterialPageRoute(
+        fullscreenDialog: true,
+        builder: (_) => StarterScreen(options: options),
       ),
     );
   }
