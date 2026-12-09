@@ -4,6 +4,8 @@ import '../data/models.dart';
 import '../game/city.dart';
 import '../game/player_state.dart';
 import '../widgets/animal_sprite.dart';
+import '../audio/audio.dart';
+import '../data/texte.dart';
 import '../game/shop.dart';
 import '../render/tile_assets.dart';
 import '../widgets/dpad.dart';
@@ -49,6 +51,7 @@ class _CityScreenState extends State<CityScreen> with TickerProviderStateMixin {
     super.initState();
     _x = widget.city.spawnX;
     _y = widget.city.spawnY;
+    Audio.instance.setScene(widget.city.tileset == 'stadt' ? 'stadt' : 'innenraum');
   }
 
   @override
@@ -83,6 +86,7 @@ class _CityScreenState extends State<CityScreen> with TickerProviderStateMixin {
       setState(() {});
       return false;
     }
+    Audio.instance.sfx('schritt');
     widget.player.stepFrame = 1 - widget.player.stepFrame;
     setState(() {
       _x = nx;
@@ -104,7 +108,7 @@ class _CityScreenState extends State<CityScreen> with TickerProviderStateMixin {
   Future<void> _enter(CityBuilding building) async {
     final interiorId = building.interior;
     if (interiorId == null) {
-      _snack('${building.name}: ${building.text}');
+      _snack('${building.name}: ${Texte.ort(building.id) ?? building.text}');
       return;
     }
     final interior = await CityMap.load(interiorId, folder: 'interiors');
@@ -112,6 +116,7 @@ class _CityScreenState extends State<CityScreen> with TickerProviderStateMixin {
     await Navigator.of(context).push(
       MaterialPageRoute(builder: (_) => CityScreen(city: interior, player: widget.player)),
     );
+    Audio.instance.setScene(widget.city.tileset == 'stadt' ? 'stadt' : 'innenraum');
   }
 
   Future<void> _talk(CityNpc npc) async {
@@ -135,7 +140,7 @@ class _CityScreenState extends State<CityScreen> with TickerProviderStateMixin {
       builder: (ctx) => AlertDialog(
         title: Text(npc.name),
         content: Text(
-          'Du hast ${player.party.length}/6 Tiere im Team und ${player.box.length} im Gehege.',
+          '${Texte.dialog(npc.id).join("\n\n")}\n\nDu hast ${player.party.length}/6 Tiere im Team und ${player.box.length} im Gehege.',
         ),
         actions: [
           TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Schließen')),
@@ -157,6 +162,12 @@ class _CityScreenState extends State<CityScreen> with TickerProviderStateMixin {
             child: ListView(
               shrinkWrap: true,
               children: [
+                for (final line in Texte.dialog(npc.id))
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 6),
+                    child: Text('„$line“'),
+                  ),
+                const SizedBox(height: 4),
                 Text('Deine Münzen: ${player.coins}'),
                 const SizedBox(height: 8),
                 for (final item in shopItems)
@@ -189,6 +200,7 @@ class _CityScreenState extends State<CityScreen> with TickerProviderStateMixin {
   }
 
   Future<bool> _ask(String title, String question, String yesLabel, String noLabel) async {
+    Audio.instance.sfx('menue');
     final result = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
@@ -218,6 +230,7 @@ class _CityScreenState extends State<CityScreen> with TickerProviderStateMixin {
       _busy = false;
     });
     await SaveStore.save(player);
+    Audio.instance.sfx('heilung');
     _snack('Deine Tiere sind wieder fit!');
   }
 

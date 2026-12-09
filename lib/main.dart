@@ -1,12 +1,15 @@
 import 'package:flutter/material.dart';
 
 import 'data/game_data.dart';
+import 'data/texte.dart';
 import 'render/tile_assets.dart';
+import 'screens/title_screen.dart';
 import 'screens/overworld_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await TileAssets.load();
+  await Texte.load();
   runApp(const TiermonApp());
 }
 
@@ -45,7 +48,7 @@ class _BootstrapState extends State<_Bootstrap> {
         if (!snapshot.hasData) {
           return const Scaffold(body: Center(child: CircularProgressIndicator()));
         }
-        return OverworldScreen(data: snapshot.data!);
+        return TitleScreen(data: snapshot.data!);
       },
     );
   }

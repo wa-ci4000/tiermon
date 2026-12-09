@@ -1,0 +1,49 @@
+{
+  "netzwurf": {
+    "datei": "kampf/effekte/netzwurf.png",
+    "frameBreite": 96,
+    "frameHoehe": 96,
+    "frames": 12,
+    "msProFrame": 70,
+    "loop": false,
+    "phasen": {
+      "flug": [
+        0,
+        4
+      ],
+      "oeffnen": [
+        5,
+        8
+      ],
+      "landen": [
+        9,
+        11
+      ]
+    }
+  },
+  "koeder": {
+    "datei": "kampf/effekte/koeder.png",
+    "frameBreite": 64,
+    "frameHoehe": 64,
+    "frames": 8,
+    "msProFrame": 55,
+    "loop": false
+  },
+  "abwehrspray": {
+    "datei": "kampf/effekte/abwehrspray.png",
+    "frameBreite": 64,
+    "frameHoehe": 64,
+    "frames": 8,
+    "msProFrame": 55,
+    "loop": false
+  },
+  "kampfbeginn": {
+    "datei": "kampf/effekte/kampfbeginn.png",
+    "frameBreite": 128,
+    "frameHoehe": 128,
+    "frames": 14,
+    "msProFrame": 55,
+    "loop": false,
+    "szeneWechselNachFrame": 13
+  }
+}

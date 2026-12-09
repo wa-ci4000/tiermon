@@ -3,7 +3,10 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 
 import '../data/game_data.dart';
+import '../audio/audio.dart';
 import '../data/models.dart';
+import '../data/texte.dart';
+import '../render/transitions.dart';
 import '../game/city.dart';
 import '../game/player_state.dart';
 import '../game/rules.dart';
@@ -17,12 +20,20 @@ import 'menu_screens.dart';
 import 'world_painter.dart';
 
 /// Welche Länder eine Stadtkarte haben. Der Eingang liegt am Startfeld der Stadt im Overworld.
-const Map<String, String> cityForCountry = {'DE': 'berlin'};
+const Map<String, String> cityForCountry = {
+  'DE': 'berlin',
+  'AT': 'lindenau',
+  'CH': 'felsbrueck',
+  'NL': 'hafenwiek',
+};
 
 class OverworldScreen extends StatefulWidget {
   final GameData data;
 
-  const OverworldScreen({super.key, required this.data});
+  /// startNew: Spielstand ignorieren und mit der Figurenwahl beginnen.
+  final bool startNew;
+
+  const OverworldScreen({super.key, required this.data, this.startNew = false});
 
   @override
   State<OverworldScreen> createState() => _OverworldScreenState();
@@ -47,7 +58,7 @@ class _OverworldScreenState extends State<OverworldScreen> {
     for (final entry in cityForCountry.entries) {
       _cities[entry.key] = await CityMap.load(entry.value);
     }
-    final saved = await SaveStore.load(widget.data);
+    final saved = widget.startNew ? null : await SaveStore.load(widget.data);
     if (!mounted) return;
     if (saved != null) {
       if (!_world.inBounds(saved.x, saved.y) || !World.isWalkable(_world.tileAt(saved.x, saved.y))) {
@@ -131,6 +142,7 @@ class _OverworldScreenState extends State<OverworldScreen> {
       if (player.repellentSteps > 0) player.repellentSteps--;
     });
 
+    Audio.instance.sfx('schritt');
     final region = _world.regionAt(nx, ny);
     if (region.index != _lastRegion) {
       _lastRegion = region.index;
@@ -176,6 +188,7 @@ class _OverworldScreenState extends State<OverworldScreen> {
     await Navigator.of(context).push(
       MaterialPageRoute(builder: (_) => CityScreen(city: cave, player: player)),
     );
+    Audio.instance.setScene('karte');
     if (!mounted) return;
     _busy = false;
     await SaveStore.save(player);
@@ -187,6 +200,7 @@ class _OverworldScreenState extends State<OverworldScreen> {
     await Navigator.of(context).push(
       MaterialPageRoute(builder: (_) => CityScreen(city: city, player: player)),
     );
+    Audio.instance.setScene('karte');
     if (!mounted) return;
     _busy = false;
     await SaveStore.save(player);
@@ -288,13 +302,13 @@ class _OverworldScreenState extends State<OverworldScreen> {
     final player = _player;
     if (player == null) return;
     _busy = true;
-    final outcome = await Navigator.of(context).push<BattleOutcome>(
-      MaterialPageRoute(
-        builder: (_) => BattleScreen(player: player, wild: wild, rng: _rng),
-      ),
+    final outcome = await battleTransition<BattleOutcome>(
+      context,
+      () => BattleScreen(player: player, wild: wild, rng: _rng),
     );
     if (!mounted) return;
     _busy = false;
+    Audio.instance.setScene('karte');
 
     if (outcome == BattleOutcome.lost) {
       final start = _world.startTown;
@@ -311,6 +325,19 @@ class _OverworldScreenState extends State<OverworldScreen> {
       setState(() {});
     }
     await SaveStore.save(player);
+  }
+
+  void _showGoal() {
+    showDialog<void>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(Texte.hauptzielTitel()),
+        content: Text(Texte.hauptzielText()),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Schließen')),
+        ],
+      ),
+    );
   }
 
   void _openMenu() {
@@ -339,6 +366,14 @@ class _OverworldScreenState extends State<OverworldScreen> {
                   context,
                   MaterialPageRoute(builder: (_) => TierdexScreen(data: widget.data, player: player)),
                 );
+              },
+            ),
+            ListTile(
+              leading: const Icon(Icons.flag),
+              title: const Text('Hauptziel'),
+              onTap: () {
+                Navigator.pop(ctx);
+                _showGoal();
               },
             ),
             ListTile(

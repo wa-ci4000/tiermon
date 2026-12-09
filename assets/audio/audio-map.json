@@ -1,0 +1,83 @@
+{
+  "schritt": {
+    "event": "schritt",
+    "name": "Schritt",
+    "datei": "sfx/schritt.ogg",
+    "loop": false,
+    "dauer_s": 0.22,
+    "quelle": "Original für dieses Archiv",
+    "lizenz": "CC0 1.0"
+  },
+  "treffer": {
+    "event": "treffer",
+    "name": "Treffer",
+    "datei": "sfx/treffer.ogg",
+    "loop": false,
+    "dauer_s": 0.32,
+    "quelle": "Original für dieses Archiv",
+    "lizenz": "CC0 1.0"
+  },
+  "fangen": {
+    "event": "fangen",
+    "name": "Fangen",
+    "datei": "sfx/fangen.ogg",
+    "loop": false,
+    "dauer_s": 0.88,
+    "quelle": "Original für dieses Archiv",
+    "lizenz": "CC0 1.0"
+  },
+  "heilung": {
+    "event": "heilung",
+    "name": "Heilung",
+    "datei": "sfx/heilung.ogg",
+    "loop": false,
+    "dauer_s": 0.71,
+    "quelle": "Original für dieses Archiv",
+    "lizenz": "CC0 1.0"
+  },
+  "menue": {
+    "event": "menue",
+    "name": "Menüauswahl",
+    "datei": "sfx/menue.ogg",
+    "loop": false,
+    "dauer_s": 0.22,
+    "quelle": "Original für dieses Archiv",
+    "lizenz": "CC0 1.0"
+  },
+  "karte": {
+    "event": "karte",
+    "name": "Karte",
+    "datei": "loops/karte.ogg",
+    "loop": true,
+    "dauer_s": 32.0,
+    "quelle": "Original für dieses Archiv",
+    "lizenz": "CC0 1.0"
+  },
+  "stadt": {
+    "event": "stadt",
+    "name": "Stadt",
+    "datei": "loops/stadt.ogg",
+    "loop": true,
+    "dauer_s": 24.0,
+    "quelle": "Original für dieses Archiv",
+    "lizenz": "CC0 1.0"
+  },
+  "innenraum": {
+    "event": "innenraum",
+    "name": "Innenraum",
+    "datei": "loops/innenraum.ogg",
+    "loop": true,
+    "dauer_s": 40.0,
+    "quelle": "Original für dieses Archiv",
+    "lizenz": "CC0 1.0"
+  },
+  "kampf": {
+    "event": "kampf",
+    "name": "Kampf",
+    "datei": "loops/kampf.ogg",
+    "loop": true,
+    "dauer_s": 16.0,
+    "quelle": "Original für dieses Archiv",
+    "lizenz": "CC0 1.0"
+  }
+}

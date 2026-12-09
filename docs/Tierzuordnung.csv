@@ -1,6 +1,6 @@
 ﻿Kategorie;Tier-ID;Tier;GLB;PNG;Quellmodell;Lizenz;Quelle;Abweichung;Animationsclips
 Land;alpenmurmeltier;Alpenmurmeltier;modelle/tiere/alpenmurmeltier.glb;pixel/tiere/alpenmurmeltier.png;yellow-bellied-marmot;CC0 1.0;https://mint.gg/free-3d-models/yellow-bellied-marmot;Gelbbauchmurmeltier;0
-Land;alpensalamander;Alpensalamander;modelle/tiere/alpensalamander.glb;pixel/tiere/alpensalamander.png;spotted-salamander;CC0 1.0;https://mint.gg/free-3d-models/spotted-salamander;Fleckensalamander, schwarz einfärben;0
+Land;alpensalamander;Alpensalamander;modelle/tiere/alpensalamander.glb;pixel/tiere/alpensalamander.png;spotted-salamander;CC0 1.0;https://mint.gg/free-3d-models/spotted-salamander;Schwarze Materialvariante des Fleckensalamanders. Silhouette bleibt Stellvertreter.;0
 Land;alpensteinbock;Alpensteinbock;modelle/tiere/alpensteinbock.glb;pixel/tiere/alpensteinbock.png;billy-goat;CC0 1.0;https://mint.gg/free-3d-models/billy-goat;Ziegenbock als Silhouettenbasis;0
 Land;aspisviper;Aspisviper;modelle/tiere/aspisviper.glb;pixel/tiere/aspisviper.png;copperhead-snake;CC0 1.0;https://mint.gg/free-3d-models/copperhead-snake;Kupferkopf als Vipernbasis;0
 Land;biber;Biber;modelle/tiere/biber.glb;pixel/tiere/biber.png;north-american-beaver;CC0 1.0;https://mint.gg/free-3d-models/north-american-beaver;Kanadischer Biber;0
@@ -12,7 +12,7 @@ Land;eurasischer_luchs;Eurasischer Luchs;modelle/tiere/eurasischer_luchs.glb;pix
 Land;europaeische_sumpfschildkroete;Europäische Sumpfschildkröte;modelle/tiere/europaeische_sumpfschildkroete.glb;pixel/tiere/europaeische_sumpfschildkroete.png;painted-turtle;CC0 1.0;https://mint.gg/free-3d-models/painted-turtle;Zierschildkröte;0
 Land;igel;Europäischer Igel;modelle/tiere/igel.glb;pixel/tiere/igel.png;european-hedgehog;CC0 1.0;https://mint.gg/free-3d-models/european-hedgehog;;0
 Land;feldhase;Feldhase;modelle/tiere/feldhase.glb;pixel/tiere/feldhase.png;european-brown-hare;CC0 1.0;https://mint.gg/free-3d-models/european-brown-hare;;0
-Land;feuersalamander;Feuersalamander;modelle/tiere/feuersalamander.glb;pixel/tiere/feuersalamander.png;spotted-salamander;CC0 1.0;https://mint.gg/free-3d-models/spotted-salamander;Nordamerikanischer Fleckensalamander, gelb-schwarze Basis;0
+Land;feuersalamander;Feuersalamander;modelle/tiere/feuersalamander.glb;pixel/tiere/feuersalamander.png;spotted-salamander;CC0 1.0;https://mint.gg/free-3d-models/spotted-salamander;Gelb-schwarze Materialvariante des Fleckensalamanders. Silhouette bleibt Stellvertreter.;0
 Land;grauwolf;Grauwolf;modelle/tiere/grauwolf.glb;pixel/tiere/grauwolf.png;gray-wolf;CC0 1.0;https://mint.gg/free-3d-models/gray-wolf;;0
 Land;gaemse;Gämse;modelle/tiere/gaemse.glb;pixel/tiere/gaemse.png;mountain-goat;CC0 1.0;https://mint.gg/free-3d-models/mountain-goat;Schneeziege, Fell und Hörner anpassen;0
 Land;hirschkaefer;Hirschkäfer;modelle/tiere/hirschkaefer.glb;pixel/tiere/hirschkaefer.png;stag-beetle;CC0 1.0;https://mint.gg/free-3d-models/stag-beetle;;0

@@ -40,6 +40,9 @@ jobs:
       - name: Abhängigkeiten laden
         run: flutter pub get
 
+      - name: App-Icon erzeugen
+        run: dart run flutter_launcher_icons
+
       - name: Tests ausführen
         run: flutter test
 

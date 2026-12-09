@@ -4,7 +4,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-/// Lädt Atlanten, Kachel-Koordinaten, Figuren-Bögen und Gebäude-Sprites einmal beim Start.
+/// Lädt Atlanten, Kachel-Koordinaten, Figuren-Bögen, Effekt-Streifen und Gebäude-Sprites einmal beim Start.
 class TileAssets {
   static TileAssets? _instance;
 
@@ -13,13 +13,15 @@ class TileAssets {
   final Map<String, ui.Image> atlases;
   final Map<String, _Entry> tiles;
   final Map<String, ui.Image> sheets;
-  final Map<String, ui.Image> sprites;
+  final Map<String, ui.Image> strips;
 
-  TileAssets._(this.atlases, this.tiles, this.sheets, this.sprites);
+  TileAssets._(this.atlases, this.tiles, this.sheets, this.strips);
 
   static const _sheetNames = [
     'figur1', 'figur2', 'figur3', 'figur4', 'dr_lena', 'greta', 'mila', 'oma_ilse', 'kurier',
   ];
+
+  static const _stripNames = ['kampfbeginn', 'netzwurf', 'koeder', 'abwehrspray'];
 
   static Future<void> load() async {
     if (_instance != null) return;
@@ -45,11 +47,11 @@ class TileAssets {
     for (final s in _sheetNames) {
       sheets[s] = await _decode('assets/figuren/$s.png');
     }
-    final sprites = <String, ui.Image>{};
-    for (final s in const ['tierarztpraxis', 'postfiliale', 'baeckerei', 'supermarkt', 'wohnhaus', 'rathaus', 'bibliothek']) {
-      sprites[s] = await _decode('assets/sprites/buildings/$s.png');
+    final strips = <String, ui.Image>{};
+    for (final s in _stripNames) {
+      strips[s] = await _decode('assets/kampf/effekte/$s.png');
     }
-    _instance = TileAssets._(atlases, tiles, sheets, sprites);
+    _instance = TileAssets._(atlases, tiles, sheets, strips);
   }
 
   static Future<ui.Image> _decode(String asset) async {
@@ -75,6 +77,9 @@ class TileAssets {
     final src = Rect.fromLTWH(col * 32.0, row * 32.0, 32, 32);
     canvas.drawImageRect(img, src, dst, paint);
   }
+
+  /// Streifen für Effekte: kampfbeginn, netzwurf, koeder, abwehrspray.
+  ui.Image strip(String name) => strips[name]!;
 }
 
 class _Entry {

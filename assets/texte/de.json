@@ -1,0 +1,21 @@
+{
+  "dialoge": {
+    "mila": [
+      "Willkommen! Für hohes Gras habe ich Köder und Fangnetze im Regal.",
+      "Falls dein Rucksack voll ist, kannst du vor der nächsten Tour umpacken."
+    ],
+    "oma_ilse": [
+      "Setz dich einen Moment. Am frühen Morgen höre ich die Vögel bis zum Lindenplatz.",
+      "Sieh im Tierdex nach, bevor du ans Ufer gehst. So erkennst du, was du schon beobachtet hast."
+    ]
+  },
+  "orte": {
+    "rathaus": "Am schwarzen Brett hängen Wegkarten und Hinweise aus den Nachbarstädten.",
+    "bibliothek": "Im Lesesaal findest du Tierporträts und Karten zu ihren Lebensräumen.",
+    "baeckerei": "Es duftet nach frischem Brot. Auf der Fensterbank wartet ein Korb mit knusprigen Brötchen."
+  },
+  "hauptziel": {
+    "titel": "Ein Atlas für alle Lebensräume",
+    "beschreibung": "Sammle je drei Beobachtungen an Land, im Wasser und in der Luft. Bringe sie danach zur Bibliothek und ergänze den Tieratlas."
+  }
+}

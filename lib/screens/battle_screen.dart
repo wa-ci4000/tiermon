@@ -5,6 +5,9 @@ import 'package:flutter/material.dart';
 import '../data/models.dart';
 import '../game/player_state.dart';
 import '../game/rules.dart';
+import '../audio/audio.dart';
+import '../render/strip_painter.dart';
+import '../render/tile_assets.dart';
 import '../widgets/strip_frame.dart';
 
 enum BattleOutcome { won, caught, fled, lost }
@@ -35,6 +38,18 @@ class _BattleScreenState extends State<BattleScreen> with TickerProviderStateMix
   bool _attackerIsPlayer = true;
   String _effectName = 'kratzen';
   bool _effectVisible = false;
+  bool _netVisible = false;
+  bool _baitVisible = false;
+
+  // Netzwurf: 12 Frames à 70 ms. Köder: 8 Frames à 55 ms.
+  late final AnimationController _net = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 840),
+  );
+  late final AnimationController _bait = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 440),
+  );
 
   // Angriff: 490 ms laut kampf/animationen.json. Effekt und Treffer je 390 ms (6 Frames à 65 ms).
   late final AnimationController _attack = AnimationController(
@@ -63,6 +78,7 @@ class _BattleScreenState extends State<BattleScreen> with TickerProviderStateMix
     super.initState();
     _active = widget.player.party.firstWhere((c) => !c.fainted);
     widget.player.seen.add(_wild.species.id);
+    Audio.instance.setScene('kampf');
     _log.add('Ein wildes ${_wild.species.name} (Lv ${_wild.level}) erscheint!');
   }
 
@@ -72,6 +88,8 @@ class _BattleScreenState extends State<BattleScreen> with TickerProviderStateMix
     _effect.dispose();
     _hit.dispose();
     _shake.dispose();
+    _net.dispose();
+    _bait.dispose();
     super.dispose();
   }
 
@@ -100,6 +118,7 @@ class _BattleScreenState extends State<BattleScreen> with TickerProviderStateMix
     await _effect.forward(from: 0);
     if (!mounted) return;
 
+    Audio.instance.sfx('treffer');
     setState(() {
       _effectVisible = false;
       defender.currentHp = max(0, defender.currentHp - dmg);
@@ -159,6 +178,13 @@ class _BattleScreenState extends State<BattleScreen> with TickerProviderStateMix
       _baitActive = true;
       _add('Ein Köder liegt bereit. Das nächste Netz fängt besser!');
     });
+    _playBait();
+  }
+
+  Future<void> _playBait() async {
+    setState(() => _baitVisible = true);
+    await _bait.forward(from: 0);
+    if (mounted) setState(() => _baitVisible = false);
   }
 
   Future<void> _throwNet({required bool great}) async {
@@ -176,8 +202,10 @@ class _BattleScreenState extends State<BattleScreen> with TickerProviderStateMix
         widget.player.nets--;
       }
     });
-    await _shake.forward(from: 0);
+    setState(() => _netVisible = true);
+    await _net.forward(from: 0);
     if (!mounted) return;
+    setState(() => _netVisible = false);
 
     final chance = catchChance(
       rarity: _wild.species.rarity,
@@ -188,6 +216,7 @@ class _BattleScreenState extends State<BattleScreen> with TickerProviderStateMix
     _baitActive = false;
 
     if (widget.rng.nextDouble() < chance) {
+      Audio.instance.sfx('fangen');
       setState(() {
         _busy = false;
         _catchWild();
@@ -352,12 +381,12 @@ class _BattleScreenState extends State<BattleScreen> with TickerProviderStateMix
     );
   }
 
-  /// Projektil oder Kratzer und der Trefferblitz.
+  /// Projektil oder Kratzer, Trefferblitz, Netzwurf und Köder-Effekt.
   Widget _overlay(Offset enemy, Offset ally) {
     return Positioned.fill(
       child: IgnorePointer(
         child: AnimatedBuilder(
-          animation: Listenable.merge([_effect, _hit]),
+          animation: Listenable.merge([_effect, _hit, _net, _bait]),
           builder: (context, _) {
             final attackerPos = _attackerIsPlayer ? ally : enemy;
             final defenderPos = _attackerIsPlayer ? enemy : ally;
@@ -399,9 +428,31 @@ class _BattleScreenState extends State<BattleScreen> with TickerProviderStateMix
                 ),
               ));
             }
+            if (_netVisible) {
+              // Flug (Frames 0–4) vom eigenen Tier zum Gegner, danach Öffnen und Landen am Gegner.
+              final frame = min(11, (_net.value * 12).floor());
+              final pos = frame <= 4 ? Offset.lerp(ally, enemy, frame / 4)! : enemy;
+              children.add(_stripAt(pos, 'netzwurf', 96, 96, frame, 96));
+            }
+            if (_baitVisible) {
+              final frame = min(7, (_bait.value * 8).floor());
+              children.add(_stripAt(ally, 'koeder', 64, 64, frame, 80));
+            }
             return Stack(children: children);
           },
         ),
+      ),
+    );
+  }
+
+  Widget _stripAt(Offset pos, String name, int frameW, int frameH, int frame, double size) {
+    return Positioned(
+      left: pos.dx - size / 2,
+      top: pos.dy - size / 2,
+      width: size,
+      height: size,
+      child: CustomPaint(
+        painter: StripPainter(TileAssets.instance.strip(name), frameW, frameH, frame),
       ),
     );
   }

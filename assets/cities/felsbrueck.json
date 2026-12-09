@@ -1,0 +1,119 @@
+{
+  "id": "felsbrueck",
+  "name": "Felsbrück",
+  "country": "",
+  "width": 22,
+  "height": 18,
+  "tileset": "stadt",
+  "spawn": {
+    "x": 10,
+    "y": 14
+  },
+  "legend": {
+    ".": "Wiese",
+    "=": "Weg",
+    "_": "Platz",
+    "T": "Baum",
+    "~": "Wasser",
+    "#": "Gebäude",
+    "D": "Eingang",
+    "E": "Stadtausgang",
+    "S": "Tierstation"
+  },
+  "rows": [
+    "......................",
+    "......................",
+    "..........=...........",
+    "..........=...........",
+    "...###.###=.###.###...",
+    "...###.###=.###.###...",
+    "...###.###=.###.###...",
+    "....D...D.=..D...D....",
+    "..==================..",
+    "..........=...........",
+    "..........=....###....",
+    "..........=....###....",
+    "..........=....###....",
+    "..........=.....D.....",
+    "..........=...........",
+    "..........=...........",
+    "..........=...........",
+    "..........E..........."
+  ],
+  "buildings": [
+    {
+      "id": "bibliothek",
+      "name": "Bibliothek",
+      "sprite": "bibliothek",
+      "x": 3,
+      "y": 4,
+      "entrance": {
+        "x": 4,
+        "y": 7
+      },
+      "action": "info",
+      "text": "Im Lesesaal findest du Tierporträts und Karten zu ihren Lebensräumen."
+    },
+    {
+      "id": "museum",
+      "name": "Museum",
+      "sprite": "museum",
+      "x": 7,
+      "y": 4,
+      "entrance": {
+        "x": 8,
+        "y": 7
+      },
+      "action": "info",
+      "text": "Hier gibt es noch nichts zu entdecken."
+    },
+    {
+      "id": "bahnhof",
+      "name": "Bahnhof",
+      "sprite": "bahnhof",
+      "x": 12,
+      "y": 4,
+      "entrance": {
+        "x": 13,
+        "y": 7
+      },
+      "action": "info",
+      "text": "Hier gibt es noch nichts zu entdecken."
+    },
+    {
+      "id": "gasthaus",
+      "name": "Gasthaus",
+      "sprite": "gasthaus",
+      "x": 16,
+      "y": 4,
+      "entrance": {
+        "x": 17,
+        "y": 7
+      },
+      "action": "info",
+      "text": "Hier gibt es noch nichts zu entdecken."
+    },
+    {
+      "id": "hoehlenportal",
+      "name": "Hoehlenportal",
+      "sprite": "hoehlenportal",
+      "x": 15,
+      "y": 10,
+      "entrance": {
+        "x": 16,
+        "y": 13
+      },
+      "action": "interior",
+      "interior": "hoehle"
+    }
+  ],
+  "npcs": [],
+  "ortsnamen": [
+    "Klippenblick",
+    "bibliothek",
+    "museum",
+    "bahnhof",
+    "gasthaus",
+    "hoehlenportal"
+  ]
+}

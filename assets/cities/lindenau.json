@@ -1,0 +1,105 @@
+{
+  "id": "lindenau",
+  "name": "Lindenau",
+  "country": "",
+  "width": 22,
+  "height": 18,
+  "tileset": "stadt",
+  "spawn": {
+    "x": 10,
+    "y": 14
+  },
+  "legend": {
+    ".": "Wiese",
+    "=": "Weg",
+    "_": "Platz",
+    "T": "Baum",
+    "~": "Wasser",
+    "#": "Gebäude",
+    "D": "Eingang",
+    "E": "Stadtausgang",
+    "S": "Tierstation"
+  },
+  "rows": [
+    "......................",
+    "......................",
+    "..........=...........",
+    "..........=...........",
+    "...###.###=.###.###...",
+    "...###.###=.###.###...",
+    "...###.###=.###.###...",
+    "....D...D.=..D...D....",
+    "..==================..",
+    "..........=...........",
+    "..........=...........",
+    "..........=...........",
+    "..........=...........",
+    "..........=...........",
+    "..........=...........",
+    "..........=...........",
+    "..........=...........",
+    "..........E..........."
+  ],
+  "buildings": [
+    {
+      "id": "tierarztpraxis",
+      "name": "Tierarztpraxis",
+      "sprite": "tierarztpraxis",
+      "x": 3,
+      "y": 4,
+      "entrance": {
+        "x": 4,
+        "y": 7
+      },
+      "action": "interior",
+      "interior": "tierarztpraxis"
+    },
+    {
+      "id": "baeckerei",
+      "name": "Baeckerei",
+      "sprite": "baeckerei",
+      "x": 7,
+      "y": 4,
+      "entrance": {
+        "x": 8,
+        "y": 7
+      },
+      "action": "info",
+      "text": "Es duftet nach frischem Brot. Auf der Fensterbank wartet ein Korb mit knusprigen Brötchen."
+    },
+    {
+      "id": "rathaus",
+      "name": "Rathaus",
+      "sprite": "rathaus",
+      "x": 12,
+      "y": 4,
+      "entrance": {
+        "x": 13,
+        "y": 7
+      },
+      "action": "info",
+      "text": "Am schwarzen Brett hängen Wegkarten und Hinweise aus den Nachbarstädten."
+    },
+    {
+      "id": "wohnhaus",
+      "name": "Wohnhaus",
+      "sprite": "wohnhaus",
+      "x": 16,
+      "y": 4,
+      "entrance": {
+        "x": 17,
+        "y": 7
+      },
+      "action": "interior",
+      "interior": "zuhause"
+    }
+  ],
+  "npcs": [],
+  "ortsnamen": [
+    "Lindenplatz",
+    "tierarztpraxis",
+    "baeckerei",
+    "rathaus",
+    "wohnhaus"
+  ]
+}

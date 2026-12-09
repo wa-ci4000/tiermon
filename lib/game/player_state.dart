@@ -135,6 +135,11 @@ class SaveStore {
     }
   }
 
+  static Future<bool> hasSave() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.containsKey(_key);
+  }
+
   static Future<void> save(PlayerState player) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(_key, jsonEncode(player.toJson()));
