@@ -229,7 +229,7 @@ class _CityScreenState extends State<CityScreen> with TickerProviderStateMixin {
       _enter(building);
       return false;
     }
-    if (city.tileset == 'hoehle' && widget.onWildEncounter != null && _encRng.nextDouble() < 0.16) {
+    if (city.tileset == 'hoehle' && widget.onWildEncounter != null && _encRng.nextDouble() < 0.08) {
       widget.onWildEncounter!();
       return false;
     }
