@@ -1,24 +1,39 @@
 # Fehlende Sprites und Grafiken
 
-Stand: vollständige Liste für das Konzept aus `docs/Konzept-Laender-und-Stadtplaene.md`. Vorhanden sind bereits: Kacheln im Kartenpaket (Atlanten), Figuren-Laufbögen (vier Spielerfiguren, Dr. Lena, Greta, Mila, Oma Ilse, Kurier), Tier-Sprites für die bestehenden 68 Tiere (Front, Rücken, Angriff), Effekte, Gebäude Tierklinik/Post/Supermarkt/Bahnhof in Draufsicht.
+Stand: aktualisiert für alle 32 Länder, Draufsicht überall, Universitätscampus, Abzeichen und die Höhlentiere. Vorhanden sind bereits: Kacheln im Kartenpaket (Atlanten, `kacheln.json`), Figuren-Laufbögen (vier Spielerfiguren, Dr. Lena, Greta, Mila, Oma Ilse, Kurier), Tier-Sprites der 68 Stammtiere (Front, Rücken, Angriff), Effekte (Kratzen, Spucken, Treffer, Netz, Köder, Kampfbeginn), Draufsicht-Gebäude für Tierklinik (`tierarztpraxis_top`), Post (`postfiliale_top`), Bahnhof (`bahnhof_top`), Wohnhaus-Platzhalter.
 
-Format für alle Sprites: PNG mit Transparenz, Pixel-Art ohne Glättung. Gebäude in Draufsicht, passend zur bestehenden Tierklinik (96 × 96 Pixel für 3 × 3 Kacheln, andere Größen als Vielfache von 32).
+Format: PNG mit Transparenz, Pixel-Art ohne Glättung, alles Draufsicht. Gebäude als Vielfache von 32 px (3 × 3 Kacheln = 96 × 96).
 
-## A. Gebäude mit Funktion (Draufsicht, 96 × 96)
+## A. Gebäude mit Funktion (Draufsicht)
 
-| Datei | Zweck | Anzahl |
-|---|---|---|
-| `forschungsstation_top.png` | Forschungsstation, neues Gebäude | 1 (oder 1 je Land) |
-| `forschungsstation_innen.png` | Dekoration Labor (optional, wenn nur Innenraum) | 1 |
-| `hoehlenportal_top.png` | Höhleneingang groß (ersetzt die kleine Kachel) | 1 |
+| Datei | Größe | Zweck | Anzahl |
+|---|---|---|---|
+| `supermarkt_top.png` | 96 × 96 | Supermarkt in Draufsicht (bisher isometrisch) | 1 |
+| `forschungsstation_top.png` | 96 × 96 | Forschungsstation, Arena-Äquivalent | 1 (Varianten über Palette möglich) |
+| `hoehlenportal_top.png` | 64 × 64 | Höhleneingang groß | 1 |
 
-## B. Wahrzeichen (Draufsicht oder Schrägsicht, 96 × 96 bis 160 × 160)
+## B. Universitätscampus (geschlossener Bereich)
 
-Pro Land zwei bis drei Bauwerke. Namen sind die Bezeichnung für die Datei: `wahrzeichen_<land>_<nr>.png`.
+| Datei | Größe | Zweck | Anzahl |
+|---|---|---|---|
+| `uni_hauptgebaeude_top.png` | 160 × 128 | Hauptgebäude mit Säulen | 1 |
+| `uni_hoersaal_top.png` | 128 × 96 | Hörsaal | 1 |
+| `uni_labor_top.png` | 96 × 96 | Labor | 2 |
+| `uni_gewaechshaus_top.png` | 128 × 96 | Gewächshaus mit Glasdach | 1 |
+| `uni_bibliothek_top.png` | 96 × 96 | Bibliothek | 1 |
+| `uni_campustor_top.png` | 96 × 64 | Eingangstor mit Kontrollhäuschen | 1 |
+| `uni_zaun_ecke.png`, `uni_zaun_gerade.png`, `uni_zaun_tor.png` | 32 × 32 | Campuszaun | 3 |
+| `uni_gehege_top.png` | 128 × 96 | Forschungsgehege für die letzten fünf Tiere | 1 |
+| `uni_weg_ecke.png`, `uni_weg_gerade.png` | 32 × 32 | Campusweg, Kiesoptik | 2 |
+| `uni_rasen.png` | 32 × 32 | Campusrasen | 2 |
+
+## C. Wahrzeichen (alle Draufsicht, 96 × 96 bis 160 × 160)
+
+Benennung: `wahrzeichen_<land>_<nr>.png`. Lage in der Karte richtet sich nach den Koordinaten der Städte.
 
 | Land | Wahrzeichen |
 |---|---|
-| DE | Brandenburger Tor, Fernsehturm, Reichstag, Berliner Dom |
+| DE | Brandenburger Tor, Fernsehturm, Reichstag, Berliner Dom, Siegessäule, Rotes Rathaus, Frankfurter Bankenviertel (Skyline), Kölner Dom |
 | AT | Stephansdom, Riesenrad, Schloss Schönbrunn |
 | CH | Kapellbrücke, Berner Münster, Jet d'Eau |
 | FR | Eiffelturm, Arc de Triomphe, Notre-Dame |
@@ -29,9 +44,9 @@ Pro Land zwei bis drei Bauwerke. Namen sind die Bezeichnung für die Datei: `wah
 | BE | Atomium, Rathaus Brüssel, Belfried Brügge |
 | GB | Big Ben, Tower Bridge, London Eye |
 | IE | Rundturm, Ha'penny Bridge, Kirchturm Dublin |
-| SE | Stadshuset Stockholm, Gamla-Stan-Kirche, Vasa-Schiff im Hafen |
+| SE | Stadshuset Stockholm, Gamla-Stan-Kirche, Vasa-Schiff |
 | NO | Nidarosdom, Oper Oslo, Bryggen-Hafenhäuser |
-| DK | Nyhavn-Häuser, Kleine Meerjungfrau (Statue), Schloss Kronborg |
+| DK | Nyhavn-Häuser, Kleine Meerjungfrau, Schloss Kronborg |
 | FI | Dom Helsinki, Festung Suomenlinna, Kathedrale Turku |
 | IS | Hallgrímskirkja, Harpa-Konzerthaus |
 | PL | Wawel, Marienkirche Danzig, Königsschloss Warschau |
@@ -51,11 +66,11 @@ Pro Land zwei bis drei Bauwerke. Namen sind die Bezeichnung für die Datei: `wah
 | RS | Festung Belgrad, Tempel des heiligen Sava, Kalemegdan-Tor |
 | AL | Skanderbeg-Denkmal, Et'hem-Bey-Moschee, Burg Kruja |
 
-Gesamt: rund 80 Wahrzeichen, davon Berlin bereits 4 (Tor, Turm, Reichstag, Dom) plus Siegessäule und Rotes Rathaus als Zusatz.
+Gesamt: rund 85 Wahrzeichen. Für Deutschland kommen Frankfurt und Köln als Städte hinzu, deshalb die zusätzlichen Einträge.
 
-Zusätzlich je Wahrzeichen ein **Infoschild** (32 × 32 px), sofern nicht als Kachel im Stadtset vorhanden: `infoschild.png` (1 Vorlage reicht).
+Zusätzlich: `infoschild_top.png` (32 × 32), eine Vorlage reicht.
 
-## C. Wohnhäuser und Gewerbe zur Deko (Draufsicht)
+## D. Wohnhäuser und Gewerbe zur Deko (Draufsicht)
 
 | Datei | Größe | Anzahl |
 |---|---|---|
@@ -67,112 +82,114 @@ Zusätzlich je Wahrzeichen ein **Infoschild** (32 × 32 px), sofern nicht als Ka
 | `gewerbe_<nr>.png` | 128 × 96 | 4 |
 | `hinterhof_<nr>.png` | 64 × 64 | 4 |
 
-Farbpaletten: rote Dächer, grüne Dächer, graue Dächer, braune Dächer. Insgesamt 36 Hausbilder.
+Farben: rot, grün, grau, braun. Insgesamt 36 Hausbilder plus 8 Gewerbe- und Hinterhofbilder.
 
-## D. Stadt-Dekoration (32 × 32 px je Kachel, außer angegeben)
+## E. Stadt-Dekoration (32 × 32 px, falls nicht anders angegeben)
 
 | Datei | Zweck | Anzahl |
 |---|---|---|
-| `brunnen.png` | Platz-Brunnen | 2 Varianten |
+| `brunnen.png` | Platzbrunnen | 2 |
 | `denkmal_klein.png` | Statue auf Sockel | 2 |
 | `bushaltestelle.png` | Haltestelle | 1 |
 | `ampel.png` | Ampel | 1 |
 | `zebrastreifen_ns.png`, `zebrastreifen_ow.png` | Straßenübergang | 2 |
-| `kiosk.png` | Kiosk 64 × 64 | 1 |
-| `gartenzaun_ecke.png`, `gartenzaun_gerade.png`, `gartenzaun_tor.png` | Zaun für Höfe | 3 |
-| `baum_gross.png` | Stadtbaum 64 × 64 | 2 Varianten |
-| `strassenlampe.png` | Laterne oben (aus Stadt-Set ersetzbar) | 1 |
-| `parkbank_seite.png` | Bank seitlich | 1 |
+| `kiosk.png` | Kiosk, 64 × 64 | 1 |
+| `gartenzaun_ecke.png`, `gartenzaun_gerade.png`, `gartenzaun_tor.png` | Hofzaun | 3 |
+| `baum_gross.png` | Stadtbaum, 64 × 64 | 2 |
+| `parkbank_seite.png` | Parkbank | 1 |
 | `bluetenbeet.png` | Blumenbeet | 2 |
 
-## E. Verkehr (Deko, 32 × 32 oder 64 × 32)
+## F. Verkehr (Deko)
+
+| Datei | Größe | Anzahl |
+|---|---|---|
+| `auto_<farbe>_ns.png`, `auto_<farbe>_ow.png` | 32 × 32 | 4 Farben × 2 = 8 |
+| `strassenbahn_ns.png`, `strassenbahn_ow.png` | 64 × 32 | 2 |
+| `fahrrad.png` | 32 × 32 | 2 |
+| `schiene_ow.png`, `schiene_ns.png`, `schiene_kurve_*.png` | 32 × 32 | 2 + 4 |
+
+## G. Forschungsstation (Innenraum, 32 × 32 px)
 
 | Datei | Zweck | Anzahl |
 |---|---|---|
-| `auto_<farbe>_ns.png`, `auto_<farbe>_ow.png` | parkendes Auto | 4 Farben × 2 Richtungen = 8 |
-| `strassenbahn_ns.png`, `strassenbahn_ow.png` (64 × 32) | Straßenbahn | 2 |
-| `fahrrad.png` | Fahrrad | 2 Varianten |
-| `schiene_ow.png`, `schiene_ns.png`, `schiene_kurve_*.png` | Straßenbahnschiene | 2 + 4 Kurven |
-
-## F. Forschungsstation und Labor (Innenraum, 32 × 32 px)
-
-| Datei | Zweck | Anzahl |
-|---|---|---|
-| `labor_boden.png` | heller Labor-Boden | 2 Varianten |
+| `labor_boden.png` | heller Laborboden | 2 |
 | `labor_wand.png`, `labor_wand_fenster.png` | Wände | 2 |
 | `labor_tisch.png` | Labortisch | 1 |
-| `labor_mikroskop.png` | Mikroskop auf Tisch | 1 |
+| `labor_mikroskop.png` | Mikroskop | 1 |
 | `labor_vitrine.png` | Vitrine mit Präparaten | 2 |
 | `labor_kaefig.png` | Käfig mit Tier | 2 |
 | `labor_theke.png` | Empfangstheke | 1 |
 | `labor_tuer.png` | Tür | 1 |
 
-## G. Figuren (Laufbögen, 64 × 128 px wie vorhanden)
-
-Vorhanden: 4 Spielerfiguren, Dr. Lena, Greta, Mila, Oma Ilse, Kurier. Benötigt:
+## H. Figuren (Laufbögen 64 × 128 px, wie vorhanden)
 
 | Datei | Zweck | Anzahl |
 |---|---|---|
-| `forscherin.png` | Leiterin der Forschungsstation | 3 (eine je Typ) |
-| `forscher_<nr>.png` | Forscher für Wahrzeichen und Station | 3 |
-| `tierarzt_<farbe>.png` | Tierärzte, je Land andere Haar- oder Kleidungsfarbe | 3 Varianten |
+| `forscherin_<nr>.png` | Leiterin der Forschungsstation (mehrere Typen, je Land Palette) | 3 |
+| `forscher_<nr>.png` | Forscher für Wahrzeichen und Campus | 3 |
+| `tierarzt_<nr>.png` | Tierärzte, je Land Kleidungsfarbe | 3 |
 | `postbeamtin_<nr>.png` | Postbeamtinnen | 2 |
-| `passant_<nr>.png` | Passanten auf der Straße | 8 |
-| `kind_<nr>.png` | Kinder, Dekoration | 2 |
+| `kassiererin_<nr>.png` | Kassiererinnen | 2 |
+| `passant_<nr>.png` | Passanten | 8 |
+| `campus_student_<nr>.png` | Studierende im Campus | 4 |
+| `campus_professor_<nr>.png` | Professoren im Campus | 2 |
 
-Hinweis: Für die Länder genügen Varianten. Die Namen kommen aus dem Text, nicht aus dem Bild.
+Namen aus dem Text, nicht aus dem Bild. Die Länder unterscheiden sich über Paletten, nicht über eigene Figuren.
 
-## H. Forschungsabzeichen und Icons (32 × 32 px)
+## I. Abzeichen und Icons (32 × 32 px)
 
 | Datei | Zweck | Anzahl |
 |---|---|---|
-| `abzeichen_<land>.png` | Forschungsabzeichen pro Land (Muster des Landes) | 32 |
+| `abzeichen_<land>.png` | Forschungsabzeichen pro Land (Landesfarben) | 32 |
 | `abzeichen_leer.png` | Platzhalter (noch nicht gewonnen) | 1 |
 | `lexikon_symbol.png` | Symbol für Lexikon-Freischaltung | 1 |
+| `campus_schluessel.png` | Zugangsschlüssel zum Campus | 1 |
 
-Alternativ kann ein Standard-Abzeichen mit Landesfarbe in der App gefärbt werden. Dann entfallen die 32 Einzeldateien.
+Alternative: ein Standard-Abzeichen, das die App mit der Landesfarbe einfärbt. Dann entfallen die 32 Einzeldateien.
 
-## I. Höhlen und Natur
+## J. Höhlen und Natur
 
 | Datei | Zweck | Anzahl |
 |---|---|---|
-| `hoehle_innen_boden.png` | Höhlenboden (ersetzt Farbe) | 2 |
+| `hoehle_innen_boden.png` | Höhlenboden | 2 |
 | `hoehle_innen_wand.png` | Höhlenwand | 1 |
 | `hoehle_innen_stalaktit.png` | Stalaktit als Deko | 2 |
-| `fledermaus_<nr>.png` | Deko an der Decke | 3 |
-| `gebirgsfels_gross.png` | großer Fels 64 × 64 | 2 |
+| `fledermaus_deko_<nr>.png` | Deko an der Decke | 3 |
+| `gebirgsfels_gross.png` | großer Fels, 64 × 64 | 2 |
 | `schnee_gipfel.png` | Gipfel mit Schnee | 1 |
 
-## J. Kampf-Sprites für neue Höhlentiere (fehlen derzeit, Emoji-Platzhalter)
+## K. Kampf-Sprites für Höhlentiere
 
-Für jedes der fünf Höhlentiere je drei Dateien: Front (64 × 64), Rücken (64 × 64), Angriffsstreifen (480 × 80, sechs Frames).
+Für jedes Tier je drei Dateien: Front (64 × 64), Rücken (64 × 64), Angriffsstreifen (480 × 80, sechs Frames).
 
-| Tier | Dateien |
-|---|---|
-| Großes Mausohr | `grosses_mausohr.png`, `grosses_mausohr_back.png`, `grosses_mausohr_angriff.png` |
-| Zwergfledermaus | `zwergfledermaus.png`, `zwergfledermaus_back.png`, `zwergfledermaus_angriff.png` |
-| Braunes Langohr | `braunes_langohr.png`, `braunes_langohr_back.png`, `braunes_langohr_angriff.png` |
-| Große Hufeisennase | `grosse_hufeisennase.png`, `grosse_hufeisennase_back.png`, `grosse_hufeisennase_angriff.png` |
-| Grottenolm | `grottenolm.png`, `grottenolm_back.png`, `grottenolm_angriff.png` |
+| Tier | Status | Dateien |
+|---|---|---|
+| Großes Mausohr | vorhanden als Emoji, Sprites fehlen | 3 |
+| Zwergfledermaus | vorhanden als Emoji, Sprites fehlen | 3 |
+| Braunes Langohr | vorhanden als Emoji, Sprites fehlen | 3 |
+| Große Hufeisennase | vorhanden als Emoji, Sprites fehlen | 3 |
+| Grottenolm | vorhanden als Emoji, Sprites fehlen | 3 |
+| Höhlenspinne (Vorschlag) | neu, falls bestätigt | 3 |
+| Höhlenkäfer (Vorschlag) | neu, falls bestätigt | 3 |
+| Höhlenflohkrebs (Vorschlag) | neu, falls bestätigt | 3 |
 
-Gesamt: 15 Dateien.
+Die Benennung folgt der Konvention der Stammtiere: `kampf/front/<id>.png`, `kampf/back/<id>.png`, `kampf/front/<id>_angriff.png`.
 
-**Hinweis zur Struktur:** Im Kampf-Set liegen die Front-Bilder unter `kampf/front/`, die Rückseiten unter `kampf/back/`, die Angriffsstreifen mit Suffix `_angriff`. Die Namen oben sind nach dieser Konvention, nicht nach dem Schema der Abschnitte oben.
-
-## K. Zusammenfassung
+## L. Zusammenfassung
 
 | Kategorie | Dateien (ca.) |
 |---|---|
 | A. Gebäude mit Funktion | 3 |
-| B. Wahrzeichen (32 Länder) | ~80 + 1 Infoschild |
-| C. Wohnhäuser und Gewerbe | 36 + 8 Gewerbe/Hinterhof |
-| D. Stadt-Dekoration | ~25 |
-| E. Verkehr | ~20 |
-| F. Labor und Forschungsstation | ~15 |
-| G. Figuren | ~20 |
-| H. Abzeichen und Icons | 34 (oder 2 bei Einfärbung) |
-| I. Höhlen und Natur | ~10 |
-| J. Kampf für 5 Höhlentiere | 15 |
-| **Gesamt** | **ca. 260 Dateien** |
+| B. Universitätscampus | 16 |
+| C. Wahrzeichen | ~86 + 1 Infoschild |
+| D. Wohnhäuser und Gewerbe | 44 |
+| E. Stadt-Dekoration | ~26 |
+| F. Verkehr | ~20 |
+| G. Forschungsstation (Innenraum) | ~15 |
+| H. Figuren | ~24 |
+| I. Abzeichen und Icons | 35 (oder 3 bei Einfärbung) |
+| J. Höhlen und Natur | ~12 |
+| K. Kampf für Höhlentiere | 15 (fünf vorhanden als Emoji) oder 24 mit Vorschlag |
+| **Gesamt** | **ca. 300 Dateien** |
 
-Nicht gelistet, weil bereits vorhanden: Kacheln (Atlanten), Spielerfiguren und Kurier, Tierklinik, Post, Supermarkt und Bahnhof in Draufsicht, Tier-Sprites der 68 Stammtiere, Effekte (Kratzen, Spucken, Treffer, Netz, Köder, Kampfbeginn).
+Nicht gelistet, weil vorhanden: Kacheln, Spielerfiguren, Kurier, Tierklinik, Post und Bahnhof in Draufsicht, Stammtier-Sprites, Effekte.

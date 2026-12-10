@@ -31,6 +31,14 @@ double stageMultiplier(int stage) {
   return s >= 0 ? (2 + s) / 2 : 2 / (2 - s);
 }
 
+/// Level eines wilden Tieres. Es bleibt unter dem führenden Tier, damit man trainieren kann.
+/// Mit der Länderstufe steigt das Niveau, sodass man in späteren Ländern nachtrainieren muss.
+int wildLevel({required int stufe, required int leadLevel, required Random rng}) {
+  final base = 3 + stufe * 4;
+  final level = base + rng.nextInt(3) - 1;
+  return max(2, min(level, leadLevel - 1));
+}
+
 /// Seltene Tiere erscheinen seltener.
 int rarityWeight(int rarity) {
   switch (rarity) {

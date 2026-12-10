@@ -255,7 +255,11 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
     }
     final species = pickWildAnimal(pool: widget.data.hoehlenTiere, rng: _rng);
     if (species == null) return;
-    final level = (healthy.first.level + _rng.nextInt(5) - 2).clamp(2, 60).toInt();
+    final level = wildLevel(
+      stufe: widget.data.countryByCode(_world.regionAt(player.x, player.y).country.code)?.stufe ?? 0,
+      leadLevel: healthy.first.level,
+      rng: _rng,
+    );
     await _startBattle(Creature(species: species, level: level));
   }
 
@@ -408,7 +412,11 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
       return;
     }
 
-    final level = (healthy.first.level + _rng.nextInt(5) - 2).clamp(2, 60).toInt();
+    final level = wildLevel(
+      stufe: widget.data.countryByCode(_world.regionAt(player.x, player.y).country.code)?.stufe ?? 0,
+      leadLevel: healthy.first.level,
+      rng: _rng,
+    );
     await _startBattle(Creature(species: species, level: level));
   }
 

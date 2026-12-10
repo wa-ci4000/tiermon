@@ -152,6 +152,8 @@ class Country {
   final double lat;
   final double lon;
   final bool isStart;
+  /// Länderstufe 0 bis 4: bestimmt die Stärke der wilden Tiere.
+  final int stufe;
 
   const Country({
     required this.code,
@@ -159,6 +161,7 @@ class Country {
     required this.lat,
     required this.lon,
     this.isStart = false,
+    this.stufe = 0,
   });
 
   factory Country.fromJson(Map<String, dynamic> json) => Country(
@@ -167,6 +170,7 @@ class Country {
         lat: (json['lat'] as num).toDouble(),
         lon: (json['lon'] as num).toDouble(),
         isStart: json['start'] as bool? ?? false,
+        stufe: json['stufe'] as int? ?? 0,
       );
 }
 

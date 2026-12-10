@@ -1,92 +1,108 @@
-# Konzept: Länder, Stadtpläne und Forschungsstationen
+# Konzept: Länder, Stadtpläne, Forschungsstationen und Universität
 
-Stand: Entwurf zur Abstimmung. Die Grundlage bleibt das Tile-System aus dem Kartenpaket (32 × 32 px) und die Draufsicht.
+Stand: mit den Entscheidungen aus der Abstimmung. Alle Gebäude und Wahrzeichen in Draufsicht, Kacheln 32 × 32 px.
 
 ## 1. Ziel
 
-Jedes Land wird eine eigene, weitläufige Spielkarte. Statt eines Punktes auf der Europakarte betritt man ein Land über ein Grenztor und erkundet dort eine Hauptstadt mit Stadtplan, Wald, Wiesen, Gebirge, Meer und Höhlen. Die Europakarte bleibt als Reisekarte bestehen: Sie verbindet die Länder über Grenzübergänge (Straße, Brücke, Tunnel).
+Jedes der 32 Länder wird eine eigene, weitläufige Spielkarte. Man betritt ein Land über ein Grenztor und erkundet dort die Hauptstadt samt Umland (Wald, Wiese, Gebirge, Meer, Höhlen). Die Europakarte bleibt als Reisekarte bestehen und verbindet die Länder über Grenzübergänge.
 
 ## 2. Ebenen
 
 | Ebene | Inhalt | Größe (ca.) |
 |---|---|---|
-| Europakarte | Länder als Knoten, Routen zwischen Grenzen | 300 × 180 Kacheln (wie bisher) |
-| Land | Hauptstadt im Zentrum, Umland mit Natur, Grenztore | 150 × 100 Kacheln |
-| Stadt | Stadtplan mit Blöcken, Straßen, Parks, Fluss, Gebäuden | Teil des Landes, ca. 80 × 60 Kacheln |
+| Europakarte | Länder als Knoten, Routen zwischen Grenzen | 300 × 180 Kacheln |
+| Land | Umland mit Natur, Grenztore, mehrere Städte nach realer Lage | 150 × 100 Kacheln |
+| Stadt | Stadtplan aus Blöcken, Straßen, Parks, Fluss, Wahrzeichen | Teil des Landes, ca. 80 × 60 Kacheln |
 | Innenräume | Tierklinik, Post, Supermarkt, Forschungsstation, Zuhause | 10 – 14 × 8 – 12 Kacheln |
-
-Ein Land hat genau eine Hauptstadt. Kleinere Orte im Umland sind Dörfer mit Bahnhof und einer Tierklinik.
 
 ## 3. Der Stadtplan
 
-Die Stadt ist ein Raster aus **Blöcken** (8 × 8 Kacheln, getrennt durch 2 Kacheln breite Straßen). Das Raster ergibt die typische europäische Großstadt-Ansicht aus dem Vorbild, mit kleinen Abweichungen pro Land, damit nicht alles gleich aussieht.
+Die Stadt ist ein Raster aus Blöcken (8 × 8 Kacheln, getrennt durch 2 Kacheln breite Straßen). Die Blöcke werden **zufällig** gewählt, pro Land mit anderer Gewichtung.
 
-Blocktypen (zufällig gewichtet, pro Land anders):
-
-- **Wohnblock:** dicht bebaut mit Wohnhäusern. Die Häuser sind **Deko** und nicht betretbar. Zwischen den Häusern liegen kleine Höfe.
-- **Gewerbeblock:** größere Gebäude, ebenfalls Deko.
+Blocktypen:
+- **Wohnblock:** dicht bebaut mit Wohnhäusern. Deko, nicht betretbar.
+- **Gewerbeblock:** größere Gebäude. Deko, nicht betretbar.
 - **Park:** Wiese, Bäume, Bänke, Brunnen. Begehbar.
-- **Platz:** Pflaster mit Denkmal oder Brunnen. Hier liegen die Eingänge der Stadtgebäude.
-- **Wasser:** Fluss oder Kanal mit Brücken (Brücken sind Wege).
-- **Wahrzeichen-Block:** ein großes Landmark-Gebäude (siehe 5.) auf einem eigenen Platz.
+- **Platz:** Pflaster mit Denkmal oder Brunnen. Dort liegen die Eingänge der Dienstleistungsgebäude.
+- **Wasser:** Fluss oder Kanal mit Brücken.
+- **Wahrzeichen-Block:** großes Landmark auf eigenem Platz.
 
-**Begehbar und nicht begehbar:**
-- Begehbare Gebäude haben einen Eingang auf dem Platz. Das sind nur die Dienstleistungsgebäude (Abschnitt 4).
-- Alle übrigen Gebäude (Wohnhäuser, Gewerbe, Wahrzeichen) sind blockierend. Man sieht sie, man kann aber nicht hinein. Das ist Absicht, damit die Stadt nicht voller leerer Räume ist.
-
-Verkehr als Deko: Straßenbahnen auf Schienen, parkende Autos am Straßenrand, Fahrräder. Sie blockieren nichts.
+Begehbar sind nur die Dienstleistungsgebäude (Abschnitt 4). Alle übrigen Gebäude sind blockierend.
 
 ## 4. Gebäude mit Funktion
 
-Pro Stadt gibt es genau eine Instanz jedes Typs:
+Jede Hauptstadt hat genau eine Instanz jedes Typs:
 
 | Gebäude | Funktion | Innenraum |
 |---|---|---|
-| Tierklinik | Heilung aller Tiere (wie bisher) | Tierärztin des Landes, landestypischer Name |
+| Tierklinik | Heilung aller Tiere | Tierärztin des Landes, landestypischer Name |
 | Post | Tiertausch mit dem Gehege | Postbeamtin des Landes |
 | Supermarkt | Netze, Köder, Abwehrspray | Kassiererin |
-| Bahnhof | Schnellreise zu besuchten Orten | keiner, Dialog |
-| **Forschungsstation** (neu) | Kampf gegen die Forscherin des Landes, Abzeichen | Labor mit Forscherin |
-| Zuhause | nur im Start-Land, Gehege | Oma Ilse |
+| Bahnhof | Schnellreise zu besuchten Orten | Dialog |
+| **Forschungsstation** | Arena-Äquivalent, Kampf gegen die Forscherin | Labor mit Forscherin |
 
-Die Forschungsstation ist neu. Sie hat die Rolle der Arena aus Pokémon:
+Forschungsstation (Arena):
+- Die Forscherin des Landes kämpft mit drei Tieren, die typisch für das Land sind (Heimatliste in `animals.json`).
+- Sieg ergibt das **Forschungsabzeichen** des Landes. Insgesamt 32 Abzeichen.
+- Das Abzeichen schaltet die Lexikon-Informationen zum Land frei (Verbreitung, Gattungsübersicht).
 
-- Die Leiterin der Station, eine Forscherin, ist die Herausforderung des Landes.
-- Sie kämpft mit drei Tieren, die **typisch für das Land** sind (Heimatliste aus `animals.json`). Ihre Gattungen sind bewusst gemischt, damit man sich vorbereiten muss.
-- Nach dem Sieg erhält man das **Forschungsabzeichen** des Landes. Sammlung: 32 Abzeichen, eines pro Land.
-- Die Station ist optional. Ein Abzeichen öffnet keine Pflicht-Tür, sondern schaltet Lexikon-Informationen zum Land frei (Verbreitung, Gattungsübersicht).
-- Entscheidung offen (siehe 8.): Soll ein Abzeichen für den Grenzübergang ins nächste Land nötig sein?
+Die Stadt im Startland (Deutschland) hat zusätzlich das Gehege und das Zuhause von Oma Ilse.
 
-## 5. Wahrzeichen
+## 5. Wahrzeichen und reale Lage
 
-Jede Stadt hat ein Wahrzeichen. Es steht im Wahrzeichen-Block, ist blockierend und hat ein **Infoschild** davor. Ein Tipp auf das Schild zeigt einen Text über das Bauwerk. Die Texte stehen in `texte/de.json` unter `wahrzeichen`.
+Jedes Land hat zwei bis drei Wahrzeichen. Sie stehen in einem eigenen Wahrzeichen-Block mit Infoschild. Ein Tipp auf das Schild zeigt einen Text aus `texte/de.json`.
 
-Die Liste der Wahrzeichen steht vollständig in `docs/Fehlende-Sprites.md`. Pro Land sind es zwei bis drei Bauwerke. Es sind eigenständige Pixel-Darstellungen, keine Kopien von Fotos oder fremden Illustrationen.
+**Neu:** Städte und Wahrzeichen werden **nach ihrer realen Lage zueinander** platziert. Jede Stadt bekommt ihre echten Koordinaten (Breiten- und Längengrad). Die Karte wird daraus projiziert. Beispiel: Frankfurt liegt südwestlich von Berlin, also liegt es auf der Deutschlandkarte südwestlich des Brandenburger Tors.
+
+Daraus folgt:
+- Jedes Land enthält mehrere Städte. Die Hauptstadt ist die größte, dazu kommen kleinere Städte mit Bahnhof und Tierklinik.
+- Die Städte werden über Straßen verbunden, die die reale Lage widerspiegeln.
+- Die Koordinaten stehen in einer Datei `assets/data/staedte.json` (Land, Name, Breite, Länge, Wahrzeichen-Liste).
 
 ## 6. Häuser zur Deko
 
-Wohnhäuser und Gewerbe wirken nur durch Abwechslung. Dafür gibt es:
-- Acht Hausvarianten im Draufsicht-Stil (Satteldach, Walmdach, Flachdach, Eckhaus, Reihenhaus, Hinterhof).
-- Pro Land zwei Farbpaletten (Dachfarbe, Fassade), damit Ländern eine eigene Note bekommen.
-- Keine Eingänge, keine Interaktion. Sie sind reine Umgebung.
+- Acht Hausvarianten im Draufsicht-Stil: Satteldach, Walmdach, Flachdach, Eckhaus, Reihenhaus, Hinterhof.
+- Pro Land zwei Farbpaletten für Dächer und Fassaden.
+- Keine Eingänge, keine Interaktion.
 
-## 7. Umland und Passagen
+## 7. Universität: der geschlossene Bereich
 
-Das Umland verbindet die Stadt mit den Grenzen. Dort liegen die bekannten Passagen: Wald, Wiese, Gebirge, Meer, Höhlen, Brücken. Höhlen haben ab jetzt eine Begegnungschance von 8 % pro Schritt.
+Ganz am Ende der Europakarte liegt der **Campus einer renommierten Biologieuniversität** (fiktiv: „Universität Eichwald, Fakultät für Biologie“). Er ist geschlossen.
 
-Grenztore sind Eingänge an den Kartenrändern. Ein Grenztor führt in das Nachbarland und landet dort am passenden Tor, nicht am Mittelpunkt.
+- **Zugang:** Man braucht alle 32 Forschungsabzeichen. Am Campustor steht eine Kontrolle, die das prüft.
+- **Inhalt:** Hörsaal, Labore, Gewächshaus, Bibliothek und das Forschungsgehege.
+- **Tiere:** Im Campus leben die letzten fünf Tiere, die man noch nicht fangen kann.
 
-## 8. Entscheidungen, die noch offen sind
+**Offene Frage zu den Höhlentieren:** Die fünf Tiere, die bisher in den Höhlen vorkommen (Großes Mausohr, Zwergfledermaus, Braunes Langohr, Große Hufeisennase, Grottenolm), sind genau die letzten fünf. Wenn sie in den Campus wandern, brauchen die Höhlen eine neue Bewohnerschaft. Vorschlag: Höhlenspinne, Höhlenkäfer und Höhlenflohkrebs als drei neue Höhlentiere. Bitte bestätigen oder ersetzen. Die Sprite-Liste enthält beides als Option.
 
-1. **Abzeichen als Schranke:** Soll man das Abzeichen eines Landes brauchen, um ins nächste Land zu kommen? Vorschlag: nein, nur für Lexikon-Inhalte und als Sammelziel.
-2. **Stil der Gebäude:** Draufsicht für alle Gebäude (Vorschlag) oder Schrägsicht für Wahrzeichen und Draufsicht für den Rest?
-3. **Zufallsstädte vs. handgebaute Städte:** Der Stadtplan kann aus Blöcken zufällig gebaut werden (Vorschlag, schnell, unterschiedlich) oder pro Land von Hand gestaltet werden (aufwendig, eindrucksvoll). Empfehlung: zufällig mit handgesetzten Wahrzeichen und handgesetzten Dienstleistungsgebäuden.
-4. **Geschwindigkeit der Umsetzung:** Zuerst Berlin als Muster-Land ausbauen, dann die übrigen 31 Länder über den Generator.
+## 8. Wildes Level: Trainingsregel
 
-## 9. Umsetzung in Schritten
+Das Level wilder Tiere richtet sich nach zwei Dingen:
 
-1. Stadtplan-Generator (Blöcke, Straßen, Parks, Fluss) mit Berlin als Test.
-2. Grenztore und Land-Übergänge (Europakarte bleibt Reisekarte).
-3. Forschungsstation mit Kampf, Abzeichen und Lexikon-Freischaltung.
-4. Wahrzeichen und Infoschilder (nach Abstimmung der Sprites).
-5. Ausrollen auf alle 32 Länder.
+1. **Führendes Tier:** Ein wildes Tier ist immer mindestens eine Stufe niedriger als das führende Tier im Team. So kann man trainieren.
+2. **Länderstufe:** Jedes Land hat eine Stufe von 0 bis 4. Startland ist 0 (Basis Level 3). Mit jeder Stufe steigt die Basis um 4. Später muss man dadurch nachtrainieren.
+
+Die Stufen sind festgelegt in `countries.json` (Feld `stufe`):
+- Stufe 0: Deutschland
+- Stufe 1: Österreich, Schweiz, Niederlande, Belgien, Dänemark, Frankreich, Polen, Tschechien, Slowakei, Slowenien, Ungarn
+- Stufe 2: Italien, Vereinigtes Königreich, Irland, Schweden, Norwegen, Kroatien, Rumänien, Litauen, Lettland, Estland
+- Stufe 3: Spanien, Portugal, Griechenland, Serbien, Bulgarien, Ukraine, Belarus, Finnland
+- Stufe 4: Island, Albanien
+
+## 9. Entschieden
+
+| Frage | Entscheidung |
+|---|---|
+| Abzeichen als Schranke ins nächste Land? | Nein. Alle 32 Abzeichen nur für den Campus. |
+| Stil der Gebäude | Alles Draufsicht. |
+| Stadtpläne | Zufällig aus Blöcken. Wahrzeichen und Städte nach realer Lage. |
+| Umfang | Alle 32 Länder gleichzeitig. Berlin ist kein Land, sondern eine Stadt in Deutschland. |
+
+## 10. Umsetzung in Schritten
+
+1. Stadtdaten (`staedte.json`) mit Koordinaten, Wahrzeichen und Städten pro Land.
+2. Projektion und Stadtplan-Generator (Blöcke, Straßen, Parks, Fluss) für alle Länder.
+3. Grenztore und Reisekarte (Europa bleibt Übersicht).
+4. Forschungsstation und Abzeichen mit Lexikon-Freischaltung.
+5. Universitätscampus mit Zugangsprüfung und den letzten fünf Tieren.
+6. Wahrzeichen, Infoschilder und Dekohäuser.
