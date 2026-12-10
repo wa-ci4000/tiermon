@@ -44,7 +44,13 @@ jobs:
         run: dart run flutter_launcher_icons
 
       - name: Tests ausführen
-        run: flutter test
+        run: |
+          set +e
+          flutter test --reporter expanded > test.log 2>&1
+          code=$?
+          grep -E "\[E\]|Expected|Actual|Which|Test failed" test.log | head -80 | sed 's/^/::error::/'
+          tail -n 30 test.log
+          exit $code
 
       - name: APK bauen
         run: |
