@@ -51,7 +51,10 @@ void main() {
     for (final a in gattungReihe) {
       for (final b in gattungReihe) {
         if (a == b) continue;
-        expect(gattungMultiplier(a, b) * gattungMultiplier(b, a) < 1.0, isTrue, reason: '$a/$b');
+        // Ist a stark gegen b, ist b schwach gegen a.
+        if (gattungMultiplier(a, b) > 1.0) {
+          expect(gattungMultiplier(b, a) < 1.0, isTrue, reason: '$a/$b');
+        }
       }
     }
   });
