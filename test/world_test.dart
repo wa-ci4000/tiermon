@@ -24,6 +24,11 @@ void main() {
       final cur = queue.removeFirst();
       final x = cur % world.width;
       final y = cur ~/ world.width;
+      final partner = world.caveLinkPartner[cur];
+      if (partner != null && !seen[partner]) {
+        seen[partner] = true;
+        queue.add(partner);
+      }
       for (final d in const [
         [1, 0],
         [-1, 0],

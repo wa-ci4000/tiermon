@@ -55,7 +55,8 @@
         "id": "schrei",
         "level": 6
       }
-    ]
+    ],
+    "lebensraum": "allgemein"
   },
   {
     "id": "braunbaer",
@@ -108,7 +109,8 @@
         "id": "schrei",
         "level": 8
       }
-    ]
+    ],
+    "lebensraum": "allgemein"
   },
   {
     "id": "elch",
@@ -152,7 +154,8 @@
         "id": "fluchtsprung",
         "level": 12
       }
-    ]
+    ],
+    "lebensraum": "allgemein"
   },
   {
     "id": "eurasischer_luchs",
@@ -204,7 +207,8 @@
         "id": "fluchtsprung",
         "level": 8
       }
-    ]
+    ],
+    "lebensraum": "allgemein"
   },
   {
     "id": "pardelluchs",
@@ -238,7 +242,8 @@
         "id": "fluchtsprung",
         "level": 8
       }
-    ]
+    ],
+    "lebensraum": "allgemein"
   },
   {
     "id": "vielfrass",
@@ -277,7 +282,8 @@
         "id": "fluchtsprung",
         "level": 12
       }
-    ]
+    ],
+    "lebensraum": "allgemein"
   },
   {
     "id": "rentier",
@@ -316,7 +322,8 @@
         "id": "fluchtsprung",
         "level": 12
       }
-    ]
+    ],
+    "lebensraum": "allgemein"
   },
   {
     "id": "polarfuchs",
@@ -352,7 +359,8 @@
         "id": "fluchtsprung",
         "level": 10
       }
-    ]
+    ],
+    "lebensraum": "allgemein"
   },
   {
     "id": "rotfuchs",
@@ -415,7 +423,8 @@
         "id": "fluchtsprung",
         "level": 10
       }
-    ]
+    ],
+    "lebensraum": "allgemein"
   },
   {
     "id": "rothirsch",
@@ -482,7 +491,8 @@
         "id": "fluchtsprung",
         "level": 12
       }
-    ]
+    ],
+    "lebensraum": "allgemein"
   },
   {
     "id": "wildschwein",
@@ -546,7 +556,8 @@
         "id": "fluchtsprung",
         "level": 12
       }
-    ]
+    ],
+    "lebensraum": "allgemein"
   },
   {
     "id": "wildkatze",
@@ -601,7 +612,8 @@
         "id": "fluchtsprung",
         "level": 12
       }
-    ]
+    ],
+    "lebensraum": "allgemein"
   },
   {
     "id": "igel",
@@ -662,7 +674,8 @@
         "id": "biss",
         "level": 8
       }
-    ]
+    ],
+    "lebensraum": "allgemein"
   },
   {
     "id": "eichhoernchen",
@@ -729,7 +742,8 @@
         "id": "schrei",
         "level": 9
       }
-    ]
+    ],
+    "lebensraum": "allgemein"
   },
   {
     "id": "biber",
@@ -782,7 +796,8 @@
         "id": "fluchtsprung",
         "level": 12
       }
-    ]
+    ],
+    "lebensraum": "allgemein"
   },
   {
     "id": "fischotter",
@@ -849,7 +864,8 @@
         "id": "fluchtsprung",
         "level": 12
       }
-    ]
+    ],
+    "lebensraum": "allgemein"
   },
   {
     "id": "alpensteinbock",
@@ -891,7 +907,8 @@
         "id": "fluchtsprung",
         "level": 12
       }
-    ]
+    ],
+    "lebensraum": "allgemein"
   },
   {
     "id": "spanischer_steinbock",
@@ -929,7 +946,8 @@
         "id": "fluchtsprung",
         "level": 12
       }
-    ]
+    ],
+    "lebensraum": "allgemein"
   },
   {
     "id": "gaemse",
@@ -977,7 +995,8 @@
         "id": "fluchtsprung",
         "level": 12
       }
-    ]
+    ],
+    "lebensraum": "allgemein"
   },
   {
     "id": "alpenmurmeltier",
@@ -1021,7 +1040,8 @@
         "id": "fluchtsprung",
         "level": 12
       }
-    ]
+    ],
+    "lebensraum": "allgemein"
   },
   {
     "id": "mufflon",
@@ -1059,7 +1079,8 @@
         "id": "fluchtsprung",
         "level": 12
       }
-    ]
+    ],
+    "lebensraum": "allgemein"
   },
   {
     "id": "wisent",
@@ -1099,7 +1120,8 @@
         "id": "fluchtsprung",
         "level": 12
       }
-    ]
+    ],
+    "lebensraum": "allgemein"
   },
   {
     "id": "schneehase",
@@ -1139,7 +1161,8 @@
         "id": "fluchtsprung",
         "level": 6
       }
-    ]
+    ],
+    "lebensraum": "allgemein"
   },
   {
     "id": "feldhase",
@@ -1200,7 +1223,8 @@
         "id": "fluchtsprung",
         "level": 6
       }
-    ]
+    ],
+    "lebensraum": "allgemein"
   },
   {
     "id": "wildkaninchen",
@@ -1235,7 +1259,8 @@
         "id": "fluchtsprung",
         "level": 6
       }
-    ]
+    ],
+    "lebensraum": "allgemein"
   },
   {
     "id": "dachs",
@@ -1298,7 +1323,8 @@
         "id": "fluchtsprung",
         "level": 12
       }
-    ]
+    ],
+    "lebensraum": "allgemein"
   },
   {
     "id": "europaeische_sumpfschildkroete",
@@ -1335,7 +1361,8 @@
         "id": "zischen",
         "level": 5
       }
-    ]
+    ],
+    "lebensraum": "allgemein"
   },
   {
     "id": "smaragdeidechse",
@@ -1381,7 +1408,8 @@
         "id": "giftbiss",
         "level": 8
       }
-    ]
+    ],
+    "lebensraum": "allgemein"
   },
   {
     "id": "mauereidechse",
@@ -1430,7 +1458,8 @@
         "id": "giftbiss",
         "level": 8
       }
-    ]
+    ],
+    "lebensraum": "allgemein"
   },
   {
     "id": "kreuzotter",
@@ -1478,7 +1507,8 @@
         "id": "zischen",
         "level": 4
       }
-    ]
+    ],
+    "lebensraum": "allgemein"
   },
   {
     "id": "aspisviper",
@@ -1513,7 +1543,8 @@
         "id": "zischen",
         "level": 4
       }
-    ]
+    ],
+    "lebensraum": "allgemein"
   },
   {
     "id": "feuersalamander",
@@ -1559,7 +1590,8 @@
         "id": "giftbiss",
         "level": 8
       }
-    ]
+    ],
+    "lebensraum": "allgemein"
   },
   {
     "id": "alpensalamander",
@@ -1596,7 +1628,8 @@
         "id": "giftbiss",
         "level": 8
       }
-    ]
+    ],
+    "lebensraum": "allgemein"
   },
   {
     "id": "teichfrosch",
@@ -1656,7 +1689,8 @@
         "id": "giftbiss",
         "level": 8
       }
-    ]
+    ],
+    "lebensraum": "allgemein"
   },
   {
     "id": "hirschkaefer",
@@ -1712,7 +1746,8 @@
         "id": "schwarmangriff",
         "level": 8
       }
-    ]
+    ],
+    "lebensraum": "allgemein"
   },
   {
     "id": "maikaefer",
@@ -1771,7 +1806,8 @@
         "id": "schwarmangriff",
         "level": 8
       }
-    ]
+    ],
+    "lebensraum": "allgemein"
   },
   {
     "id": "apollofalter",
@@ -1817,7 +1853,8 @@
         "id": "schwarmangriff",
         "level": 8
       }
-    ]
+    ],
+    "lebensraum": "allgemein"
   },
   {
     "id": "honigbiene",
@@ -1876,7 +1913,8 @@
         "id": "schwarmangriff",
         "level": 5
       }
-    ]
+    ],
+    "lebensraum": "allgemein"
   },
   {
     "id": "erdhummel",
@@ -1935,7 +1973,8 @@
         "id": "schwarmangriff",
         "level": 8
       }
-    ]
+    ],
+    "lebensraum": "allgemein"
   },
   {
     "id": "grosser_tuemmler",
@@ -1980,7 +2019,8 @@
         "id": "fluchtsprung",
         "level": 12
       }
-    ]
+    ],
+    "lebensraum": "allgemein"
   },
   {
     "id": "schweinswal",
@@ -2032,7 +2072,8 @@
         "id": "fluchtsprung",
         "level": 12
       }
-    ]
+    ],
+    "lebensraum": "allgemein"
   },
   {
     "id": "pottwal",
@@ -2075,7 +2116,8 @@
         "id": "fluchtsprung",
         "level": 12
       }
-    ]
+    ],
+    "lebensraum": "allgemein"
   },
   {
     "id": "buckelwal",
@@ -2117,7 +2159,8 @@
         "id": "fluchtsprung",
         "level": 12
       }
-    ]
+    ],
+    "lebensraum": "allgemein"
   },
   {
     "id": "schwertwal",
@@ -2156,7 +2199,8 @@
         "id": "fluchtsprung",
         "level": 12
       }
-    ]
+    ],
+    "lebensraum": "allgemein"
   },
   {
     "id": "blauhai",
@@ -2191,7 +2235,8 @@
         "id": "flossenschlag",
         "level": 5
       }
-    ]
+    ],
+    "lebensraum": "allgemein"
   },
   {
     "id": "seehund",
@@ -2237,7 +2282,8 @@
         "id": "fluchtsprung",
         "level": 12
       }
-    ]
+    ],
+    "lebensraum": "allgemein"
   },
   {
     "id": "kegelrobbe",
@@ -2283,7 +2329,8 @@
         "id": "fluchtsprung",
         "level": 12
       }
-    ]
+    ],
+    "lebensraum": "allgemein"
   },
   {
     "id": "moenchsrobbe",
@@ -2320,7 +2367,8 @@
         "id": "fluchtsprung",
         "level": 12
       }
-    ]
+    ],
+    "lebensraum": "allgemein"
   },
   {
     "id": "atlantischer_lachs",
@@ -2362,7 +2410,8 @@
         "id": "spucken",
         "level": 4
       }
-    ]
+    ],
+    "lebensraum": "allgemein"
   },
   {
     "id": "europaeischer_aal",
@@ -2409,7 +2458,8 @@
         "id": "schwanzschlag",
         "level": 5
       }
-    ]
+    ],
+    "lebensraum": "allgemein"
   },
   {
     "id": "gemeiner_krake",
@@ -2450,7 +2500,8 @@
         "id": "flossenschlag",
         "level": 8
       }
-    ]
+    ],
+    "lebensraum": "allgemein"
   },
   {
     "id": "gemeine_sepia",
@@ -2487,7 +2538,8 @@
         "id": "flossenschlag",
         "level": 4
       }
-    ]
+    ],
+    "lebensraum": "allgemein"
   },
   {
     "id": "europaeischer_hummer",
@@ -2522,7 +2574,8 @@
         "id": "spucken",
         "level": 6
       }
-    ]
+    ],
+    "lebensraum": "allgemein"
   },
   {
     "id": "seeadler",
@@ -2573,7 +2626,8 @@
         "id": "sturzflug",
         "level": 9
       }
-    ]
+    ],
+    "lebensraum": "allgemein"
   },
   {
     "id": "steinadler",
@@ -2632,7 +2686,8 @@
         "id": "sturzflug",
         "level": 9
       }
-    ]
+    ],
+    "lebensraum": "allgemein"
   },
   {
     "id": "kaiseradler",
@@ -2677,7 +2732,8 @@
         "id": "sturzflug",
         "level": 9
       }
-    ]
+    ],
+    "lebensraum": "allgemein"
   },
   {
     "id": "uhu",
@@ -2739,7 +2795,8 @@
         "id": "sturzflug",
         "level": 9
       }
-    ]
+    ],
+    "lebensraum": "allgemein"
   },
   {
     "id": "auerhuhn",
@@ -2793,7 +2850,8 @@
         "id": "sturzflug",
         "level": 12
       }
-    ]
+    ],
+    "lebensraum": "allgemein"
   },
   {
     "id": "birkhuhn",
@@ -2847,7 +2905,8 @@
         "id": "sturzflug",
         "level": 12
       }
-    ]
+    ],
+    "lebensraum": "allgemein"
   },
   {
     "id": "alpenschneehuhn",
@@ -2892,7 +2951,8 @@
         "id": "sturzflug",
         "level": 12
       }
-    ]
+    ],
+    "lebensraum": "allgemein"
   },
   {
     "id": "weisstorch",
@@ -2956,7 +3016,8 @@
         "id": "sturzflug",
         "level": 12
       }
-    ]
+    ],
+    "lebensraum": "allgemein"
   },
   {
     "id": "eisvogel",
@@ -3023,7 +3084,8 @@
         "id": "sturzflug",
         "level": 12
       }
-    ]
+    ],
+    "lebensraum": "allgemein"
   },
   {
     "id": "rosaflamingo",
@@ -3063,7 +3125,8 @@
         "id": "sturzflug",
         "level": 12
       }
-    ]
+    ],
+    "lebensraum": "allgemein"
   },
   {
     "id": "papageitaucher",
@@ -3103,7 +3166,8 @@
         "id": "sturzflug",
         "level": 12
       }
-    ]
+    ],
+    "lebensraum": "allgemein"
   },
   {
     "id": "basstoelpel",
@@ -3146,7 +3210,8 @@
         "id": "sturzflug",
         "level": 12
       }
-    ]
+    ],
+    "lebensraum": "allgemein"
   },
   {
     "id": "wiedehopf",
@@ -3202,7 +3267,8 @@
         "id": "sturzflug",
         "level": 12
       }
-    ]
+    ],
+    "lebensraum": "allgemein"
   },
   {
     "id": "bienenfresser",
@@ -3253,7 +3319,8 @@
         "id": "sturzflug",
         "level": 12
       }
-    ]
+    ],
+    "lebensraum": "allgemein"
   },
   {
     "id": "kuckuck",
@@ -3315,6 +3382,231 @@
       {
         "id": "fluegelschlag",
         "level": 8
+      }
+    ],
+    "lebensraum": "allgemein"
+  },
+  {
+    "id": "grosses_mausohr",
+    "name": "Großes Mausohr",
+    "emoji": "🦇",
+    "type": "land",
+    "rarity": 2,
+    "stats": {
+      "hp": 55,
+      "atk": 50,
+      "def": 45,
+      "spd": 70
+    },
+    "countries": [
+      "DE",
+      "AT",
+      "CH",
+      "FR",
+      "IT",
+      "ES",
+      "PL",
+      "CZ",
+      "SK",
+      "HU",
+      "SI",
+      "HR",
+      "RO",
+      "BG",
+      "GR"
+    ],
+    "gattung": "saeugetier",
+    "talent": "tempo",
+    "talentStufe": 1,
+    "lebensraum": "hoehle",
+    "learnset": [
+      {
+        "id": "biss",
+        "level": 1
+      },
+      {
+        "id": "schrei",
+        "level": 5
+      },
+      {
+        "id": "fluchtsprung",
+        "level": 9
+      }
+    ]
+  },
+  {
+    "id": "zwergfledermaus",
+    "name": "Zwergfledermaus",
+    "emoji": "🦇",
+    "type": "land",
+    "rarity": 1,
+    "stats": {
+      "hp": 40,
+      "atk": 35,
+      "def": 35,
+      "spd": 85
+    },
+    "countries": [
+      "DE",
+      "AT",
+      "CH",
+      "FR",
+      "IT",
+      "ES",
+      "PT",
+      "PL",
+      "CZ",
+      "SK",
+      "HU",
+      "SI",
+      "HR",
+      "RO",
+      "BG",
+      "GR",
+      "NL",
+      "BE",
+      "DK",
+      "SE",
+      "GB",
+      "IE"
+    ],
+    "gattung": "saeugetier",
+    "talent": "tempo",
+    "talentStufe": 1,
+    "lebensraum": "hoehle",
+    "learnset": [
+      {
+        "id": "kratzen",
+        "level": 1
+      },
+      {
+        "id": "fluchtsprung",
+        "level": 5
+      }
+    ]
+  },
+  {
+    "id": "braunes_langohr",
+    "name": "Braunes Langohr",
+    "emoji": "🦇",
+    "type": "land",
+    "rarity": 2,
+    "stats": {
+      "hp": 45,
+      "atk": 40,
+      "def": 40,
+      "spd": 75
+    },
+    "countries": [
+      "DE",
+      "AT",
+      "CH",
+      "FR",
+      "IT",
+      "ES",
+      "PT",
+      "PL",
+      "CZ",
+      "SK",
+      "NL",
+      "BE",
+      "GB",
+      "IE",
+      "SE",
+      "DK",
+      "NO",
+      "FI"
+    ],
+    "gattung": "saeugetier",
+    "talent": "tempo",
+    "talentStufe": 1,
+    "lebensraum": "hoehle",
+    "learnset": [
+      {
+        "id": "kratzen",
+        "level": 1
+      },
+      {
+        "id": "fluchtsprung",
+        "level": 6
+      }
+    ]
+  },
+  {
+    "id": "grosse_hufeisennase",
+    "name": "Große Hufeisennase",
+    "emoji": "🦇",
+    "type": "land",
+    "rarity": 3,
+    "stats": {
+      "hp": 65,
+      "atk": 60,
+      "def": 55,
+      "spd": 55
+    },
+    "countries": [
+      "DE",
+      "AT",
+      "CH",
+      "FR",
+      "ES",
+      "PT",
+      "IT",
+      "GR",
+      "HR",
+      "SI",
+      "RO",
+      "BG",
+      "HU"
+    ],
+    "gattung": "saeugetier",
+    "talent": "angriff",
+    "talentStufe": 2,
+    "lebensraum": "hoehle",
+    "learnset": [
+      {
+        "id": "biss",
+        "level": 1
+      },
+      {
+        "id": "schrei",
+        "level": 6
+      },
+      {
+        "id": "fluchtsprung",
+        "level": 10
+      }
+    ]
+  },
+  {
+    "id": "grottenolm",
+    "name": "Grottenolm",
+    "emoji": "🦎",
+    "type": "land",
+    "rarity": 3,
+    "stats": {
+      "hp": 60,
+      "atk": 35,
+      "def": 50,
+      "spd": 30
+    },
+    "countries": [
+      "SI",
+      "HR",
+      "IT"
+    ],
+    "gattung": "reptil",
+    "talent": "verteidigung",
+    "talentStufe": 2,
+    "lebensraum": "hoehle",
+    "learnset": [
+      {
+        "id": "schwanzschlag",
+        "level": 1
+      },
+      {
+        "id": "zischen",
+        "level": 4
       }
     ]
   }

@@ -153,7 +153,7 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
 
     final door = _world.doorAt(nx, ny);
     if (door != null) {
-      _enterHouse(door);
+      _onDoor(door, _world.regionAt(nx, ny));
       return false;
     }
 
@@ -170,13 +170,14 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
     _walker.step(from, Offset(nx + 0.5, ny + 0.5));
 
     final region = _world.regionAt(nx, ny);
+    player.besucht.add(region.country.code);
     if (region.index != _lastRegion) {
       _lastRegion = region.index;
       _showSnack('Willkommen in ${region.country.name}!');
     }
 
     if (tile == Tile.cave) {
-      _enterCave();
+      _enterCave(nx, ny);
       return false;
     }
     if (tile == Tile.tall && player.repellentSteps == 0 && _rng.nextDouble() < tallGrassEncounterChance) {
@@ -204,21 +205,58 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
     _showSnack('Hier gibt es nichts zu tun.');
   }
 
-  /// Betritt eine Höhle. Die Höhle ist ein Innenraum mit Ausgang zurück in die Wildnis.
-  Future<void> _enterCave() async {
+  /// Betritt eine Höhle. Der Ausgang bestimmt, wo man wieder herauskommt: Nord oder Süd.
+  Future<void> _enterCave(int x, int y) async {
     final player = _player;
-    if (player == null) return;
+    if (player == null || _busy) return;
     _busy = true;
     final cave = await CityMap.load('hoehle', folder: 'interiors');
     if (!mounted) return;
-    await Navigator.of(context).push(
-      MaterialPageRoute(builder: (_) => CityScreen(city: cave, player: player)),
+    final idx = _world.indexOf(x, y);
+    final startNorth = _world.caveIsB.contains(idx);
+    final result = await Navigator.of(context).push<String>(
+      MaterialPageRoute(
+        builder: (_) => CityScreen(
+          city: cave,
+          player: player,
+          startNorth: startNorth,
+          onWildEncounter: _caveEncounter,
+        ),
+      ),
     );
-    Audio.instance.setScene('karte');
     if (!mounted) return;
     _busy = false;
+    Audio.instance.setScene('karte');
+    if (result == 'X' || result == 'Y') {
+      final partner = _world.caveLinkPartner[idx] ?? idx;
+      final isB = _world.caveIsB.contains(idx);
+      // Nordausgang führt zur Seite B, Südausgang zur Seite A.
+      final target = result == 'X' ? (isB ? idx : partner) : (isB ? partner : idx);
+      final tx = target % _world.width;
+      final ty = target ~/ _world.width;
+      setState(() {
+        player.x = tx;
+        player.y = ty;
+        _lastRegion = _world.regionAt(tx, ty).index;
+      });
+    }
     await SaveStore.save(player);
     setState(() {});
+  }
+
+  /// Kampf in der Höhle: nur Höhlentiere.
+  Future<void> _caveEncounter() async {
+    final player = _player;
+    if (player == null) return;
+    final healthy = player.party.where((c) => !c.fainted).toList();
+    if (healthy.isEmpty) {
+      _showSnack('Alle Tiere sind erschöpft! Bring sie zur Tierklinik.');
+      return;
+    }
+    final species = pickWildAnimal(pool: widget.data.hoehlenTiere, rng: _rng);
+    if (species == null) return;
+    final level = (healthy.first.level + _rng.nextInt(5) - 2).clamp(2, 60).toInt();
+    await _startBattle(Creature(species: species, level: level));
   }
 
   Future<void> _openCity(CityMap city, PlayerState player) async {
@@ -233,12 +271,25 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
     setState(() {});
   }
 
-  /// Tür der Tierarztpraxis oder des Supermarkts: das Innere öffnet sich. Die Aktion löst der NPC aus.
-  Future<void> _enterHouse(DoorKind kind) async {
+  /// Tür eines Gebäudes: Innenraum (Tierarzt, Post, Supermarkt) oder Bahnhof.
+  Future<void> _onDoor(DoorKind kind, Town town) async {
+    if (kind == DoorKind.station) {
+      _openStation(town);
+      return;
+    }
+    await _enterHouse(kind, town.country.code);
+  }
+
+  /// Innenraum des Landes öffnen. Die Aktion löst der NPC aus.
+  Future<void> _enterHouse(DoorKind kind, String code) async {
     final player = _player;
     if (player == null || _busy) return;
     _busy = true;
-    final id = kind == DoorKind.clinic ? 'tierarztpraxis' : 'supermarkt';
+    final id = switch (kind) {
+      DoorKind.clinic => 'tierarzt_$code',
+      DoorKind.post => 'post_$code',
+      _ => 'supermarkt',
+    };
     final interior = await CityMap.load(id, folder: 'interiors');
     if (!mounted) return;
     await Navigator.of(context).push(
@@ -249,6 +300,58 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
     Audio.instance.setScene('karte');
     await SaveStore.save(player);
     setState(() {});
+  }
+
+  /// Bahnhof: Schnellreise zu allen Orten, die man schon zu Fuß erreicht hat.
+  void _openStation(Town here) {
+    final player = _player;
+    if (player == null) return;
+    final ziele = widget.data.countries
+        .where((c) => c.code != here.country.code && player.besucht.contains(c.code))
+        .toList();
+    showDialog<void>(
+      context: context,
+      builder: (ctx) => SimpleDialog(
+        title: const Text('Bahnhof – Schnellreise'),
+        children: [
+          if (ziele.isEmpty)
+            const Padding(
+              padding: EdgeInsets.all(16),
+              child: Text('Du hast noch keine anderen Orte zu Fuß erreicht.'),
+            ),
+          for (final c in ziele)
+            SimpleDialogOption(
+              onPressed: () {
+                Navigator.pop(ctx);
+                _travel(c.code);
+              },
+              child: Text(c.name),
+            ),
+        ],
+      ),
+    );
+  }
+
+  /// Zum Ort des Landes reisen (Startpunkt auf dem Stadtplatz).
+  void _travel(String code) {
+    final player = _player;
+    if (player == null) return;
+    Town? town;
+    for (final t in _world.towns) {
+      if (t.country.code == code) {
+        town = t;
+        break;
+      }
+    }
+    if (town == null) return;
+    final dest = town;
+    setState(() {
+      player.x = dest.entryX;
+      player.y = dest.entryY;
+      _lastRegion = dest.index;
+    });
+    SaveStore.save(player);
+    _showSnack('Reise nach ${dest.country.name}.');
   }
 
   /// Angeln am Wasser: die Angel wird ausgeworfen, dann beißt ein Tier an oder nicht.
@@ -322,6 +425,7 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
     Audio.instance.setScene('karte');
 
     if (outcome == BattleOutcome.lost) {
+      Navigator.of(context).popUntil((r) => r.isFirst);
       final start = _world.startTown;
       setState(() {
         for (final c in [...player.party, ...player.box]) {

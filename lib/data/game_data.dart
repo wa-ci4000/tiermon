@@ -35,9 +35,12 @@ class GameData {
 
   Animal? animalById(String id) => _animalsById[id];
 
+  /// Tiere, die nur in Höhlen vorkommen.
+  List<Animal> get hoehlenTiere => animals.where((a) => a.lebensraum == 'hoehle').toList();
+
   Country? countryByCode(String code) => _countriesByCode[code];
 
   /// Alle Tiere, die im Land mit diesem Code heimisch sind. Nur diese können dort begegnen.
   List<Animal> nativeAnimals(String countryCode) =>
-      animals.where((a) => a.countries.contains(countryCode)).toList();
+      animals.where((a) => a.countries.contains(countryCode) && a.lebensraum != 'hoehle').toList();
 }

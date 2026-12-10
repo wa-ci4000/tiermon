@@ -5,7 +5,7 @@ import '../data/models.dart';
 /// Kachelarten der Overworld. Die Grafik kommt aus dem Atlas (lib/render/tile_assets.dart).
 enum Tile { sea, grass, tall, path, tree, water, rock, cave, building, door, plaza, forest, bridge }
 
-enum DoorKind { clinic, shop }
+enum DoorKind { clinic, shop, station, post }
 
 /// Eine Stadt entspricht einem Land.
 class Town {
@@ -66,6 +66,9 @@ class World {
   final List<Town> towns;
   final Map<int, DoorKind> doors;
   final Town startTown;
+  /// Höhlenpaare: Index einer Höhle auf das Gegenstück. caveIsB markiert die Seite B.
+  final Map<int, int> caveLinkPartner;
+  final Set<int> caveIsB;
 
   World._({
     required this.width,
@@ -75,6 +78,8 @@ class World {
     required this.towns,
     required this.doors,
     required this.startTown,
+    required this.caveLinkPartner,
+    required this.caveIsB,
   });
 
   int indexOf(int x, int y) => y * width + x;
@@ -213,26 +218,32 @@ class World {
       }
     }
 
-    // Stadtplätze mit zwei Gebäuden: Tierarztpraxis links, Fangladen rechts.
+    // Stadtplätze mit vier Gebäuden: Post links außen, Tierarzt, Bahnhof in der Mitte, Supermarkt rechts.
     final doors = <int, DoorKind>{};
+    final caveLinkPartner = <int, int>{};
+    final caveIsB = <int>{};
     for (final t in towns) {
       for (var y = t.cy - 1; y <= t.cy + 2; y++) {
-        for (var x = t.cx - 5; x <= t.cx + 5; x++) {
+        for (var x = t.cx - 8; x <= t.cx + 8; x++) {
           put(x, y, Tile.plaza);
         }
       }
       for (var y = t.cy - 4; y <= t.cy - 2; y++) {
-        for (final x in [t.cx - 4, t.cx - 3, t.cx - 2, t.cx + 2, t.cx + 3, t.cx + 4]) {
+        for (final x in [t.cx - 8, t.cx - 7, t.cx - 6, t.cx - 4, t.cx - 3, t.cx - 2, t.cx - 1, t.cx, t.cx + 1, t.cx + 2, t.cx + 3, t.cx + 4]) {
           put(x, y, Tile.building);
         }
       }
+      put(t.cx - 7, t.cy - 2, Tile.door);
       put(t.cx - 3, t.cy - 2, Tile.door);
+      put(t.cx, t.cy - 2, Tile.door);
       put(t.cx + 3, t.cy - 2, Tile.door);
+      doors[idx(t.cx - 7, t.cy - 2)] = DoorKind.post;
       doors[idx(t.cx - 3, t.cy - 2)] = DoorKind.clinic;
+      doors[idx(t.cx, t.cy - 2)] = DoorKind.station;
       doors[idx(t.cx + 3, t.cy - 2)] = DoorKind.shop;
     }
 
-    // Routen: minimaler Spannbaum über alle Städte, dazu je zwei nahe Nachbarn.
+    // Routen: minimaler Spannbaum    // Routen: minimaler Spannbaum über alle Städte, dazu je zwei nahe Nachbarn.
     final edges = <_Edge>[];
     for (var i = 0; i < n; i++) {
       for (var j = i + 1; j < n; j++) {
@@ -276,6 +287,23 @@ class World {
       }
     }
 
+    // Zwei Orte mit nur einer Verbindung werden nur über eine Höhle erreichbar.
+    final startIdx = towns.indexWhere((t) => t.country.isStart);
+    final degree = List<int>.filled(n, 0);
+    for (final e in chosen) {
+      degree[e.a]++;
+      degree[e.b]++;
+    }
+    final leaves = [
+      for (var i = 0; i < n; i++)
+        if (degree[i] == 1 && i != startIdx) i,
+    ]..shuffle(rng);
+    final caveEdges = <_Edge>[];
+    for (final leaf in leaves.take(2)) {
+      caveEdges.add(chosen.firstWhere((e) => e.a == leaf || e.b == leaf));
+    }
+    chosen.removeWhere((e) => caveEdges.contains(e));
+
     // Eine Route darf Gebäude und Plätze nicht zerstören. Höhlen bleiben erhalten.
     void carve(int x, int y) {
       if (x < 0 || y < 0 || x >= width || y >= height) return;
@@ -283,6 +311,39 @@ class World {
       if (t == Tile.building || t == Tile.door || t == Tile.plaza || t == Tile.cave) return;
       // Über Meer und Seen führt eine Brücke, über Wald, Fels und Wiese ein Weg.
       tiles[idx(x, y)] = (t == Tile.sea || t == Tile.water) ? Tile.bridge : Tile.path;
+    }
+
+    void carveLine(int x0, int y0, int x1, int y1) {
+      var x = x0;
+      var y = y0;
+      while (x != x1) {
+        x += x < x1 ? 1 : -1;
+        carve(x, y);
+      }
+      while (y != y1) {
+        y += y < y1 ? 1 : -1;
+        carve(x, y);
+      }
+    }
+
+    void rockLine(int x0, int y0, int x1, int y1) {
+      void rock(int x, int y) {
+        if (x < 0 || y < 0 || x >= width || y >= height) return;
+        final t = tiles[idx(x, y)];
+        if (t == Tile.building || t == Tile.door || t == Tile.plaza || t == Tile.cave) return;
+        tiles[idx(x, y)] = Tile.rock;
+      }
+
+      var x = x0;
+      var y = y0;
+      while (x != x1) {
+        x += x < x1 ? 1 : -1;
+        rock(x, y);
+      }
+      while (y != y1) {
+        y += y < y1 ? 1 : -1;
+        rock(x, y);
+      }
     }
 
     for (final e in chosen) {
@@ -299,6 +360,30 @@ class World {
         y += y < b.entryY ? 1 : -1;
         carve(b.entryX, y);
       }
+    }
+
+    // Höhlen-Verbindungen: Weg zur Höhle A, Höhle B, Weg zum Ort. Dazwischen liegt Fels.
+    for (final e in caveEdges) {
+      final leafIdx = degree[e.a] == 1 ? e.a : e.b;
+      final nIdx = leafIdx == e.a ? e.b : e.a;
+      final nt = towns[nIdx];
+      final lt = towns[leafIdx];
+      final dxAll = lt.entryX - nt.entryX;
+      final dyAll = lt.entryY - nt.entryY;
+      final ax = nt.entryX + (dxAll * 0.35).round();
+      final ay = nt.entryY + (dyAll * 0.35).round();
+      final bx = nt.entryX + (dxAll * 0.65).round();
+      final by = nt.entryY + (dyAll * 0.65).round();
+      carveLine(nt.entryX, nt.entryY, ax, ay);
+      carveLine(bx, by, lt.entryX, lt.entryY);
+      rockLine(ax, ay, bx, by);
+      put(ax, ay, Tile.cave);
+      put(bx, by, Tile.cave);
+      final ia = idx(ax, ay);
+      final ib = idx(bx, by);
+      caveLinkPartner[ia] = ib;
+      caveLinkPartner[ib] = ia;
+      caveIsB.add(ib);
     }
 
     // Hohes Gras entlang der Routen
@@ -352,6 +437,8 @@ class World {
       towns: towns,
       doors: doors,
       startTown: startTown,
+      caveLinkPartner: caveLinkPartner,
+      caveIsB: caveIsB,
     );
   }
 }

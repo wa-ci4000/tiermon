@@ -26,6 +26,8 @@ class PlayerState {
   final Set<String> caught;
   /// Tiere, denen der Spieler schon begegnet ist. Gefangene Tiere sind immer gesehen.
   final Set<String> seen;
+  /// Länder, deren Ort schon zu Fuß erreicht wurde (für die Schnellreise).
+  final Set<String> besucht;
   /// Schrittzähler für den Laufwechsel der Figur (wird nicht gespeichert).
   int stepFrame = 0;
 
@@ -45,7 +47,9 @@ class PlayerState {
     this.facingX = 0,
     this.facingY = 1,
     Set<String>? seen,
-  }) : seen = seen ?? <String>{};
+    Set<String>? besucht,
+  }) : seen = seen ?? <String>{},
+       besucht = besucht ?? <String>{};
 
   factory PlayerState.newGame(World world, {String name = 'Trainer', int avatar = 0}) =>
       PlayerState(
@@ -60,6 +64,7 @@ class PlayerState {
         greatNets: 2,
         caught: {},
         seen: {},
+        besucht: {'DE'},
       );
 
   Map<String, dynamic> toJson() => {
@@ -76,6 +81,7 @@ class PlayerState {
         'greatNets': greatNets,
         'caught': caught.toList(),
         'seen': seen.toList(),
+        'besucht': besucht.toList(),
       };
 
   factory PlayerState.fromJson(Map<String, dynamic> json, GameData data) {
@@ -97,6 +103,7 @@ class PlayerState {
       nets: json['nets'] as int,
       greatNets: json['greatNets'] as int,
       caught: Set<String>.from(json['caught'] as List<dynamic>),
+      besucht: Set<String>.from(json['besucht'] as List<dynamic>? ?? const ['DE']),
       seen: {
         ...Set<String>.from(json['seen'] as List<dynamic>? ?? const []),
         ...Set<String>.from(json['caught'] as List<dynamic>),
@@ -110,6 +117,8 @@ Map<String, dynamic> _creatureToJson(Creature c) => {
       'level': c.level,
       'xp': c.xp,
       'hp': c.currentHp,
+      'nickname': c.nickname,
+      'renamed': c.renamed,
     };
 
 Creature? _creatureFromJson(Map<String, dynamic> json, GameData data) {
@@ -117,6 +126,8 @@ Creature? _creatureFromJson(Map<String, dynamic> json, GameData data) {
   if (species == null) return null;
   final creature = Creature(species: species, level: json['level'] as int, xp: json['xp'] as int);
   creature.currentHp = (json['hp'] as int).clamp(0, creature.maxHp).toInt();
+  creature.nickname = json['nickname'] as String?;
+  creature.renamed = json['renamed'] as bool? ?? false;
   return creature;
 }
 

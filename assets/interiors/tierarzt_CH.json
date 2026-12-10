@@ -1,0 +1,39 @@
+{
+  "id": "tierarzt_CH",
+  "name": "Tierarztpraxis",
+  "country": "CH",
+  "width": 10,
+  "height": 8,
+  "spawn": {
+    "x": 4,
+    "y": 6
+  },
+  "legend": {
+    "f": "Boden",
+    "w": "Wand",
+    "k": "Möbel",
+    "E": "Ausgang"
+  },
+  "rows": [
+    "wwwwwwwwww",
+    "wfrrffrrfw",
+    "wfbffffbfw",
+    "wffffffffw",
+    "wffffffffw",
+    "wffffffffw",
+    "wffffffffw",
+    "wwwwEwwwww"
+  ],
+  "buildings": [],
+  "npcs": [
+    {
+      "id": "dr_lena",
+      "name": "Dr. Sandra Müller",
+      "role": "nurse",
+      "emoji": "👩‍⚕️",
+      "x": 4,
+      "y": 2
+    }
+  ],
+  "tileset": "innenraum"
+}

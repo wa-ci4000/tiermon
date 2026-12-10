@@ -109,6 +109,8 @@ class Animal {
   final String talent;
   final int talentStufe;
   final List<LearnEntry> learnset;
+  /// 'hoehle' für Höhlentiere, sonst 'allgemein'. Höhlentiere erscheinen nur in Höhlen.
+  final String lebensraum;
 
   const Animal({
     required this.id,
@@ -122,6 +124,7 @@ class Animal {
     required this.talent,
     required this.talentStufe,
     required this.learnset,
+    this.lebensraum = 'allgemein',
   });
 
   factory Animal.fromJson(Map<String, dynamic> json) => Animal(
@@ -135,6 +138,7 @@ class Animal {
         gattung: json['gattung'] as String? ?? 'saeugetier',
         talent: json['talent'] as String? ?? 'glueck',
         talentStufe: json['talentStufe'] as int? ?? 1,
+        lebensraum: json['lebensraum'] as String? ?? 'allgemein',
         learnset: [
           for (final l in (json['learnset'] as List<dynamic>? ?? const []))
             LearnEntry((l as Map<String, dynamic>)['id'] as String, l['level'] as int),
@@ -177,6 +181,12 @@ class Creature {
   int atkStage = 0;
   int defStage = 0;
   int spdStage = 0;
+
+  /// Spitzname. Nur einmal beim Fangen vergeben (renamed).
+  String? nickname;
+  bool renamed = false;
+
+  String get displayName => nickname ?? species.name;
 
   Creature({required this.species, required this.level, this.xp = 0}) {
     currentHp = maxHp;

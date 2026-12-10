@@ -40,6 +40,7 @@ class StripFrame extends StatelessWidget {
               width: frames * w,
               height: h,
               filterQuality: FilterQuality.none,
+              errorBuilder: (context, error, stackTrace) => const SizedBox.shrink(),
             ),
           ),
         ),

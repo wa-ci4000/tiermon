@@ -25,8 +25,19 @@ class CityScreen extends StatefulWidget {
   final PlayerState player;
   /// Wird beim Wählen eines Starttiers im Gehege mit der Tier-ID aufgerufen.
   final void Function(String animalId)? onStarter;
+  /// Betritt man die Höhle von Norden (Seite B), beginnt man oben.
+  final bool startNorth;
+  /// Wird in der Höhle mit einer gewissen Wahrscheinlichkeit pro Schritt aufgerufen.
+  final Future<void> Function()? onWildEncounter;
 
-  const CityScreen({super.key, required this.city, required this.player, this.onStarter});
+  const CityScreen({
+    super.key,
+    required this.city,
+    required this.player,
+    this.onStarter,
+    this.startNorth = false,
+    this.onWildEncounter,
+  });
 
   @override
   State<CityScreen> createState() => _CityScreenState();
@@ -36,6 +47,7 @@ class _CityScreenState extends State<CityScreen> with TickerProviderStateMixin {
   late int _x;
   late int _y;
   bool _busy = false;
+  final Random _encRng = Random();
   /// Aktuelle Position der Starttiere im Gehege (sie wandern umher).
   final Map<String, Offset> _npcPos = {};
   Timer? _wander;
@@ -65,6 +77,10 @@ class _CityScreenState extends State<CityScreen> with TickerProviderStateMixin {
     super.initState();
     _x = widget.city.spawnX;
     _y = widget.city.spawnY;
+    if (widget.startNorth && widget.city.spawnNordX >= 0) {
+      _x = widget.city.spawnNordX;
+      _y = widget.city.spawnNordY;
+    }
     for (final n in widget.city.npcs) {
       _npcPos[n.id] = Offset(n.x.toDouble(), n.y.toDouble());
     }
@@ -205,12 +221,16 @@ class _CityScreenState extends State<CityScreen> with TickerProviderStateMixin {
         _snack('Wähle zuerst dein Starttier.');
         return false;
       }
-      Navigator.pop(context);
+      Navigator.pop(context, city.exitCode(nx, ny));
       return false;
     }
     final building = city.buildingAtEntrance(nx, ny);
     if (building != null) {
       _enter(building);
+      return false;
+    }
+    if (city.tileset == 'hoehle' && widget.onWildEncounter != null && _encRng.nextDouble() < 0.16) {
+      widget.onWildEncounter!();
       return false;
     }
     return true;

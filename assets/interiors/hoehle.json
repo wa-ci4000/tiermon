@@ -3,18 +3,24 @@
   "name": "Höhle",
   "country": "DE",
   "width": 14,
-  "height": 10,
+  "height": 12,
   "spawn": {
     "x": 6,
-    "y": 8
+    "y": 10
   },
+  "spawnNord": {
+    "x": 6,
+    "y": 1
+  },
+  "tileset": "hoehle",
   "legend": {
     "f": "Höhlenboden",
     "w": "Fels",
-    "E": "Ausgang"
+    "X": "Nordausgang",
+    "Y": "Südausgang"
   },
   "rows": [
-    "wwwwwwEwwwwwww",
+    "wwwwwwXwwwwwww",
     "wffffffffffffw",
     "wffffffffffffw",
     "wffffffffffffw",
@@ -22,10 +28,11 @@
     "wffffffffffffw",
     "wffffffffffffw",
     "wffffffffffffw",
-    "wwwwwwfwwwwwww",
-    "wwwwwwwwwwwwww"
+    "wffffffffffffw",
+    "wffffffffffffw",
+    "wffffffffffffw",
+    "wwwwwwYwwwwwww"
   ],
   "buildings": [],
-  "npcs": [],
-  "tileset": "hoehle"
+  "npcs": []
 }

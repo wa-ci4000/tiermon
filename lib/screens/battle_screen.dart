@@ -304,6 +304,7 @@ class _BattleScreenState extends State<BattleScreen> with TickerProviderStateMix
         _busy = false;
         _catchWild();
       });
+      await _askNickname();
       return;
     }
     setState(() => _add('${_wild.species.name} hat sich aus dem Netz befreit!'));
@@ -324,6 +325,39 @@ class _BattleScreenState extends State<BattleScreen> with TickerProviderStateMix
     widget.player.caught.add(_wild.species.id);
     _outcome = BattleOutcome.caught;
     _add('${_wild.species.name} wurde gefangen!');
+  }
+
+  /// Einmalig beim Fangen: dem Tier einen Spitznamen geben.
+  Future<void> _askNickname() async {
+    if (!mounted || _wild.renamed) return;
+    final controller = TextEditingController();
+    final name = await showDialog<String>(
+      context: context,
+      barrierDismissible: false,
+      builder: (ctx) => AlertDialog(
+        title: Text('Gib ${_wild.species.name} einen Spitznamen?'),
+        content: TextField(
+          controller: controller,
+          maxLength: 12,
+          decoration: const InputDecoration(labelText: 'Spitzname'),
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx, ''), child: const Text('Später')),
+          FilledButton(
+            onPressed: () => Navigator.pop(ctx, controller.text.trim()),
+            child: const Text('Speichern'),
+          ),
+        ],
+      ),
+    );
+    controller.dispose();
+    if (!mounted) return;
+    if (name != null && name.isNotEmpty) {
+      setState(() {
+        _wild.nickname = name;
+        _wild.renamed = true;
+      });
+    }
   }
 
   Future<void> _flee() async {
@@ -545,7 +579,7 @@ class _BattleScreenState extends State<BattleScreen> with TickerProviderStateMix
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            '${c.species.name} · Lv ${c.level}',
+            '${c.displayName} · Lv ${c.level}',
             style: const TextStyle(fontWeight: FontWeight.bold),
           ),
           Text(gattungLabels[c.species.gattung] ?? '', style: const TextStyle(fontSize: 12)),

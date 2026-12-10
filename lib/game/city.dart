@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart' show rootBundle;
 
-enum CityTile { grass, road, plaza, tree, water, building, entrance, exit, station, floor, wall, furniture, counter, shelf, bed }
+enum CityTile { grass, road, plaza, tree, water, building, entrance, exit, station, floor, wall, furniture, counter, shelf, bed, exitNorth, exitSouth }
 
 /// Übersetzt ein Zeichen aus der Kartendatei in eine Kachelart.
 CityTile cityTileFromChar(String c) {
@@ -37,6 +37,10 @@ CityTile cityTileFromChar(String c) {
       return CityTile.shelf;
     case 'b':
       return CityTile.bed;
+    case 'X':
+      return CityTile.exitNorth;
+    case 'Y':
+      return CityTile.exitSouth;
   }
   throw FormatException('Unbekanntes Kartenzeichen: "$c"');
 }
@@ -125,6 +129,9 @@ class CityMap {
   final List<CityNpc> npcs;
   /// Welches Kachelset gilt: 'stadt' für Außenbereiche, 'innenraum' oder 'hoehle' für Gebäude.
   final String tileset;
+  /// Startpunkt, wenn man die Höhle von der Nordseite betritt.
+  final int spawnNordX;
+  final int spawnNordY;
   final int stationX;
   final int stationY;
 
@@ -141,6 +148,8 @@ class CityMap {
     required this.npcs,
     required this.tileset,
     required this.stationX,
+    this.spawnNordX = -1,
+    this.spawnNordY = -1,
     required this.stationY,
   });
 
@@ -185,6 +194,8 @@ class CityMap {
           .map((e) => CityNpc.fromJson(e as Map<String, dynamic>))
           .toList(),
       tileset: json['tileset'] as String? ?? 'stadt',
+      spawnNordX: (json['spawnNord'] as Map<String, dynamic>?)?['x'] as int? ?? -1,
+      spawnNordY: (json['spawnNord'] as Map<String, dynamic>?)?['y'] as int? ?? -1,
       stationX: stationX,
       stationY: stationY,
     );
@@ -208,6 +219,8 @@ class CityMap {
       case CityTile.plaza:
       case CityTile.entrance:
       case CityTile.exit:
+      case CityTile.exitNorth:
+      case CityTile.exitSouth:
       case CityTile.station:
       case CityTile.floor:
         return true;
@@ -216,7 +229,20 @@ class CityMap {
     }
   }
 
-  bool isExit(int x, int y) => inBounds(x, y) && tileAt(x, y) == CityTile.exit;
+  bool isExit(int x, int y) {
+    if (!inBounds(x, y)) return false;
+    final t = tileAt(x, y);
+    return t == CityTile.exit || t == CityTile.exitNorth || t == CityTile.exitSouth;
+  }
+
+  /// Ausgangsrichtung: 'X' Norden, 'Y' Süden, sonst null.
+  String? exitCode(int x, int y) {
+    if (!inBounds(x, y)) return null;
+    final t = tileAt(x, y);
+    if (t == CityTile.exitNorth) return 'X';
+    if (t == CityTile.exitSouth) return 'Y';
+    return null;
+  }
 
   CityNpc? npcAt(int x, int y) {
     for (final n in npcs) {

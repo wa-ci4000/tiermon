@@ -1,0 +1,39 @@
+{
+  "id": "post_GR",
+  "name": "Postfiliale",
+  "country": "GR",
+  "width": 10,
+  "height": 8,
+  "spawn": {
+    "x": 4,
+    "y": 6
+  },
+  "legend": {
+    "f": "Boden",
+    "w": "Wand",
+    "k": "Möbel",
+    "E": "Ausgang"
+  },
+  "rows": [
+    "wwwwwwwwww",
+    "wkffffffkw",
+    "wffffffffw",
+    "wfcccfccfw",
+    "wffffffffw",
+    "wffffffffw",
+    "wffffffffw",
+    "wwwwEwwwww"
+  ],
+  "buildings": [],
+  "npcs": [
+    {
+      "id": "greta",
+      "name": "Sofia Nikolaou",
+      "role": "post",
+      "emoji": "👩‍💼",
+      "x": 5,
+      "y": 3
+    }
+  ],
+  "tileset": "innenraum"
+}

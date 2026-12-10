@@ -19,7 +19,7 @@ class TeamScreen extends StatelessWidget {
           for (final c in player.party)
             ListTile(
               leading: AnimalSprite(animal: c.species, size: 48),
-              title: Text('${c.species.name} · Lv ${c.level}'),
+              title: Text('${c.displayName} · Lv ${c.level}'),
               subtitle: Text('KP ${c.currentHp}/${c.maxHp} · EP ${c.xp}/${c.xpForNextLevel}'),
             ),
           const Divider(),
