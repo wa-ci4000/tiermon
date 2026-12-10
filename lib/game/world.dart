@@ -69,6 +69,8 @@ class World {
   /// Höhlenpaare: Index einer Höhle auf das Gegenstück. caveIsB markiert die Seite B.
   final Map<int, int> caveLinkPartner;
   final Set<int> caveIsB;
+  /// Verbindungen zwischen Orten: (Index A, Index B, ist eine Höhlenverbindung).
+  final List<(int, int, bool)> routes;
 
   World._({
     required this.width,
@@ -80,6 +82,7 @@ class World {
     required this.startTown,
     required this.caveLinkPartner,
     required this.caveIsB,
+    required this.routes,
   });
 
   int indexOf(int x, int y) => y * width + x;
@@ -427,6 +430,11 @@ class World {
       }
     }
 
+    final routeList = <(int, int, bool)>[
+      for (final e in chosen) (e.a, e.b, false),
+      for (final e in caveEdges) (e.a, e.b, true),
+    ];
+
     final startTown = towns.firstWhere((t) => t.country.isStart, orElse: () => towns.first);
 
     return World._(
@@ -439,6 +447,7 @@ class World {
       startTown: startTown,
       caveLinkPartner: caveLinkPartner,
       caveIsB: caveIsB,
+      routes: routeList,
     );
   }
 }

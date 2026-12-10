@@ -18,6 +18,7 @@ import '../widgets/dpad.dart';
 import 'battle_screen.dart';
 import 'character_screen.dart';
 import 'tierdex_screen.dart';
+import 'weltkarte_screen.dart';
 import 'city_screen.dart';
 import 'menu_screens.dart';
 import 'world_painter.dart';
@@ -160,6 +161,17 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
     final tile = _world.tileAt(nx, ny);
     if (!World.isWalkable(tile)) return false;
 
+    // Grenze: ein Land mit höherer Stufe betritt man erst mit passendem Level.
+    final here = _world.regionAt(player.x, player.y);
+    final there = _world.regionAt(nx, ny);
+    if (there.index != here.index) {
+      final need = requiredLead(there.country.stufe);
+      if (_teamLevel(player) < need) {
+        _showSnack('Die Grenze ist noch gesperrt. Dein stärkstes Tier braucht mindestens Level $need.');
+        return false;
+      }
+    }
+
     final from = Offset(player.x + 0.5, player.y + 0.5);
     setState(() {
       player.x = nx;
@@ -234,11 +246,17 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
       final target = result == 'X' ? (isB ? idx : partner) : (isB ? partner : idx);
       final tx = target % _world.width;
       final ty = target ~/ _world.width;
-      setState(() {
-        player.x = tx;
-        player.y = ty;
-        _lastRegion = _world.regionAt(tx, ty).index;
-      });
+      final dest = _world.regionAt(tx, ty);
+      final need = requiredLead(dest.country.stufe);
+      if (_teamLevel(player) < need) {
+        _showSnack('Der Ausgang führt in ${dest.country.name}. Dort brauchst du mindestens Level $need.');
+      } else {
+        setState(() {
+          player.x = tx;
+          player.y = ty;
+          _lastRegion = dest.index;
+        });
+      }
     }
     await SaveStore.save(player);
     setState(() {});
@@ -306,6 +324,10 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
     setState(() {});
   }
 
+  /// Höchstes Level im Team. Maßstab für die Grenzen.
+  int _teamLevel(PlayerState p) =>
+      p.party.isEmpty ? 1 : p.party.map((c) => c.level).reduce((a, b) => max(a, b));
+
   /// Bahnhof: Schnellreise zu allen Orten, die man schon zu Fuß erreicht hat.
   void _openStation(Town here) {
     final player = _player;
@@ -324,13 +346,19 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
               child: Text('Du hast noch keine anderen Orte zu Fuß erreicht.'),
             ),
           for (final c in ziele)
-            SimpleDialogOption(
-              onPressed: () {
-                Navigator.pop(ctx);
-                _travel(c.code);
-              },
-              child: Text(c.name),
-            ),
+            Builder(builder: (_) {
+              final need = requiredLead(c.stufe);
+              final ok = _teamLevel(player) >= need;
+              return SimpleDialogOption(
+                onPressed: ok
+                    ? () {
+                        Navigator.pop(ctx);
+                        _travel(c.code);
+                      }
+                    : null,
+                child: Text(ok ? c.name : '${c.name} (gesperrt, Level $need)'),
+              );
+            }),
         ],
       ),
     );
@@ -488,6 +516,24 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
                 Navigator.push(
                   context,
                   MaterialPageRoute(builder: (_) => TierdexScreen(data: widget.data, player: player)),
+                );
+              },
+            ),
+            ListTile(
+              leading: const Icon(Icons.map),
+              title: const Text('Weltkarte'),
+              onTap: () {
+                Navigator.pop(ctx);
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => WeltkarteScreen(
+                      world: _world,
+                      player: player,
+                      data: widget.data,
+                      teamLevel: _teamLevel(player),
+                    ),
+                  ),
                 );
               },
             ),

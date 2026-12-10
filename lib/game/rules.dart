@@ -31,6 +31,11 @@ double stageMultiplier(int stage) {
   return s >= 0 ? (2 + s) / 2 : 2 / (2 - s);
 }
 
+/// Mindest-Level des stärksten Tieres, um in ein Land mit dieser Stufe zu kommen.
+const List<int> _mindestLevel = [1, 7, 13, 19, 25];
+
+int requiredLead(int stufe) => _mindestLevel[stufe.clamp(0, 4).toInt()];
+
 /// Level eines wilden Tieres. Es bleibt unter dem führenden Tier, damit man trainieren kann.
 /// Mit der Länderstufe steigt das Niveau, sodass man in späteren Ländern nachtrainieren muss.
 int wildLevel({required int stufe, required int leadLevel, required Random rng}) {
