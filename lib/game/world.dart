@@ -389,6 +389,61 @@ class World {
       caveIsB.add(ib);
     }
 
+    // Sicherheitsnetz: Jeder Ort muss vom Startort aus erreichbar sein. Höhlen zählen als Verbindung.
+    Set<int> reachableFrom(int sx, int sy) {
+      final seen = <int>{idx(sx, sy)};
+      final queue = <int>[idx(sx, sy)];
+      while (queue.isNotEmpty) {
+        final cur = queue.removeLast();
+        final partner = caveLinkPartner[cur];
+        if (partner != null && seen.add(partner)) queue.add(partner);
+        final x = cur % width;
+        final y = cur ~/ width;
+        for (final d in const [
+          [1, 0],
+          [-1, 0],
+          [0, 1],
+          [0, -1],
+        ]) {
+          final nx = x + d[0];
+          final ny = y + d[1];
+          if (nx < 0 || ny < 0 || nx >= width || ny >= height) continue;
+          final ni = idx(nx, ny);
+          if (World.isWalkable(tiles[ni]) && seen.add(ni)) queue.add(ni);
+        }
+      }
+      return seen;
+    }
+
+    final anchor = towns[startIdx < 0 ? 0 : startIdx];
+    for (var attempt = 0; attempt < n; attempt++) {
+      final seen = reachableFrom(anchor.entryX, anchor.entryY);
+      Town? lost;
+      for (final t in towns) {
+        if (!seen.contains(idx(t.entryX, t.entryY))) {
+          lost = t;
+          break;
+        }
+      }
+      final u = lost;
+      if (u == null) break;
+      Town? near;
+      var nearD = double.infinity;
+      for (final t in towns) {
+        if (!seen.contains(idx(t.entryX, t.entryY))) continue;
+        final dx = (t.entryX - u.entryX).toDouble();
+        final dy = (t.entryY - u.entryY).toDouble();
+        final d = dx * dx + dy * dy;
+        if (d < nearD) {
+          nearD = d;
+          near = t;
+        }
+      }
+      final target = near;
+      if (target == null) break;
+      carveLine(u.entryX, u.entryY, target.entryX, target.entryY);
+    }
+
     // Hohes Gras entlang der Routen
     for (var y = 1; y < height - 1; y++) {
       for (var x = 1; x < width - 1; x++) {

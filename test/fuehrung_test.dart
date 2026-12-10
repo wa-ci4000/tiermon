@@ -16,7 +16,7 @@ void main() {
       for (var lead = 2; lead <= 40; lead++) {
         for (var i = 0; i < 50; i++) {
           final level = wildLevel(stufe: stufe, leadLevel: lead, rng: rng);
-          expect(level, lessThan(lead).or(equals(2)), reason: 'Stufe $stufe, Führung $lead');
+          expect(level, anyOf(lessThan(lead), equals(2)), reason: 'Stufe $stufe, Führung $lead');
         }
       }
     }
