@@ -24,6 +24,14 @@ flutter:
     - assets/data/animals.json
     - assets/data/countries.json
     - assets/data/attacken.json
+    - assets/data/wahrzeichen.json
+    - assets/sprites/wahrzeichen/
+    - assets/sprites/campus/
+    - assets/sprites/labor/
+    - assets/sprites/natur/
+    - assets/sprites/stadt/
+    - assets/sprites/verkehr/
+    - assets/sprites/abzeichen/
     - assets/sprites/animals/
     - assets/sprites/buildings/
     - assets/cities/

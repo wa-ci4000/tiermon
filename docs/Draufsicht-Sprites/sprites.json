@@ -1,0 +1,2729 @@
+{
+  "gebaeude/supermarkt_top.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "supermarkt_top",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "gebaeude/forschungsstation_top.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "forschungsstation_top",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "gebaeude/hoehlenportal_top.png": {
+    "breite": 64,
+    "hoehe": 64,
+    "name": "hoehlenportal_top",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "campus/uni_hauptgebaeude_top.png": {
+    "breite": 160,
+    "hoehe": 128,
+    "name": "uni_hauptgebaeude_top",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "campus/uni_hoersaal_top.png": {
+    "breite": 128,
+    "hoehe": 96,
+    "name": "uni_hoersaal_top",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "campus/uni_labor_top.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "uni_labor_top",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "campus/uni_labor_top_2.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "uni_labor_top_2",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "campus/uni_gewaechshaus_top.png": {
+    "breite": 128,
+    "hoehe": 96,
+    "name": "uni_gewaechshaus_top",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "campus/uni_bibliothek_top.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "uni_bibliothek_top",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "campus/uni_campustor_top.png": {
+    "breite": 96,
+    "hoehe": 64,
+    "name": "uni_campustor_top",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "campus/uni_gehege_top.png": {
+    "breite": 128,
+    "hoehe": 96,
+    "name": "uni_gehege_top",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "campus/uni_zaun_ecke.png": {
+    "breite": 32,
+    "hoehe": 32,
+    "name": "uni_zaun_ecke",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "campus/uni_zaun_gerade.png": {
+    "breite": 32,
+    "hoehe": 32,
+    "name": "uni_zaun_gerade",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "campus/uni_zaun_tor.png": {
+    "breite": 32,
+    "hoehe": 32,
+    "name": "uni_zaun_tor",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "stadt/gartenzaun_ecke.png": {
+    "breite": 32,
+    "hoehe": 32,
+    "name": "gartenzaun_ecke",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "stadt/gartenzaun_gerade.png": {
+    "breite": 32,
+    "hoehe": 32,
+    "name": "gartenzaun_gerade",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "stadt/gartenzaun_tor.png": {
+    "breite": 32,
+    "hoehe": 32,
+    "name": "gartenzaun_tor",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "campus/uni_weg_ecke.png": {
+    "breite": 32,
+    "hoehe": 32,
+    "name": "uni_weg_ecke",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "campus/uni_weg_gerade.png": {
+    "breite": 32,
+    "hoehe": 32,
+    "name": "uni_weg_gerade",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "campus/uni_rasen.png": {
+    "breite": 32,
+    "hoehe": 32,
+    "name": "uni_rasen",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "campus/uni_rasen_2.png": {
+    "breite": 32,
+    "hoehe": 32,
+    "name": "uni_rasen_2",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "wahrzeichen/wahrzeichen_de_1.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "Brandenburger Tor",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "land": "DE",
+    "nummer": 1,
+    "detailgrad": "stilisierte Pixel-Näherung"
+  },
+  "wahrzeichen/wahrzeichen_de_2.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "Fernsehturm",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "land": "DE",
+    "nummer": 2,
+    "detailgrad": "stilisierte Pixel-Näherung"
+  },
+  "wahrzeichen/wahrzeichen_de_3.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "Reichstag",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "land": "DE",
+    "nummer": 3,
+    "detailgrad": "stilisierte Pixel-Näherung"
+  },
+  "wahrzeichen/wahrzeichen_de_4.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "Berliner Dom",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "land": "DE",
+    "nummer": 4,
+    "detailgrad": "stilisierte Pixel-Näherung"
+  },
+  "wahrzeichen/wahrzeichen_de_5.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "Siegessäule",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "land": "DE",
+    "nummer": 5,
+    "detailgrad": "stilisierte Pixel-Näherung"
+  },
+  "wahrzeichen/wahrzeichen_de_6.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "Rotes Rathaus",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "land": "DE",
+    "nummer": 6,
+    "detailgrad": "stilisierte Pixel-Näherung"
+  },
+  "wahrzeichen/wahrzeichen_de_7.png": {
+    "breite": 128,
+    "hoehe": 128,
+    "name": "Frankfurter Bankenviertel",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "land": "DE",
+    "nummer": 7,
+    "detailgrad": "stilisierte Pixel-Näherung"
+  },
+  "wahrzeichen/wahrzeichen_de_8.png": {
+    "breite": 128,
+    "hoehe": 128,
+    "name": "Kölner Dom",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "land": "DE",
+    "nummer": 8,
+    "detailgrad": "stilisierte Pixel-Näherung"
+  },
+  "wahrzeichen/wahrzeichen_at_1.png": {
+    "breite": 128,
+    "hoehe": 128,
+    "name": "Stephansdom",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "land": "AT",
+    "nummer": 1,
+    "detailgrad": "stilisierte Pixel-Näherung"
+  },
+  "wahrzeichen/wahrzeichen_at_2.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "Riesenrad",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "land": "AT",
+    "nummer": 2,
+    "detailgrad": "stilisierte Pixel-Näherung"
+  },
+  "wahrzeichen/wahrzeichen_at_3.png": {
+    "breite": 128,
+    "hoehe": 128,
+    "name": "Schloss Schönbrunn",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "land": "AT",
+    "nummer": 3,
+    "detailgrad": "stilisierte Pixel-Näherung"
+  },
+  "wahrzeichen/wahrzeichen_ch_1.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "Kapellbrücke",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "land": "CH",
+    "nummer": 1,
+    "detailgrad": "stilisierte Pixel-Näherung"
+  },
+  "wahrzeichen/wahrzeichen_ch_2.png": {
+    "breite": 128,
+    "hoehe": 128,
+    "name": "Berner Münster",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "land": "CH",
+    "nummer": 2,
+    "detailgrad": "stilisierte Pixel-Näherung"
+  },
+  "wahrzeichen/wahrzeichen_ch_3.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "Jet d’Eau",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "land": "CH",
+    "nummer": 3,
+    "detailgrad": "stilisierte Pixel-Näherung"
+  },
+  "wahrzeichen/wahrzeichen_fr_1.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "Eiffelturm",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "land": "FR",
+    "nummer": 1,
+    "detailgrad": "stilisierte Pixel-Näherung"
+  },
+  "wahrzeichen/wahrzeichen_fr_2.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "Arc de Triomphe",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "land": "FR",
+    "nummer": 2,
+    "detailgrad": "stilisierte Pixel-Näherung"
+  },
+  "wahrzeichen/wahrzeichen_fr_3.png": {
+    "breite": 128,
+    "hoehe": 128,
+    "name": "Notre-Dame",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "land": "FR",
+    "nummer": 3,
+    "detailgrad": "stilisierte Pixel-Näherung"
+  },
+  "wahrzeichen/wahrzeichen_it_1.png": {
+    "breite": 128,
+    "hoehe": 128,
+    "name": "Kolosseum",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "land": "IT",
+    "nummer": 1,
+    "detailgrad": "stilisierte Pixel-Näherung"
+  },
+  "wahrzeichen/wahrzeichen_it_2.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "Petersdom",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "land": "IT",
+    "nummer": 2,
+    "detailgrad": "stilisierte Pixel-Näherung"
+  },
+  "wahrzeichen/wahrzeichen_it_3.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "Schiefer Turm von Pisa",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "land": "IT",
+    "nummer": 3,
+    "detailgrad": "stilisierte Pixel-Näherung"
+  },
+  "wahrzeichen/wahrzeichen_es_1.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "Sagrada Família",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "land": "ES",
+    "nummer": 1,
+    "detailgrad": "stilisierte Pixel-Näherung"
+  },
+  "wahrzeichen/wahrzeichen_es_2.png": {
+    "breite": 128,
+    "hoehe": 128,
+    "name": "Alhambra",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "land": "ES",
+    "nummer": 2,
+    "detailgrad": "stilisierte Pixel-Näherung"
+  },
+  "wahrzeichen/wahrzeichen_es_3.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "Cibeles-Brunnen",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "land": "ES",
+    "nummer": 3,
+    "detailgrad": "stilisierte Pixel-Näherung"
+  },
+  "wahrzeichen/wahrzeichen_pt_1.png": {
+    "breite": 128,
+    "hoehe": 128,
+    "name": "Torre de Belém",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "land": "PT",
+    "nummer": 1,
+    "detailgrad": "stilisierte Pixel-Näherung"
+  },
+  "wahrzeichen/wahrzeichen_pt_2.png": {
+    "breite": 128,
+    "hoehe": 128,
+    "name": "Jerónimos-Kloster",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "land": "PT",
+    "nummer": 2,
+    "detailgrad": "stilisierte Pixel-Näherung"
+  },
+  "wahrzeichen/wahrzeichen_pt_3.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "Ponte Dom Luís I",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "land": "PT",
+    "nummer": 3,
+    "detailgrad": "stilisierte Pixel-Näherung"
+  },
+  "wahrzeichen/wahrzeichen_nl_1.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "Windmühle",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "land": "NL",
+    "nummer": 1,
+    "detailgrad": "stilisierte Pixel-Näherung"
+  },
+  "wahrzeichen/wahrzeichen_nl_2.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "Grachtenhaus",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "land": "NL",
+    "nummer": 2,
+    "detailgrad": "stilisierte Pixel-Näherung"
+  },
+  "wahrzeichen/wahrzeichen_nl_3.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "Kanalbrücke",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "land": "NL",
+    "nummer": 3,
+    "detailgrad": "stilisierte Pixel-Näherung"
+  },
+  "wahrzeichen/wahrzeichen_be_1.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "Atomium",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "land": "BE",
+    "nummer": 1,
+    "detailgrad": "stilisierte Pixel-Näherung"
+  },
+  "wahrzeichen/wahrzeichen_be_2.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "Rathaus Brüssel",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "land": "BE",
+    "nummer": 2,
+    "detailgrad": "stilisierte Pixel-Näherung"
+  },
+  "wahrzeichen/wahrzeichen_be_3.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "Belfried Brügge",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "land": "BE",
+    "nummer": 3,
+    "detailgrad": "stilisierte Pixel-Näherung"
+  },
+  "wahrzeichen/wahrzeichen_gb_1.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "Big Ben",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "land": "GB",
+    "nummer": 1,
+    "detailgrad": "stilisierte Pixel-Näherung"
+  },
+  "wahrzeichen/wahrzeichen_gb_2.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "Tower Bridge",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "land": "GB",
+    "nummer": 2,
+    "detailgrad": "stilisierte Pixel-Näherung"
+  },
+  "wahrzeichen/wahrzeichen_gb_3.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "London Eye",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "land": "GB",
+    "nummer": 3,
+    "detailgrad": "stilisierte Pixel-Näherung"
+  },
+  "wahrzeichen/wahrzeichen_ie_1.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "Rundturm",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "land": "IE",
+    "nummer": 1,
+    "detailgrad": "stilisierte Pixel-Näherung"
+  },
+  "wahrzeichen/wahrzeichen_ie_2.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "Ha’penny Bridge",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "land": "IE",
+    "nummer": 2,
+    "detailgrad": "stilisierte Pixel-Näherung"
+  },
+  "wahrzeichen/wahrzeichen_ie_3.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "Kirchturm Dublin",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "land": "IE",
+    "nummer": 3,
+    "detailgrad": "stilisierte Pixel-Näherung"
+  },
+  "wahrzeichen/wahrzeichen_se_1.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "Stadshuset Stockholm",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "land": "SE",
+    "nummer": 1,
+    "detailgrad": "stilisierte Pixel-Näherung"
+  },
+  "wahrzeichen/wahrzeichen_se_2.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "Gamla-Stan-Kirche",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "land": "SE",
+    "nummer": 2,
+    "detailgrad": "stilisierte Pixel-Näherung"
+  },
+  "wahrzeichen/wahrzeichen_se_3.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "Vasa-Schiff",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "land": "SE",
+    "nummer": 3,
+    "detailgrad": "stilisierte Pixel-Näherung"
+  },
+  "wahrzeichen/wahrzeichen_no_1.png": {
+    "breite": 128,
+    "hoehe": 128,
+    "name": "Nidarosdom",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "land": "NO",
+    "nummer": 1,
+    "detailgrad": "stilisierte Pixel-Näherung"
+  },
+  "wahrzeichen/wahrzeichen_no_2.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "Oper Oslo",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "land": "NO",
+    "nummer": 2,
+    "detailgrad": "stilisierte Pixel-Näherung"
+  },
+  "wahrzeichen/wahrzeichen_no_3.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "Bryggen-Hafenhäuser",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "land": "NO",
+    "nummer": 3,
+    "detailgrad": "stilisierte Pixel-Näherung"
+  },
+  "wahrzeichen/wahrzeichen_dk_1.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "Nyhavn-Häuser",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "land": "DK",
+    "nummer": 1,
+    "detailgrad": "stilisierte Pixel-Näherung"
+  },
+  "wahrzeichen/wahrzeichen_dk_2.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "Kleine Meerjungfrau",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "land": "DK",
+    "nummer": 2,
+    "detailgrad": "stilisierte Pixel-Näherung"
+  },
+  "wahrzeichen/wahrzeichen_dk_3.png": {
+    "breite": 128,
+    "hoehe": 128,
+    "name": "Schloss Kronborg",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "land": "DK",
+    "nummer": 3,
+    "detailgrad": "stilisierte Pixel-Näherung"
+  },
+  "wahrzeichen/wahrzeichen_fi_1.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "Dom Helsinki",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "land": "FI",
+    "nummer": 1,
+    "detailgrad": "stilisierte Pixel-Näherung"
+  },
+  "wahrzeichen/wahrzeichen_fi_2.png": {
+    "breite": 128,
+    "hoehe": 128,
+    "name": "Festung Suomenlinna",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "land": "FI",
+    "nummer": 2,
+    "detailgrad": "stilisierte Pixel-Näherung"
+  },
+  "wahrzeichen/wahrzeichen_fi_3.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "Kathedrale Turku",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "land": "FI",
+    "nummer": 3,
+    "detailgrad": "stilisierte Pixel-Näherung"
+  },
+  "wahrzeichen/wahrzeichen_is_1.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "Hallgrímskirkja",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "land": "IS",
+    "nummer": 1,
+    "detailgrad": "stilisierte Pixel-Näherung"
+  },
+  "wahrzeichen/wahrzeichen_is_2.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "Harpa-Konzerthaus",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "land": "IS",
+    "nummer": 2,
+    "detailgrad": "stilisierte Pixel-Näherung"
+  },
+  "wahrzeichen/wahrzeichen_pl_1.png": {
+    "breite": 128,
+    "hoehe": 128,
+    "name": "Wawel",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "land": "PL",
+    "nummer": 1,
+    "detailgrad": "stilisierte Pixel-Näherung"
+  },
+  "wahrzeichen/wahrzeichen_pl_2.png": {
+    "breite": 128,
+    "hoehe": 128,
+    "name": "Marienkirche Danzig",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "land": "PL",
+    "nummer": 2,
+    "detailgrad": "stilisierte Pixel-Näherung"
+  },
+  "wahrzeichen/wahrzeichen_pl_3.png": {
+    "breite": 128,
+    "hoehe": 128,
+    "name": "Königsschloss Warschau",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "land": "PL",
+    "nummer": 3,
+    "detailgrad": "stilisierte Pixel-Näherung"
+  },
+  "wahrzeichen/wahrzeichen_cz_1.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "Karlsbrücke",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "land": "CZ",
+    "nummer": 1,
+    "detailgrad": "stilisierte Pixel-Näherung"
+  },
+  "wahrzeichen/wahrzeichen_cz_2.png": {
+    "breite": 128,
+    "hoehe": 128,
+    "name": "Prager Burg",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "land": "CZ",
+    "nummer": 2,
+    "detailgrad": "stilisierte Pixel-Näherung"
+  },
+  "wahrzeichen/wahrzeichen_cz_3.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "Altstädter Rathaus",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "land": "CZ",
+    "nummer": 3,
+    "detailgrad": "stilisierte Pixel-Näherung"
+  },
+  "wahrzeichen/wahrzeichen_sk_1.png": {
+    "breite": 128,
+    "hoehe": 128,
+    "name": "Burg Bratislava",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "land": "SK",
+    "nummer": 1,
+    "detailgrad": "stilisierte Pixel-Näherung"
+  },
+  "wahrzeichen/wahrzeichen_sk_2.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "Blaue Kirche",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "land": "SK",
+    "nummer": 2,
+    "detailgrad": "stilisierte Pixel-Näherung"
+  },
+  "wahrzeichen/wahrzeichen_sk_3.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "Michaelertor",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "land": "SK",
+    "nummer": 3,
+    "detailgrad": "stilisierte Pixel-Näherung"
+  },
+  "wahrzeichen/wahrzeichen_hu_1.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "Parlament Budapest",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "land": "HU",
+    "nummer": 1,
+    "detailgrad": "stilisierte Pixel-Näherung"
+  },
+  "wahrzeichen/wahrzeichen_hu_2.png": {
+    "breite": 128,
+    "hoehe": 128,
+    "name": "Fischerbastei",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "land": "HU",
+    "nummer": 2,
+    "detailgrad": "stilisierte Pixel-Näherung"
+  },
+  "wahrzeichen/wahrzeichen_hu_3.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "Kettenbrücke",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "land": "HU",
+    "nummer": 3,
+    "detailgrad": "stilisierte Pixel-Näherung"
+  },
+  "wahrzeichen/wahrzeichen_si_1.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "Drachenbrücke",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "land": "SI",
+    "nummer": 1,
+    "detailgrad": "stilisierte Pixel-Näherung"
+  },
+  "wahrzeichen/wahrzeichen_si_2.png": {
+    "breite": 128,
+    "hoehe": 128,
+    "name": "Burg Ljubljana",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "land": "SI",
+    "nummer": 2,
+    "detailgrad": "stilisierte Pixel-Näherung"
+  },
+  "wahrzeichen/wahrzeichen_si_3.png": {
+    "breite": 128,
+    "hoehe": 128,
+    "name": "Insel im Bleder See",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "land": "SI",
+    "nummer": 3,
+    "detailgrad": "stilisierte Pixel-Näherung"
+  },
+  "wahrzeichen/wahrzeichen_hr_1.png": {
+    "breite": 128,
+    "hoehe": 128,
+    "name": "Diokletianspalast",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "land": "HR",
+    "nummer": 1,
+    "detailgrad": "stilisierte Pixel-Näherung"
+  },
+  "wahrzeichen/wahrzeichen_hr_2.png": {
+    "breite": 128,
+    "hoehe": 128,
+    "name": "Stadtmauer Dubrovnik",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "land": "HR",
+    "nummer": 2,
+    "detailgrad": "stilisierte Pixel-Näherung"
+  },
+  "wahrzeichen/wahrzeichen_hr_3.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "Glockenturm Zagreb",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "land": "HR",
+    "nummer": 3,
+    "detailgrad": "stilisierte Pixel-Näherung"
+  },
+  "wahrzeichen/wahrzeichen_ro_1.png": {
+    "breite": 128,
+    "hoehe": 128,
+    "name": "Schloss Peleș",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "land": "RO",
+    "nummer": 1,
+    "detailgrad": "stilisierte Pixel-Näherung"
+  },
+  "wahrzeichen/wahrzeichen_ro_2.png": {
+    "breite": 128,
+    "hoehe": 128,
+    "name": "Schwarze Kirche Brașov",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "land": "RO",
+    "nummer": 2,
+    "detailgrad": "stilisierte Pixel-Näherung"
+  },
+  "wahrzeichen/wahrzeichen_ro_3.png": {
+    "breite": 128,
+    "hoehe": 128,
+    "name": "Parlamentspalast",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "land": "RO",
+    "nummer": 3,
+    "detailgrad": "stilisierte Pixel-Näherung"
+  },
+  "wahrzeichen/wahrzeichen_bg_1.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "Alexander-Newski-Kathedrale",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "land": "BG",
+    "nummer": 1,
+    "detailgrad": "stilisierte Pixel-Näherung"
+  },
+  "wahrzeichen/wahrzeichen_bg_2.png": {
+    "breite": 128,
+    "hoehe": 128,
+    "name": "Rila-Kloster",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "land": "BG",
+    "nummer": 2,
+    "detailgrad": "stilisierte Pixel-Näherung"
+  },
+  "wahrzeichen/wahrzeichen_bg_3.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "Nationalbibliothek Sofia",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "land": "BG",
+    "nummer": 3,
+    "detailgrad": "stilisierte Pixel-Näherung"
+  },
+  "wahrzeichen/wahrzeichen_gr_1.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "Parthenon",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "land": "GR",
+    "nummer": 1,
+    "detailgrad": "stilisierte Pixel-Näherung"
+  },
+  "wahrzeichen/wahrzeichen_gr_2.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "Akropolis-Tor",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "land": "GR",
+    "nummer": 2,
+    "detailgrad": "stilisierte Pixel-Näherung"
+  },
+  "wahrzeichen/wahrzeichen_gr_3.png": {
+    "breite": 128,
+    "hoehe": 128,
+    "name": "Kloster Meteora",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "land": "GR",
+    "nummer": 3,
+    "detailgrad": "stilisierte Pixel-Näherung"
+  },
+  "wahrzeichen/wahrzeichen_ua_1.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "Sophienkathedrale",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "land": "UA",
+    "nummer": 1,
+    "detailgrad": "stilisierte Pixel-Näherung"
+  },
+  "wahrzeichen/wahrzeichen_ua_2.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "Lawra-Kloster",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "land": "UA",
+    "nummer": 2,
+    "detailgrad": "stilisierte Pixel-Näherung"
+  },
+  "wahrzeichen/wahrzeichen_ua_3.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "Oper Odessa",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "land": "UA",
+    "nummer": 3,
+    "detailgrad": "stilisierte Pixel-Näherung"
+  },
+  "wahrzeichen/wahrzeichen_by_1.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "Nationalbibliothek Minsk",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "land": "BY",
+    "nummer": 1,
+    "detailgrad": "stilisierte Pixel-Näherung"
+  },
+  "wahrzeichen/wahrzeichen_by_2.png": {
+    "breite": 128,
+    "hoehe": 128,
+    "name": "Schloss Mir",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "land": "BY",
+    "nummer": 2,
+    "detailgrad": "stilisierte Pixel-Näherung"
+  },
+  "wahrzeichen/wahrzeichen_lt_1.png": {
+    "breite": 128,
+    "hoehe": 128,
+    "name": "Gediminas-Turm",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "land": "LT",
+    "nummer": 1,
+    "detailgrad": "stilisierte Pixel-Näherung"
+  },
+  "wahrzeichen/wahrzeichen_lt_2.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "Kathedrale Vilnius",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "land": "LT",
+    "nummer": 2,
+    "detailgrad": "stilisierte Pixel-Näherung"
+  },
+  "wahrzeichen/wahrzeichen_lt_3.png": {
+    "breite": 128,
+    "hoehe": 128,
+    "name": "Burg Trakai",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "land": "LT",
+    "nummer": 3,
+    "detailgrad": "stilisierte Pixel-Näherung"
+  },
+  "wahrzeichen/wahrzeichen_lv_1.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "Schwarzhäupterhaus",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "land": "LV",
+    "nummer": 1,
+    "detailgrad": "stilisierte Pixel-Näherung"
+  },
+  "wahrzeichen/wahrzeichen_lv_2.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "Freiheitsdenkmal",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "land": "LV",
+    "nummer": 2,
+    "detailgrad": "stilisierte Pixel-Näherung"
+  },
+  "wahrzeichen/wahrzeichen_lv_3.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "Domkirche Riga",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "land": "LV",
+    "nummer": 3,
+    "detailgrad": "stilisierte Pixel-Näherung"
+  },
+  "wahrzeichen/wahrzeichen_ee_1.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "Rathaus Tallinn",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "land": "EE",
+    "nummer": 1,
+    "detailgrad": "stilisierte Pixel-Näherung"
+  },
+  "wahrzeichen/wahrzeichen_ee_2.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "Alexander-Newski-Kathedrale Tallinn",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "land": "EE",
+    "nummer": 2,
+    "detailgrad": "stilisierte Pixel-Näherung"
+  },
+  "wahrzeichen/wahrzeichen_ee_3.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "Kiek in de Kök",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "land": "EE",
+    "nummer": 3,
+    "detailgrad": "stilisierte Pixel-Näherung"
+  },
+  "wahrzeichen/wahrzeichen_rs_1.png": {
+    "breite": 128,
+    "hoehe": 128,
+    "name": "Festung Belgrad",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "land": "RS",
+    "nummer": 1,
+    "detailgrad": "stilisierte Pixel-Näherung"
+  },
+  "wahrzeichen/wahrzeichen_rs_2.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "Tempel des heiligen Sava",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "land": "RS",
+    "nummer": 2,
+    "detailgrad": "stilisierte Pixel-Näherung"
+  },
+  "wahrzeichen/wahrzeichen_rs_3.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "Kalemegdan-Tor",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "land": "RS",
+    "nummer": 3,
+    "detailgrad": "stilisierte Pixel-Näherung"
+  },
+  "wahrzeichen/wahrzeichen_al_1.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "Skanderbeg-Denkmal",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "land": "AL",
+    "nummer": 1,
+    "detailgrad": "stilisierte Pixel-Näherung"
+  },
+  "wahrzeichen/wahrzeichen_al_2.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "Et’hem-Bey-Moschee",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "land": "AL",
+    "nummer": 2,
+    "detailgrad": "stilisierte Pixel-Näherung"
+  },
+  "wahrzeichen/wahrzeichen_al_3.png": {
+    "breite": 128,
+    "hoehe": 128,
+    "name": "Burg Kruja",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "land": "AL",
+    "nummer": 3,
+    "detailgrad": "stilisierte Pixel-Näherung"
+  },
+  "wahrzeichen/infoschild_top.png": {
+    "breite": 32,
+    "hoehe": 32,
+    "name": "infoschild_top",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "wohnhaeuser/wohnhaus_satteldach_rot.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "wohnhaus_satteldach_rot",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "wohnhaeuser/wohnhaus_satteldach_rot_2.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "wohnhaus_satteldach_rot_2",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "wohnhaeuser/wohnhaus_satteldach_gruen.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "wohnhaus_satteldach_gruen",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "wohnhaeuser/wohnhaus_satteldach_gruen_2.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "wohnhaus_satteldach_gruen_2",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "wohnhaeuser/wohnhaus_satteldach_grau.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "wohnhaus_satteldach_grau",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "wohnhaeuser/wohnhaus_satteldach_grau_2.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "wohnhaus_satteldach_grau_2",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "wohnhaeuser/wohnhaus_satteldach_braun.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "wohnhaus_satteldach_braun",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "wohnhaeuser/wohnhaus_satteldach_braun_2.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "wohnhaus_satteldach_braun_2",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "wohnhaeuser/wohnhaus_walmdach_rot.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "wohnhaus_walmdach_rot",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "wohnhaeuser/wohnhaus_walmdach_rot_2.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "wohnhaus_walmdach_rot_2",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "wohnhaeuser/wohnhaus_walmdach_gruen.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "wohnhaus_walmdach_gruen",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "wohnhaeuser/wohnhaus_walmdach_gruen_2.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "wohnhaus_walmdach_gruen_2",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "wohnhaeuser/wohnhaus_walmdach_grau.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "wohnhaus_walmdach_grau",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "wohnhaeuser/wohnhaus_walmdach_grau_2.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "wohnhaus_walmdach_grau_2",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "wohnhaeuser/wohnhaus_walmdach_braun.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "wohnhaus_walmdach_braun",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "wohnhaeuser/wohnhaus_walmdach_braun_2.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "wohnhaus_walmdach_braun_2",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "wohnhaeuser/wohnhaus_flachdach_rot.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "wohnhaus_flachdach_rot",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "wohnhaeuser/wohnhaus_flachdach_rot_2.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "wohnhaus_flachdach_rot_2",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "wohnhaeuser/wohnhaus_flachdach_gruen.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "wohnhaus_flachdach_gruen",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "wohnhaeuser/wohnhaus_flachdach_gruen_2.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "wohnhaus_flachdach_gruen_2",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "wohnhaeuser/wohnhaus_flachdach_grau.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "wohnhaus_flachdach_grau",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "wohnhaeuser/wohnhaus_flachdach_grau_2.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "wohnhaus_flachdach_grau_2",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "wohnhaeuser/wohnhaus_flachdach_braun.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "wohnhaus_flachdach_braun",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "wohnhaeuser/wohnhaus_flachdach_braun_2.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "wohnhaus_flachdach_braun_2",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "wohnhaeuser/wohnhaus_eck_rot.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "wohnhaus_eck_rot",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "wohnhaeuser/wohnhaus_eck_rot_2.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "wohnhaus_eck_rot_2",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "wohnhaeuser/wohnhaus_eck_gruen.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "wohnhaus_eck_gruen",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "wohnhaeuser/wohnhaus_eck_gruen_2.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "wohnhaus_eck_gruen_2",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "wohnhaeuser/wohnhaus_eck_grau.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "wohnhaus_eck_grau",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "wohnhaeuser/wohnhaus_eck_grau_2.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "wohnhaus_eck_grau_2",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "wohnhaeuser/wohnhaus_eck_braun.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "wohnhaus_eck_braun",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "wohnhaeuser/wohnhaus_eck_braun_2.png": {
+    "breite": 96,
+    "hoehe": 96,
+    "name": "wohnhaus_eck_braun_2",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "wohnhaeuser/wohnhaus_reihe_rot.png": {
+    "breite": 96,
+    "hoehe": 64,
+    "name": "wohnhaus_reihe_rot",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "wohnhaeuser/wohnhaus_reihe_gruen.png": {
+    "breite": 96,
+    "hoehe": 64,
+    "name": "wohnhaus_reihe_gruen",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "wohnhaeuser/wohnhaus_reihe_grau.png": {
+    "breite": 96,
+    "hoehe": 64,
+    "name": "wohnhaus_reihe_grau",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "wohnhaeuser/wohnhaus_reihe_braun.png": {
+    "breite": 96,
+    "hoehe": 64,
+    "name": "wohnhaus_reihe_braun",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "gewerbe/gewerbe_1.png": {
+    "breite": 128,
+    "hoehe": 96,
+    "name": "gewerbe_1",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "gewerbe/hinterhof_1.png": {
+    "breite": 64,
+    "hoehe": 64,
+    "name": "hinterhof_1",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "gewerbe/gewerbe_2.png": {
+    "breite": 128,
+    "hoehe": 96,
+    "name": "gewerbe_2",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "gewerbe/hinterhof_2.png": {
+    "breite": 64,
+    "hoehe": 64,
+    "name": "hinterhof_2",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "gewerbe/gewerbe_3.png": {
+    "breite": 128,
+    "hoehe": 96,
+    "name": "gewerbe_3",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "gewerbe/hinterhof_3.png": {
+    "breite": 64,
+    "hoehe": 64,
+    "name": "hinterhof_3",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "gewerbe/gewerbe_4.png": {
+    "breite": 128,
+    "hoehe": 96,
+    "name": "gewerbe_4",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "gewerbe/hinterhof_4.png": {
+    "breite": 64,
+    "hoehe": 64,
+    "name": "hinterhof_4",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "stadt/brunnen.png": {
+    "breite": 32,
+    "hoehe": 32,
+    "name": "brunnen",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "stadt/brunnen_2.png": {
+    "breite": 32,
+    "hoehe": 32,
+    "name": "brunnen_2",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "stadt/denkmal_klein.png": {
+    "breite": 32,
+    "hoehe": 32,
+    "name": "denkmal_klein",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "stadt/denkmal_klein_2.png": {
+    "breite": 32,
+    "hoehe": 32,
+    "name": "denkmal_klein_2",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "stadt/bushaltestelle.png": {
+    "breite": 32,
+    "hoehe": 32,
+    "name": "bushaltestelle",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "stadt/ampel.png": {
+    "breite": 32,
+    "hoehe": 32,
+    "name": "ampel",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "stadt/zebrastreifen_ns.png": {
+    "breite": 32,
+    "hoehe": 32,
+    "name": "zebrastreifen_ns",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "stadt/zebrastreifen_ow.png": {
+    "breite": 32,
+    "hoehe": 32,
+    "name": "zebrastreifen_ow",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "stadt/kiosk.png": {
+    "breite": 64,
+    "hoehe": 64,
+    "name": "kiosk",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "stadt/baum_gross.png": {
+    "breite": 64,
+    "hoehe": 64,
+    "name": "baum_gross",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "stadt/baum_gross_2.png": {
+    "breite": 64,
+    "hoehe": 64,
+    "name": "baum_gross_2",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "stadt/parkbank_seite.png": {
+    "breite": 32,
+    "hoehe": 32,
+    "name": "parkbank_seite",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "stadt/bluetenbeet.png": {
+    "breite": 32,
+    "hoehe": 32,
+    "name": "bluetenbeet",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "stadt/bluetenbeet_2.png": {
+    "breite": 32,
+    "hoehe": 32,
+    "name": "bluetenbeet_2",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "verkehr/auto_rot_ns.png": {
+    "breite": 32,
+    "hoehe": 32,
+    "name": "auto_rot_ns",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "verkehr/auto_rot_ow.png": {
+    "breite": 32,
+    "hoehe": 32,
+    "name": "auto_rot_ow",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "verkehr/auto_gruen_ns.png": {
+    "breite": 32,
+    "hoehe": 32,
+    "name": "auto_gruen_ns",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "verkehr/auto_gruen_ow.png": {
+    "breite": 32,
+    "hoehe": 32,
+    "name": "auto_gruen_ow",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "verkehr/auto_grau_ns.png": {
+    "breite": 32,
+    "hoehe": 32,
+    "name": "auto_grau_ns",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "verkehr/auto_grau_ow.png": {
+    "breite": 32,
+    "hoehe": 32,
+    "name": "auto_grau_ow",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "verkehr/auto_braun_ns.png": {
+    "breite": 32,
+    "hoehe": 32,
+    "name": "auto_braun_ns",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "verkehr/auto_braun_ow.png": {
+    "breite": 32,
+    "hoehe": 32,
+    "name": "auto_braun_ow",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "verkehr/strassenbahn_ns.png": {
+    "breite": 64,
+    "hoehe": 32,
+    "name": "strassenbahn_ns",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "verkehr/strassenbahn_ow.png": {
+    "breite": 64,
+    "hoehe": 32,
+    "name": "strassenbahn_ow",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "verkehr/fahrrad.png": {
+    "breite": 32,
+    "hoehe": 32,
+    "name": "fahrrad",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "verkehr/fahrrad_2.png": {
+    "breite": 32,
+    "hoehe": 32,
+    "name": "fahrrad_2",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "verkehr/schiene_ns.png": {
+    "breite": 32,
+    "hoehe": 32,
+    "name": "schiene_ns",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "verkehr/schiene_ow.png": {
+    "breite": 32,
+    "hoehe": 32,
+    "name": "schiene_ow",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "verkehr/schiene_kurve_no.png": {
+    "breite": 32,
+    "hoehe": 32,
+    "name": "schiene_kurve_no",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "verkehr/schiene_kurve_so.png": {
+    "breite": 32,
+    "hoehe": 32,
+    "name": "schiene_kurve_so",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "verkehr/schiene_kurve_sw.png": {
+    "breite": 32,
+    "hoehe": 32,
+    "name": "schiene_kurve_sw",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "verkehr/schiene_kurve_nw.png": {
+    "breite": 32,
+    "hoehe": 32,
+    "name": "schiene_kurve_nw",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "labor/labor_boden.png": {
+    "breite": 32,
+    "hoehe": 32,
+    "name": "labor_boden",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "labor/labor_boden_2.png": {
+    "breite": 32,
+    "hoehe": 32,
+    "name": "labor_boden_2",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "labor/labor_wand.png": {
+    "breite": 32,
+    "hoehe": 32,
+    "name": "labor_wand",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "labor/labor_wand_fenster.png": {
+    "breite": 32,
+    "hoehe": 32,
+    "name": "labor_wand_fenster",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "labor/labor_tisch.png": {
+    "breite": 32,
+    "hoehe": 32,
+    "name": "labor_tisch",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "labor/labor_mikroskop.png": {
+    "breite": 32,
+    "hoehe": 32,
+    "name": "labor_mikroskop",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "labor/labor_vitrine.png": {
+    "breite": 32,
+    "hoehe": 32,
+    "name": "labor_vitrine",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "labor/labor_vitrine_2.png": {
+    "breite": 32,
+    "hoehe": 32,
+    "name": "labor_vitrine_2",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "labor/labor_kaefig.png": {
+    "breite": 32,
+    "hoehe": 32,
+    "name": "labor_kaefig",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "labor/labor_kaefig_2.png": {
+    "breite": 32,
+    "hoehe": 32,
+    "name": "labor_kaefig_2",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "labor/labor_theke.png": {
+    "breite": 32,
+    "hoehe": 32,
+    "name": "labor_theke",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "labor/labor_tuer.png": {
+    "breite": 32,
+    "hoehe": 32,
+    "name": "labor_tuer",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "figuren/forscherin_1.png": {
+    "breite": 64,
+    "hoehe": 128,
+    "name": "forscherin_1",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "frameBreite": 32,
+    "frameHoehe": 32,
+    "reihen": [
+      "vorne",
+      "hinten",
+      "links",
+      "rechts"
+    ]
+  },
+  "figuren/forscherin_2.png": {
+    "breite": 64,
+    "hoehe": 128,
+    "name": "forscherin_2",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "frameBreite": 32,
+    "frameHoehe": 32,
+    "reihen": [
+      "vorne",
+      "hinten",
+      "links",
+      "rechts"
+    ]
+  },
+  "figuren/forscherin_3.png": {
+    "breite": 64,
+    "hoehe": 128,
+    "name": "forscherin_3",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "frameBreite": 32,
+    "frameHoehe": 32,
+    "reihen": [
+      "vorne",
+      "hinten",
+      "links",
+      "rechts"
+    ]
+  },
+  "figuren/forscher_1.png": {
+    "breite": 64,
+    "hoehe": 128,
+    "name": "forscher_1",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "frameBreite": 32,
+    "frameHoehe": 32,
+    "reihen": [
+      "vorne",
+      "hinten",
+      "links",
+      "rechts"
+    ]
+  },
+  "figuren/forscher_2.png": {
+    "breite": 64,
+    "hoehe": 128,
+    "name": "forscher_2",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "frameBreite": 32,
+    "frameHoehe": 32,
+    "reihen": [
+      "vorne",
+      "hinten",
+      "links",
+      "rechts"
+    ]
+  },
+  "figuren/forscher_3.png": {
+    "breite": 64,
+    "hoehe": 128,
+    "name": "forscher_3",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "frameBreite": 32,
+    "frameHoehe": 32,
+    "reihen": [
+      "vorne",
+      "hinten",
+      "links",
+      "rechts"
+    ]
+  },
+  "figuren/tierarzt_1.png": {
+    "breite": 64,
+    "hoehe": 128,
+    "name": "tierarzt_1",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "frameBreite": 32,
+    "frameHoehe": 32,
+    "reihen": [
+      "vorne",
+      "hinten",
+      "links",
+      "rechts"
+    ]
+  },
+  "figuren/tierarzt_2.png": {
+    "breite": 64,
+    "hoehe": 128,
+    "name": "tierarzt_2",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "frameBreite": 32,
+    "frameHoehe": 32,
+    "reihen": [
+      "vorne",
+      "hinten",
+      "links",
+      "rechts"
+    ]
+  },
+  "figuren/tierarzt_3.png": {
+    "breite": 64,
+    "hoehe": 128,
+    "name": "tierarzt_3",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "frameBreite": 32,
+    "frameHoehe": 32,
+    "reihen": [
+      "vorne",
+      "hinten",
+      "links",
+      "rechts"
+    ]
+  },
+  "figuren/postbeamtin_1.png": {
+    "breite": 64,
+    "hoehe": 128,
+    "name": "postbeamtin_1",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "frameBreite": 32,
+    "frameHoehe": 32,
+    "reihen": [
+      "vorne",
+      "hinten",
+      "links",
+      "rechts"
+    ]
+  },
+  "figuren/postbeamtin_2.png": {
+    "breite": 64,
+    "hoehe": 128,
+    "name": "postbeamtin_2",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "frameBreite": 32,
+    "frameHoehe": 32,
+    "reihen": [
+      "vorne",
+      "hinten",
+      "links",
+      "rechts"
+    ]
+  },
+  "figuren/kassiererin_1.png": {
+    "breite": 64,
+    "hoehe": 128,
+    "name": "kassiererin_1",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "frameBreite": 32,
+    "frameHoehe": 32,
+    "reihen": [
+      "vorne",
+      "hinten",
+      "links",
+      "rechts"
+    ]
+  },
+  "figuren/kassiererin_2.png": {
+    "breite": 64,
+    "hoehe": 128,
+    "name": "kassiererin_2",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "frameBreite": 32,
+    "frameHoehe": 32,
+    "reihen": [
+      "vorne",
+      "hinten",
+      "links",
+      "rechts"
+    ]
+  },
+  "figuren/passant_1.png": {
+    "breite": 64,
+    "hoehe": 128,
+    "name": "passant_1",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "frameBreite": 32,
+    "frameHoehe": 32,
+    "reihen": [
+      "vorne",
+      "hinten",
+      "links",
+      "rechts"
+    ]
+  },
+  "figuren/passant_2.png": {
+    "breite": 64,
+    "hoehe": 128,
+    "name": "passant_2",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "frameBreite": 32,
+    "frameHoehe": 32,
+    "reihen": [
+      "vorne",
+      "hinten",
+      "links",
+      "rechts"
+    ]
+  },
+  "figuren/passant_3.png": {
+    "breite": 64,
+    "hoehe": 128,
+    "name": "passant_3",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "frameBreite": 32,
+    "frameHoehe": 32,
+    "reihen": [
+      "vorne",
+      "hinten",
+      "links",
+      "rechts"
+    ]
+  },
+  "figuren/passant_4.png": {
+    "breite": 64,
+    "hoehe": 128,
+    "name": "passant_4",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "frameBreite": 32,
+    "frameHoehe": 32,
+    "reihen": [
+      "vorne",
+      "hinten",
+      "links",
+      "rechts"
+    ]
+  },
+  "figuren/passant_5.png": {
+    "breite": 64,
+    "hoehe": 128,
+    "name": "passant_5",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "frameBreite": 32,
+    "frameHoehe": 32,
+    "reihen": [
+      "vorne",
+      "hinten",
+      "links",
+      "rechts"
+    ]
+  },
+  "figuren/passant_6.png": {
+    "breite": 64,
+    "hoehe": 128,
+    "name": "passant_6",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "frameBreite": 32,
+    "frameHoehe": 32,
+    "reihen": [
+      "vorne",
+      "hinten",
+      "links",
+      "rechts"
+    ]
+  },
+  "figuren/passant_7.png": {
+    "breite": 64,
+    "hoehe": 128,
+    "name": "passant_7",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "frameBreite": 32,
+    "frameHoehe": 32,
+    "reihen": [
+      "vorne",
+      "hinten",
+      "links",
+      "rechts"
+    ]
+  },
+  "figuren/passant_8.png": {
+    "breite": 64,
+    "hoehe": 128,
+    "name": "passant_8",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "frameBreite": 32,
+    "frameHoehe": 32,
+    "reihen": [
+      "vorne",
+      "hinten",
+      "links",
+      "rechts"
+    ]
+  },
+  "figuren/campus_student_1.png": {
+    "breite": 64,
+    "hoehe": 128,
+    "name": "campus_student_1",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "frameBreite": 32,
+    "frameHoehe": 32,
+    "reihen": [
+      "vorne",
+      "hinten",
+      "links",
+      "rechts"
+    ]
+  },
+  "figuren/campus_student_2.png": {
+    "breite": 64,
+    "hoehe": 128,
+    "name": "campus_student_2",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "frameBreite": 32,
+    "frameHoehe": 32,
+    "reihen": [
+      "vorne",
+      "hinten",
+      "links",
+      "rechts"
+    ]
+  },
+  "figuren/campus_student_3.png": {
+    "breite": 64,
+    "hoehe": 128,
+    "name": "campus_student_3",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "frameBreite": 32,
+    "frameHoehe": 32,
+    "reihen": [
+      "vorne",
+      "hinten",
+      "links",
+      "rechts"
+    ]
+  },
+  "figuren/campus_student_4.png": {
+    "breite": 64,
+    "hoehe": 128,
+    "name": "campus_student_4",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "frameBreite": 32,
+    "frameHoehe": 32,
+    "reihen": [
+      "vorne",
+      "hinten",
+      "links",
+      "rechts"
+    ]
+  },
+  "figuren/campus_professor_1.png": {
+    "breite": 64,
+    "hoehe": 128,
+    "name": "campus_professor_1",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "frameBreite": 32,
+    "frameHoehe": 32,
+    "reihen": [
+      "vorne",
+      "hinten",
+      "links",
+      "rechts"
+    ]
+  },
+  "figuren/campus_professor_2.png": {
+    "breite": 64,
+    "hoehe": 128,
+    "name": "campus_professor_2",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "frameBreite": 32,
+    "frameHoehe": 32,
+    "reihen": [
+      "vorne",
+      "hinten",
+      "links",
+      "rechts"
+    ]
+  },
+  "abzeichen/abzeichen_de.png": {
+    "breite": 32,
+    "hoehe": 32,
+    "name": "abzeichen_de",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "abzeichen/abzeichen_at.png": {
+    "breite": 32,
+    "hoehe": 32,
+    "name": "abzeichen_at",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "abzeichen/abzeichen_ch.png": {
+    "breite": 32,
+    "hoehe": 32,
+    "name": "abzeichen_ch",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "abzeichen/abzeichen_fr.png": {
+    "breite": 32,
+    "hoehe": 32,
+    "name": "abzeichen_fr",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "abzeichen/abzeichen_it.png": {
+    "breite": 32,
+    "hoehe": 32,
+    "name": "abzeichen_it",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "abzeichen/abzeichen_es.png": {
+    "breite": 32,
+    "hoehe": 32,
+    "name": "abzeichen_es",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "abzeichen/abzeichen_pt.png": {
+    "breite": 32,
+    "hoehe": 32,
+    "name": "abzeichen_pt",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "abzeichen/abzeichen_nl.png": {
+    "breite": 32,
+    "hoehe": 32,
+    "name": "abzeichen_nl",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "abzeichen/abzeichen_be.png": {
+    "breite": 32,
+    "hoehe": 32,
+    "name": "abzeichen_be",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "abzeichen/abzeichen_gb.png": {
+    "breite": 32,
+    "hoehe": 32,
+    "name": "abzeichen_gb",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "abzeichen/abzeichen_ie.png": {
+    "breite": 32,
+    "hoehe": 32,
+    "name": "abzeichen_ie",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "abzeichen/abzeichen_se.png": {
+    "breite": 32,
+    "hoehe": 32,
+    "name": "abzeichen_se",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "abzeichen/abzeichen_no.png": {
+    "breite": 32,
+    "hoehe": 32,
+    "name": "abzeichen_no",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "abzeichen/abzeichen_dk.png": {
+    "breite": 32,
+    "hoehe": 32,
+    "name": "abzeichen_dk",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "abzeichen/abzeichen_fi.png": {
+    "breite": 32,
+    "hoehe": 32,
+    "name": "abzeichen_fi",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "abzeichen/abzeichen_is.png": {
+    "breite": 32,
+    "hoehe": 32,
+    "name": "abzeichen_is",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "abzeichen/abzeichen_pl.png": {
+    "breite": 32,
+    "hoehe": 32,
+    "name": "abzeichen_pl",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "abzeichen/abzeichen_cz.png": {
+    "breite": 32,
+    "hoehe": 32,
+    "name": "abzeichen_cz",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "abzeichen/abzeichen_sk.png": {
+    "breite": 32,
+    "hoehe": 32,
+    "name": "abzeichen_sk",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "abzeichen/abzeichen_hu.png": {
+    "breite": 32,
+    "hoehe": 32,
+    "name": "abzeichen_hu",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "abzeichen/abzeichen_si.png": {
+    "breite": 32,
+    "hoehe": 32,
+    "name": "abzeichen_si",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "abzeichen/abzeichen_hr.png": {
+    "breite": 32,
+    "hoehe": 32,
+    "name": "abzeichen_hr",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "abzeichen/abzeichen_ro.png": {
+    "breite": 32,
+    "hoehe": 32,
+    "name": "abzeichen_ro",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "abzeichen/abzeichen_bg.png": {
+    "breite": 32,
+    "hoehe": 32,
+    "name": "abzeichen_bg",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "abzeichen/abzeichen_gr.png": {
+    "breite": 32,
+    "hoehe": 32,
+    "name": "abzeichen_gr",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "abzeichen/abzeichen_ua.png": {
+    "breite": 32,
+    "hoehe": 32,
+    "name": "abzeichen_ua",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "abzeichen/abzeichen_by.png": {
+    "breite": 32,
+    "hoehe": 32,
+    "name": "abzeichen_by",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "abzeichen/abzeichen_lt.png": {
+    "breite": 32,
+    "hoehe": 32,
+    "name": "abzeichen_lt",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "abzeichen/abzeichen_lv.png": {
+    "breite": 32,
+    "hoehe": 32,
+    "name": "abzeichen_lv",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "abzeichen/abzeichen_ee.png": {
+    "breite": 32,
+    "hoehe": 32,
+    "name": "abzeichen_ee",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "abzeichen/abzeichen_rs.png": {
+    "breite": 32,
+    "hoehe": 32,
+    "name": "abzeichen_rs",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "abzeichen/abzeichen_al.png": {
+    "breite": 32,
+    "hoehe": 32,
+    "name": "abzeichen_al",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "abzeichen/abzeichen_leer.png": {
+    "breite": 32,
+    "hoehe": 32,
+    "name": "abzeichen_leer",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "abzeichen/lexikon_symbol.png": {
+    "breite": 32,
+    "hoehe": 32,
+    "name": "lexikon_symbol",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "abzeichen/campus_schluessel.png": {
+    "breite": 32,
+    "hoehe": 32,
+    "name": "campus_schluessel",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "natur/hoehle_innen_boden.png": {
+    "breite": 32,
+    "hoehe": 32,
+    "name": "hoehle_innen_boden",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "natur/hoehle_innen_stalaktit.png": {
+    "breite": 32,
+    "hoehe": 32,
+    "name": "hoehle_innen_stalaktit",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "natur/hoehle_innen_boden_2.png": {
+    "breite": 32,
+    "hoehe": 32,
+    "name": "hoehle_innen_boden_2",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "natur/hoehle_innen_stalaktit_2.png": {
+    "breite": 32,
+    "hoehe": 32,
+    "name": "hoehle_innen_stalaktit_2",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "natur/hoehle_innen_wand.png": {
+    "breite": 32,
+    "hoehe": 32,
+    "name": "hoehle_innen_wand",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "natur/gebirgsfels_gross.png": {
+    "breite": 64,
+    "hoehe": 64,
+    "name": "gebirgsfels_gross",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "natur/gebirgsfels_gross_2.png": {
+    "breite": 64,
+    "hoehe": 64,
+    "name": "gebirgsfels_gross_2",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "natur/schnee_gipfel.png": {
+    "breite": 32,
+    "hoehe": 32,
+    "name": "schnee_gipfel",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "natur/fledermaus_deko_1.png": {
+    "breite": 32,
+    "hoehe": 32,
+    "name": "fledermaus_deko_1",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "natur/fledermaus_deko_2.png": {
+    "breite": 32,
+    "hoehe": 32,
+    "name": "fledermaus_deko_2",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "natur/fledermaus_deko_3.png": {
+    "breite": 32,
+    "hoehe": 32,
+    "name": "fledermaus_deko_3",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon"
+  },
+  "kampf/front/grosses_mausohr.png": {
+    "breite": 64,
+    "hoehe": 64,
+    "name": "grosses_mausohr",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "tierID": "grosses_mausohr",
+    "optional": false
+  },
+  "kampf/back/grosses_mausohr.png": {
+    "breite": 64,
+    "hoehe": 64,
+    "name": "grosses_mausohr",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "tierID": "grosses_mausohr",
+    "optional": false
+  },
+  "kampf/front/grosses_mausohr_angriff.png": {
+    "breite": 480,
+    "hoehe": 80,
+    "name": "grosses_mausohr_angriff",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "tierID": "grosses_mausohr",
+    "frames": 6,
+    "frameBreite": 80,
+    "frameHoehe": 80,
+    "optional": false
+  },
+  "kampf/front/zwergfledermaus.png": {
+    "breite": 64,
+    "hoehe": 64,
+    "name": "zwergfledermaus",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "tierID": "zwergfledermaus",
+    "optional": false
+  },
+  "kampf/back/zwergfledermaus.png": {
+    "breite": 64,
+    "hoehe": 64,
+    "name": "zwergfledermaus",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "tierID": "zwergfledermaus",
+    "optional": false
+  },
+  "kampf/front/zwergfledermaus_angriff.png": {
+    "breite": 480,
+    "hoehe": 80,
+    "name": "zwergfledermaus_angriff",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "tierID": "zwergfledermaus",
+    "frames": 6,
+    "frameBreite": 80,
+    "frameHoehe": 80,
+    "optional": false
+  },
+  "kampf/front/braunes_langohr.png": {
+    "breite": 64,
+    "hoehe": 64,
+    "name": "braunes_langohr",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "tierID": "braunes_langohr",
+    "optional": false
+  },
+  "kampf/back/braunes_langohr.png": {
+    "breite": 64,
+    "hoehe": 64,
+    "name": "braunes_langohr",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "tierID": "braunes_langohr",
+    "optional": false
+  },
+  "kampf/front/braunes_langohr_angriff.png": {
+    "breite": 480,
+    "hoehe": 80,
+    "name": "braunes_langohr_angriff",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "tierID": "braunes_langohr",
+    "frames": 6,
+    "frameBreite": 80,
+    "frameHoehe": 80,
+    "optional": false
+  },
+  "kampf/front/grosse_hufeisennase.png": {
+    "breite": 64,
+    "hoehe": 64,
+    "name": "grosse_hufeisennase",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "tierID": "grosse_hufeisennase",
+    "optional": false
+  },
+  "kampf/back/grosse_hufeisennase.png": {
+    "breite": 64,
+    "hoehe": 64,
+    "name": "grosse_hufeisennase",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "tierID": "grosse_hufeisennase",
+    "optional": false
+  },
+  "kampf/front/grosse_hufeisennase_angriff.png": {
+    "breite": 480,
+    "hoehe": 80,
+    "name": "grosse_hufeisennase_angriff",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "tierID": "grosse_hufeisennase",
+    "frames": 6,
+    "frameBreite": 80,
+    "frameHoehe": 80,
+    "optional": false
+  },
+  "kampf/front/grottenolm.png": {
+    "breite": 64,
+    "hoehe": 64,
+    "name": "grottenolm",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "tierID": "grottenolm",
+    "optional": false
+  },
+  "kampf/back/grottenolm.png": {
+    "breite": 64,
+    "hoehe": 64,
+    "name": "grottenolm",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "tierID": "grottenolm",
+    "optional": false
+  },
+  "kampf/front/grottenolm_angriff.png": {
+    "breite": 480,
+    "hoehe": 80,
+    "name": "grottenolm_angriff",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "tierID": "grottenolm",
+    "frames": 6,
+    "frameBreite": 80,
+    "frameHoehe": 80,
+    "optional": false
+  },
+  "optionale_vorschlaege/kampf/front/hoehlen_spinne.png": {
+    "breite": 64,
+    "hoehe": 64,
+    "name": "hoehlen_spinne",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "tierID": "hoehlen_spinne",
+    "optional": true
+  },
+  "optionale_vorschlaege/kampf/back/hoehlen_spinne.png": {
+    "breite": 64,
+    "hoehe": 64,
+    "name": "hoehlen_spinne",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "tierID": "hoehlen_spinne",
+    "optional": true
+  },
+  "optionale_vorschlaege/kampf/front/hoehlen_spinne_angriff.png": {
+    "breite": 480,
+    "hoehe": 80,
+    "name": "hoehlen_spinne_angriff",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "tierID": "hoehlen_spinne",
+    "frames": 6,
+    "frameBreite": 80,
+    "frameHoehe": 80,
+    "optional": true
+  },
+  "optionale_vorschlaege/kampf/front/hoehlen_kaefer.png": {
+    "breite": 64,
+    "hoehe": 64,
+    "name": "hoehlen_kaefer",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "tierID": "hoehlen_kaefer",
+    "optional": true
+  },
+  "optionale_vorschlaege/kampf/back/hoehlen_kaefer.png": {
+    "breite": 64,
+    "hoehe": 64,
+    "name": "hoehlen_kaefer",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "tierID": "hoehlen_kaefer",
+    "optional": true
+  },
+  "optionale_vorschlaege/kampf/front/hoehlen_kaefer_angriff.png": {
+    "breite": 480,
+    "hoehe": 80,
+    "name": "hoehlen_kaefer_angriff",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "tierID": "hoehlen_kaefer",
+    "frames": 6,
+    "frameBreite": 80,
+    "frameHoehe": 80,
+    "optional": true
+  },
+  "optionale_vorschlaege/kampf/front/hoehlen_flohkrebs.png": {
+    "breite": 64,
+    "hoehe": 64,
+    "name": "hoehlen_flohkrebs",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "tierID": "hoehlen_flohkrebs",
+    "optional": true
+  },
+  "optionale_vorschlaege/kampf/back/hoehlen_flohkrebs.png": {
+    "breite": 64,
+    "hoehe": 64,
+    "name": "hoehlen_flohkrebs",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "tierID": "hoehlen_flohkrebs",
+    "optional": true
+  },
+  "optionale_vorschlaege/kampf/front/hoehlen_flohkrebs_angriff.png": {
+    "breite": 480,
+    "hoehe": 80,
+    "name": "hoehlen_flohkrebs_angriff",
+    "lizenz": "CC0 1.0",
+    "quelle": "Eigenanfertigung für Tiermon",
+    "tierID": "hoehlen_flohkrebs",
+    "frames": 6,
+    "frameBreite": 80,
+    "frameHoehe": 80,
+    "optional": true
+  }
+}

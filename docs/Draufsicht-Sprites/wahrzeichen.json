@@ -1,0 +1,462 @@
+{
+  "DE": [
+    {
+      "name": "Brandenburger Tor",
+      "datei": "wahrzeichen/wahrzeichen_de_1.png"
+    },
+    {
+      "name": "Fernsehturm",
+      "datei": "wahrzeichen/wahrzeichen_de_2.png"
+    },
+    {
+      "name": "Reichstag",
+      "datei": "wahrzeichen/wahrzeichen_de_3.png"
+    },
+    {
+      "name": "Berliner Dom",
+      "datei": "wahrzeichen/wahrzeichen_de_4.png"
+    },
+    {
+      "name": "Siegessäule",
+      "datei": "wahrzeichen/wahrzeichen_de_5.png"
+    },
+    {
+      "name": "Rotes Rathaus",
+      "datei": "wahrzeichen/wahrzeichen_de_6.png"
+    },
+    {
+      "name": "Frankfurter Bankenviertel",
+      "datei": "wahrzeichen/wahrzeichen_de_7.png"
+    },
+    {
+      "name": "Kölner Dom",
+      "datei": "wahrzeichen/wahrzeichen_de_8.png"
+    }
+  ],
+  "AT": [
+    {
+      "name": "Stephansdom",
+      "datei": "wahrzeichen/wahrzeichen_at_1.png"
+    },
+    {
+      "name": "Riesenrad",
+      "datei": "wahrzeichen/wahrzeichen_at_2.png"
+    },
+    {
+      "name": "Schloss Schönbrunn",
+      "datei": "wahrzeichen/wahrzeichen_at_3.png"
+    }
+  ],
+  "CH": [
+    {
+      "name": "Kapellbrücke",
+      "datei": "wahrzeichen/wahrzeichen_ch_1.png"
+    },
+    {
+      "name": "Berner Münster",
+      "datei": "wahrzeichen/wahrzeichen_ch_2.png"
+    },
+    {
+      "name": "Jet d’Eau",
+      "datei": "wahrzeichen/wahrzeichen_ch_3.png"
+    }
+  ],
+  "FR": [
+    {
+      "name": "Eiffelturm",
+      "datei": "wahrzeichen/wahrzeichen_fr_1.png"
+    },
+    {
+      "name": "Arc de Triomphe",
+      "datei": "wahrzeichen/wahrzeichen_fr_2.png"
+    },
+    {
+      "name": "Notre-Dame",
+      "datei": "wahrzeichen/wahrzeichen_fr_3.png"
+    }
+  ],
+  "IT": [
+    {
+      "name": "Kolosseum",
+      "datei": "wahrzeichen/wahrzeichen_it_1.png"
+    },
+    {
+      "name": "Petersdom",
+      "datei": "wahrzeichen/wahrzeichen_it_2.png"
+    },
+    {
+      "name": "Schiefer Turm von Pisa",
+      "datei": "wahrzeichen/wahrzeichen_it_3.png"
+    }
+  ],
+  "ES": [
+    {
+      "name": "Sagrada Família",
+      "datei": "wahrzeichen/wahrzeichen_es_1.png"
+    },
+    {
+      "name": "Alhambra",
+      "datei": "wahrzeichen/wahrzeichen_es_2.png"
+    },
+    {
+      "name": "Cibeles-Brunnen",
+      "datei": "wahrzeichen/wahrzeichen_es_3.png"
+    }
+  ],
+  "PT": [
+    {
+      "name": "Torre de Belém",
+      "datei": "wahrzeichen/wahrzeichen_pt_1.png"
+    },
+    {
+      "name": "Jerónimos-Kloster",
+      "datei": "wahrzeichen/wahrzeichen_pt_2.png"
+    },
+    {
+      "name": "Ponte Dom Luís I",
+      "datei": "wahrzeichen/wahrzeichen_pt_3.png"
+    }
+  ],
+  "NL": [
+    {
+      "name": "Windmühle",
+      "datei": "wahrzeichen/wahrzeichen_nl_1.png"
+    },
+    {
+      "name": "Grachtenhaus",
+      "datei": "wahrzeichen/wahrzeichen_nl_2.png"
+    },
+    {
+      "name": "Kanalbrücke",
+      "datei": "wahrzeichen/wahrzeichen_nl_3.png"
+    }
+  ],
+  "BE": [
+    {
+      "name": "Atomium",
+      "datei": "wahrzeichen/wahrzeichen_be_1.png"
+    },
+    {
+      "name": "Rathaus Brüssel",
+      "datei": "wahrzeichen/wahrzeichen_be_2.png"
+    },
+    {
+      "name": "Belfried Brügge",
+      "datei": "wahrzeichen/wahrzeichen_be_3.png"
+    }
+  ],
+  "GB": [
+    {
+      "name": "Big Ben",
+      "datei": "wahrzeichen/wahrzeichen_gb_1.png"
+    },
+    {
+      "name": "Tower Bridge",
+      "datei": "wahrzeichen/wahrzeichen_gb_2.png"
+    },
+    {
+      "name": "London Eye",
+      "datei": "wahrzeichen/wahrzeichen_gb_3.png"
+    }
+  ],
+  "IE": [
+    {
+      "name": "Rundturm",
+      "datei": "wahrzeichen/wahrzeichen_ie_1.png"
+    },
+    {
+      "name": "Ha’penny Bridge",
+      "datei": "wahrzeichen/wahrzeichen_ie_2.png"
+    },
+    {
+      "name": "Kirchturm Dublin",
+      "datei": "wahrzeichen/wahrzeichen_ie_3.png"
+    }
+  ],
+  "SE": [
+    {
+      "name": "Stadshuset Stockholm",
+      "datei": "wahrzeichen/wahrzeichen_se_1.png"
+    },
+    {
+      "name": "Gamla-Stan-Kirche",
+      "datei": "wahrzeichen/wahrzeichen_se_2.png"
+    },
+    {
+      "name": "Vasa-Schiff",
+      "datei": "wahrzeichen/wahrzeichen_se_3.png"
+    }
+  ],
+  "NO": [
+    {
+      "name": "Nidarosdom",
+      "datei": "wahrzeichen/wahrzeichen_no_1.png"
+    },
+    {
+      "name": "Oper Oslo",
+      "datei": "wahrzeichen/wahrzeichen_no_2.png"
+    },
+    {
+      "name": "Bryggen-Hafenhäuser",
+      "datei": "wahrzeichen/wahrzeichen_no_3.png"
+    }
+  ],
+  "DK": [
+    {
+      "name": "Nyhavn-Häuser",
+      "datei": "wahrzeichen/wahrzeichen_dk_1.png"
+    },
+    {
+      "name": "Kleine Meerjungfrau",
+      "datei": "wahrzeichen/wahrzeichen_dk_2.png"
+    },
+    {
+      "name": "Schloss Kronborg",
+      "datei": "wahrzeichen/wahrzeichen_dk_3.png"
+    }
+  ],
+  "FI": [
+    {
+      "name": "Dom Helsinki",
+      "datei": "wahrzeichen/wahrzeichen_fi_1.png"
+    },
+    {
+      "name": "Festung Suomenlinna",
+      "datei": "wahrzeichen/wahrzeichen_fi_2.png"
+    },
+    {
+      "name": "Kathedrale Turku",
+      "datei": "wahrzeichen/wahrzeichen_fi_3.png"
+    }
+  ],
+  "IS": [
+    {
+      "name": "Hallgrímskirkja",
+      "datei": "wahrzeichen/wahrzeichen_is_1.png"
+    },
+    {
+      "name": "Harpa-Konzerthaus",
+      "datei": "wahrzeichen/wahrzeichen_is_2.png"
+    }
+  ],
+  "PL": [
+    {
+      "name": "Wawel",
+      "datei": "wahrzeichen/wahrzeichen_pl_1.png"
+    },
+    {
+      "name": "Marienkirche Danzig",
+      "datei": "wahrzeichen/wahrzeichen_pl_2.png"
+    },
+    {
+      "name": "Königsschloss Warschau",
+      "datei": "wahrzeichen/wahrzeichen_pl_3.png"
+    }
+  ],
+  "CZ": [
+    {
+      "name": "Karlsbrücke",
+      "datei": "wahrzeichen/wahrzeichen_cz_1.png"
+    },
+    {
+      "name": "Prager Burg",
+      "datei": "wahrzeichen/wahrzeichen_cz_2.png"
+    },
+    {
+      "name": "Altstädter Rathaus",
+      "datei": "wahrzeichen/wahrzeichen_cz_3.png"
+    }
+  ],
+  "SK": [
+    {
+      "name": "Burg Bratislava",
+      "datei": "wahrzeichen/wahrzeichen_sk_1.png"
+    },
+    {
+      "name": "Blaue Kirche",
+      "datei": "wahrzeichen/wahrzeichen_sk_2.png"
+    },
+    {
+      "name": "Michaelertor",
+      "datei": "wahrzeichen/wahrzeichen_sk_3.png"
+    }
+  ],
+  "HU": [
+    {
+      "name": "Parlament Budapest",
+      "datei": "wahrzeichen/wahrzeichen_hu_1.png"
+    },
+    {
+      "name": "Fischerbastei",
+      "datei": "wahrzeichen/wahrzeichen_hu_2.png"
+    },
+    {
+      "name": "Kettenbrücke",
+      "datei": "wahrzeichen/wahrzeichen_hu_3.png"
+    }
+  ],
+  "SI": [
+    {
+      "name": "Drachenbrücke",
+      "datei": "wahrzeichen/wahrzeichen_si_1.png"
+    },
+    {
+      "name": "Burg Ljubljana",
+      "datei": "wahrzeichen/wahrzeichen_si_2.png"
+    },
+    {
+      "name": "Insel im Bleder See",
+      "datei": "wahrzeichen/wahrzeichen_si_3.png"
+    }
+  ],
+  "HR": [
+    {
+      "name": "Diokletianspalast",
+      "datei": "wahrzeichen/wahrzeichen_hr_1.png"
+    },
+    {
+      "name": "Stadtmauer Dubrovnik",
+      "datei": "wahrzeichen/wahrzeichen_hr_2.png"
+    },
+    {
+      "name": "Glockenturm Zagreb",
+      "datei": "wahrzeichen/wahrzeichen_hr_3.png"
+    }
+  ],
+  "RO": [
+    {
+      "name": "Schloss Peleș",
+      "datei": "wahrzeichen/wahrzeichen_ro_1.png"
+    },
+    {
+      "name": "Schwarze Kirche Brașov",
+      "datei": "wahrzeichen/wahrzeichen_ro_2.png"
+    },
+    {
+      "name": "Parlamentspalast",
+      "datei": "wahrzeichen/wahrzeichen_ro_3.png"
+    }
+  ],
+  "BG": [
+    {
+      "name": "Alexander-Newski-Kathedrale",
+      "datei": "wahrzeichen/wahrzeichen_bg_1.png"
+    },
+    {
+      "name": "Rila-Kloster",
+      "datei": "wahrzeichen/wahrzeichen_bg_2.png"
+    },
+    {
+      "name": "Nationalbibliothek Sofia",
+      "datei": "wahrzeichen/wahrzeichen_bg_3.png"
+    }
+  ],
+  "GR": [
+    {
+      "name": "Parthenon",
+      "datei": "wahrzeichen/wahrzeichen_gr_1.png"
+    },
+    {
+      "name": "Akropolis-Tor",
+      "datei": "wahrzeichen/wahrzeichen_gr_2.png"
+    },
+    {
+      "name": "Kloster Meteora",
+      "datei": "wahrzeichen/wahrzeichen_gr_3.png"
+    }
+  ],
+  "UA": [
+    {
+      "name": "Sophienkathedrale",
+      "datei": "wahrzeichen/wahrzeichen_ua_1.png"
+    },
+    {
+      "name": "Lawra-Kloster",
+      "datei": "wahrzeichen/wahrzeichen_ua_2.png"
+    },
+    {
+      "name": "Oper Odessa",
+      "datei": "wahrzeichen/wahrzeichen_ua_3.png"
+    }
+  ],
+  "BY": [
+    {
+      "name": "Nationalbibliothek Minsk",
+      "datei": "wahrzeichen/wahrzeichen_by_1.png"
+    },
+    {
+      "name": "Schloss Mir",
+      "datei": "wahrzeichen/wahrzeichen_by_2.png"
+    }
+  ],
+  "LT": [
+    {
+      "name": "Gediminas-Turm",
+      "datei": "wahrzeichen/wahrzeichen_lt_1.png"
+    },
+    {
+      "name": "Kathedrale Vilnius",
+      "datei": "wahrzeichen/wahrzeichen_lt_2.png"
+    },
+    {
+      "name": "Burg Trakai",
+      "datei": "wahrzeichen/wahrzeichen_lt_3.png"
+    }
+  ],
+  "LV": [
+    {
+      "name": "Schwarzhäupterhaus",
+      "datei": "wahrzeichen/wahrzeichen_lv_1.png"
+    },
+    {
+      "name": "Freiheitsdenkmal",
+      "datei": "wahrzeichen/wahrzeichen_lv_2.png"
+    },
+    {
+      "name": "Domkirche Riga",
+      "datei": "wahrzeichen/wahrzeichen_lv_3.png"
+    }
+  ],
+  "EE": [
+    {
+      "name": "Rathaus Tallinn",
+      "datei": "wahrzeichen/wahrzeichen_ee_1.png"
+    },
+    {
+      "name": "Alexander-Newski-Kathedrale Tallinn",
+      "datei": "wahrzeichen/wahrzeichen_ee_2.png"
+    },
+    {
+      "name": "Kiek in de Kök",
+      "datei": "wahrzeichen/wahrzeichen_ee_3.png"
+    }
+  ],
+  "RS": [
+    {
+      "name": "Festung Belgrad",
+      "datei": "wahrzeichen/wahrzeichen_rs_1.png"
+    },
+    {
+      "name": "Tempel des heiligen Sava",
+      "datei": "wahrzeichen/wahrzeichen_rs_2.png"
+    },
+    {
+      "name": "Kalemegdan-Tor",
+      "datei": "wahrzeichen/wahrzeichen_rs_3.png"
+    }
+  ],
+  "AL": [
+    {
+      "name": "Skanderbeg-Denkmal",
+      "datei": "wahrzeichen/wahrzeichen_al_1.png"
+    },
+    {
+      "name": "Et’hem-Bey-Moschee",
+      "datei": "wahrzeichen/wahrzeichen_al_2.png"
+    },
+    {
+      "name": "Burg Kruja",
+      "datei": "wahrzeichen/wahrzeichen_al_3.png"
+    }
+  ]
+}

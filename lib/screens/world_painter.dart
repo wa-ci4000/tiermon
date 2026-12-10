@@ -153,7 +153,7 @@ class WorldPainter extends CustomPainter {
       _drawBuilding(canvas, assets.sprites['postfiliale_top']!, (town.cx - 8) * tileSize, (town.cy - 4) * tileSize);
       _drawBuilding(canvas, assets.sprites['tierarztpraxis_top']!, (town.cx - 4) * tileSize, (town.cy - 4) * tileSize);
       _drawBuilding(canvas, assets.sprites['bahnhof_top']!, (town.cx - 1) * tileSize, (town.cy - 4) * tileSize);
-      _drawBuilding(canvas, assets.sprites['supermarkt']!, (town.cx + 2) * tileSize, (town.cy - 4) * tileSize);
+      _drawBuilding(canvas, assets.sprites['supermarkt_top']!, (town.cx + 2) * tileSize, (town.cy - 4) * tileSize);
 
       final tp = TextPainter(
         text: TextSpan(
