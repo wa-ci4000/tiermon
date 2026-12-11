@@ -45,9 +45,11 @@ void main() {
         }
       }
     }
-    for (final t in world.towns) {
-      expect(seen[t.entryY * world.width + t.entryX], isTrue, reason: t.country.name);
-    }
+    final unerreichbar = [
+      for (final t in world.towns)
+        if (!seen[t.entryY * world.width + t.entryX]) '${t.country.name} @${t.entryX},${t.entryY}',
+    ];
+    expect(unerreichbar, isEmpty);
   });
 
   test('Städte liegen weit auseinander', () {
