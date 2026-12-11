@@ -679,6 +679,20 @@ class CityPainter extends CustomPainter {
         final h = cellHash(x, y);
 
         if (interior) {
+          if (ch == '~') {
+            a.drawTile(
+              canvas,
+              terrainName(prefix: 'binnenwasser', same: (dx, dy) => _at(x + dx, y + dy) == '~', hash: h, fill: 'binnenwasser_mitte'),
+              dst,
+              paint,
+            );
+            continue;
+          }
+          if (ch == 'u') {
+            a.drawTile(canvas, floor, dst, paint);
+            canvas.drawRect(dst.deflate(4), Paint()..color = const Color(0xCC8D6E63));
+            continue;
+          }
           final name = switch (ch) {
             'w' => wall,
             'k' => 'innenraum/tisch',

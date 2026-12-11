@@ -555,6 +555,107 @@ class World {
     final dekoHaeuser = <(int, int, int)>[];
     final landmarks = <Landmark>[];
     final signs = <int, Landmark>{};
+    bool istBruecke(String name) {
+      final l = name.toLowerCase();
+      return l.contains('brücke') || l.contains('bridge');
+    }
+
+    bool isFluss(int x, int y) =>
+        x >= 0 && y >= 0 && x < width && y < height && tiles[idx(x, y)] == Tile.water;
+
+    // Flüsse: lange, geschwungene Wasserläufe mit zwei Spuren Breite. Kreuzt ein Fluss eine Route,
+    // wird die Stelle zur Brücke. Ein Fluss endet im Meer oder an einem anderen Fluss.
+    final richtungen = <List<int>>[
+      [1, 0],
+      [-1, 0],
+      [0, 1],
+      [0, -1],
+    ];
+    for (var r = 0; r < 12; r++) {
+      var x = 2 + rng.nextInt(width - 4);
+      var y = 2 + rng.nextInt(height - 4);
+      var richtung = richtungen[rng.nextInt(4)];
+      for (var schritt = 0; schritt < 110; schritt++) {
+        if (rng.nextDouble() < 0.1) richtung = richtungen[rng.nextInt(4)];
+        final seitX = richtung[1] != 0 ? 1 : 0;
+        final seitY = richtung[0] != 0 ? 1 : 0;
+        for (var spur = 0; spur < 2; spur++) {
+          final cx = x + seitX * spur;
+          final cy = y + seitY * spur;
+          if (cx < 2 || cy < 2 || cx >= width - 2 || cy >= height - 2) continue;
+          final i = idx(cx, cy);
+          final t0 = tiles[i];
+          if (routeCells.contains(i)) {
+            tiles[i] = Tile.bridge;
+          } else if (t0 == Tile.grass || t0 == Tile.tall || t0 == Tile.tree || t0 == Tile.forest) {
+            tiles[i] = Tile.water;
+          }
+        }
+        x += richtung[0];
+        y += richtung[1];
+        if (x < 2 || y < 2 || x >= width - 2 || y >= height - 2) break;
+        final ziel = tiles[idx(x, y)];
+        if (ziel == Tile.sea || ziel == Tile.water) break;
+      }
+    }
+
+    // Brücken-Wahrzeichen: nur dort, wo ein gerader Flussabschnitt mit Ufer auf beiden Seiten liegt.
+    for (final t in towns) {
+      final list = wahrzeichen[t.country.code] ?? const <(String, String)>[];
+      final brueckenNamen = [for (final e in list) if (istBruecke(e.$1)) e];
+      if (brueckenNamen.isEmpty) continue;
+      bool geht(int x, int y) {
+        if (x < 0 || y < 0 || x >= width || y >= height) return false;
+        final i = idx(x, y);
+        final tt = tiles[i];
+        return (tt == Tile.grass || tt == Tile.tall || tt == Tile.tree) && !routeCells.contains(i);
+      }
+
+      final kand = <(int, int)>[];
+      for (var y = t.cy - 16; y <= t.cy + 16; y++) {
+        for (var x = t.cx - 16; x <= t.cx + 16; x++) {
+          if (x < 3 || y < 3 || x + 3 >= width || y + 3 >= height) continue;
+          var ok = true;
+          for (var dy = -1; dy <= 2 && ok; dy++) {
+            if (!isFluss(x, y + dy) || !isFluss(x + 1, y + dy)) ok = false;
+          }
+          for (var dy = -1; dy <= 2 && ok; dy++) {
+            for (var dx = -1; dx <= 2 && ok; dx++) {
+              final i = idx(x + dx, y + dy);
+              final tt = tiles[i];
+              final passt = tt == Tile.water || tt == Tile.grass || tt == Tile.tall || tt == Tile.tree;
+              if (!passt || routeCells.contains(i)) ok = false;
+            }
+          }
+          if (ok && geht(x - 2, y) && geht(x - 2, y + 1) && geht(x + 3, y) && geht(x + 3, y + 1) && geht(x - 1, y + 3)) {
+            kand.add((x, y));
+          }
+        }
+      }
+      if (kand.isEmpty) continue;
+      final (kx, ky) = kand[rng.nextInt(kand.length)];
+      final fx = kx - 1;
+      final fy = ky - 1;
+      for (var y = fy; y < fy + 4; y++) {
+        for (var x = fx; x < fx + 4; x++) {
+          tiles[idx(x, y)] = Tile.bridge;
+        }
+      }
+      tiles[idx(fx, fy + 4)] = Tile.sign;
+      final (name, datei) = brueckenNamen.first;
+      final lm = Landmark(
+        x: fx,
+        y: fy,
+        signX: fx,
+        signY: fy + 4,
+        name: name,
+        datei: datei,
+        land: t.country.name,
+      );
+      landmarks.add(lm);
+      signs[idx(fx, fy + 4)] = lm;
+    }
+
     const viertelRadius = 18;
     for (final t in towns) {
       for (var by = t.cy - viertelRadius; by <= t.cy + viertelRadius - 8; by += 9) {
@@ -589,7 +690,7 @@ class World {
         }
       }
 
-      final list = wahrzeichen[t.country.code] ?? const <(String, String)>[];
+      final list = [for (final e in wahrzeichen[t.country.code] ?? const <(String, String)>[]) if (!istBruecke(e.$1)) e];
       var naechstes = 0;
       final kandidaten = <(int, int)>[];
       for (var by = t.cy - 14; by <= t.cy + 8; by++) {
@@ -607,25 +708,9 @@ class World {
         if (!frei(bx, by, 4, 5)) continue;
         final (name, datei) = list[naechstes];
         naechstes++;
-        final lower = name.toLowerCase();
-        final bruecke = lower.contains('brücke') || lower.contains('bridge');
         for (var y = by; y < by + 4; y++) {
           for (var x = bx; x < bx + 4; x++) {
-            tiles[idx(x, y)] = bruecke ? Tile.bridge : Tile.landmark;
-          }
-        }
-        if (bruecke) {
-          // Ein Fluss läuft unter der Brücke durch. Begehbar ist nur die Brücke.
-          for (var y = by + 1; y <= by + 2; y++) {
-            for (var x = bx - 6; x < bx + 10; x++) {
-              if (x >= bx && x < bx + 4) continue;
-              if (x < 2 || y < 2 || x >= width - 2 || y >= height - 2) continue;
-              final ri = idx(x, y);
-              final t0 = tiles[ri];
-              if ((t0 == Tile.grass || t0 == Tile.tall || t0 == Tile.tree) && !routeCells.contains(ri)) {
-                tiles[ri] = Tile.water;
-              }
-            }
+            tiles[idx(x, y)] = Tile.landmark;
           }
         }
         tiles[idx(bx + 1, by + 4)] = Tile.sign;

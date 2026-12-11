@@ -229,13 +229,18 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
   }
 
   /// Betritt eine Höhle. Der Ausgang bestimmt, wo man wieder herauskommt: Nord oder Süd.
+  /// Höhlen-Layouts. Beide Enden eines Höhlensystems nutzen dasselbe Layout.
+  static const _hoehlenVarianten = ['hoehle_1', 'hoehle_2', 'hoehle_3', 'hoehle'];
+
   Future<void> _enterCave(int x, int y) async {
     final player = _player;
     if (player == null || _busy) return;
     _busy = true;
-    final cave = await CityMap.load('hoehle', folder: 'interiors');
-    if (!mounted) return;
     final idx = _world.indexOf(x, y);
+    final gegenstueck = _world.caveLinkPartner[idx] ?? idx;
+    final variante = _hoehlenVarianten[min(idx, gegenstueck) % _hoehlenVarianten.length];
+    final cave = await CityMap.load(variante, folder: 'interiors');
+    if (!mounted) return;
     final startNorth = _world.caveIsB.contains(idx);
     final result = await Navigator.of(context).push<String>(
       MaterialPageRoute(

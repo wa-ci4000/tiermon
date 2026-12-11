@@ -1,0 +1,50 @@
+{
+ "id": "hoehle_3",
+ "name": "Höhle",
+ "country": "DE",
+ "width": 44,
+ "height": 22,
+ "spawn": {
+  "x": 1,
+  "y": 15
+ },
+ "spawnNord": {
+  "x": 22,
+  "y": 1
+ },
+ "tileset": "hoehle",
+ "legend": {
+  "f": "Höhlenboden",
+  "w": "Fels",
+  "X": "Ausgang",
+  "Y": "Ausgang",
+  "~": "Höhlensee",
+  "u": "Brücke"
+ },
+ "buildings": [],
+ "npcs": [],
+ "rows": [
+  "wwwwwwwwwwwwwwwwwwwwwwXwwwwwwwwwwwwwwwwwwwww",
+  "wwwwwwwwwwwwwwwfffwwwwfwwwwwwwwwwwwwwwwwwwww",
+  "wwwwwwwwwwwwwwwffffwwffwwwwfwwwwwwwwwwwwwwww",
+  "wwwwwwwwwwwwwwwwfffwffwwwfffffwwwwwwwwwwwwww",
+  "wwwwwfwwwfwwwwwwffffffwfwfffffwwwwwwwwwwwwww",
+  "wwwwwfwfffffwffffffffffffffffffwwwwwwwwwwwww",
+  "wwwwwffffffffffwffffffwfffffffwwwwwwwwwwwwww",
+  "wwwwwfffffffffffffffwfffffffffwwwwwwwwwwwwww",
+  "wwwwwfffffffffffffffffwwwfwfwwwwwwwwwwwwwwww",
+  "wwwwwwffffff~fffffffffwwwffwfwwwwwwwwwwwwwww",
+  "wwwwwwffff~~~~~fffffwwwwwwfwffwffwwwwwwwwwww",
+  "wwwwwwwff~~~~~~~fffwwwwwwwffffffffwwwwwwwwww",
+  "wwwwwwfff~~~~~~~fffwwwwwwwwwwwfwffwwwwwwwwww",
+  "wwwwwwf~~~uuu~~~~fffwwwwwwwwwwwwfffwwwwwwwww",
+  "wwwwwwwff~~~~~~~ffffwwwwwwwwwwwwfffffwwwwwww",
+  "Yffffffff~~~~~~~fffffwwwwwwwwwwwfffffwwwwwww",
+  "wwwwwwwfff~~~~~fffffwwwwwwwwwwwfffffffwwwwww",
+  "wwwwwwwwffff~fffffffwwwwwwwwwwwwfffffwwwwwww",
+  "wwwwwwwwwwwffffffffwwwwwwwwwwwwwfffffwwwwwww",
+  "wwwwwwwwwwwwwwwwfwwwwwwwwwwwwwwwwwfwwwwwwwww",
+  "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+  "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww"
+ ]
+}

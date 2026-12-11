@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart' show rootBundle;
 
-enum CityTile { grass, road, plaza, tree, water, building, entrance, exit, station, floor, wall, furniture, counter, shelf, bed, exitNorth, exitSouth }
+enum CityTile { grass, road, plaza, tree, water, building, entrance, exit, station, floor, wall, furniture, counter, shelf, bed, exitNorth, exitSouth, bridge }
 
 /// Übersetzt ein Zeichen aus der Kartendatei in eine Kachelart.
 CityTile cityTileFromChar(String c) {
@@ -37,6 +37,8 @@ CityTile cityTileFromChar(String c) {
       return CityTile.shelf;
     case 'b':
       return CityTile.bed;
+    case 'u':
+      return CityTile.bridge;
     case 'X':
       return CityTile.exitNorth;
     case 'Y':
@@ -217,6 +219,7 @@ class CityMap {
       case CityTile.grass:
       case CityTile.road:
       case CityTile.plaza:
+      case CityTile.bridge:
       case CityTile.entrance:
       case CityTile.exit:
       case CityTile.exitNorth:
