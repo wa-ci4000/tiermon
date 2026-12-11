@@ -27,7 +27,7 @@
   "buildings": [],
   "npcs": [
     {
-      "id": "forscherin",
+      "id": "passant_4",
       "name": "Prof.ssa Giulia Ferrari",
       "role": "arena",
       "emoji": "🧑‍🔬",

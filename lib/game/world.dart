@@ -130,7 +130,7 @@ class World {
   static const List<(DoorKind, int, int, int, int)> serviceLayout = [
     (DoorKind.clinic, -9, -5, -8, -3),
     (DoorKind.post, 5, -5, 6, -3),
-    (DoorKind.station, -1, 5, 0, 5),
+    (DoorKind.station, -5, -5, -4, -3),
     (DoorKind.shop, 5, 5, 6, 5),
     (DoorKind.research, -1, -5, 0, -3),
   ];
@@ -605,14 +605,30 @@ class World {
       for (final (bx, by) in kandidaten) {
         if (naechstes >= 2 || naechstes >= list.length) break;
         if (!frei(bx, by, 4, 5)) continue;
+        final (name, datei) = list[naechstes];
+        naechstes++;
+        final lower = name.toLowerCase();
+        final bruecke = lower.contains('brücke') || lower.contains('bridge');
         for (var y = by; y < by + 4; y++) {
           for (var x = bx; x < bx + 4; x++) {
-            tiles[idx(x, y)] = Tile.landmark;
+            tiles[idx(x, y)] = bruecke ? Tile.bridge : Tile.landmark;
+          }
+        }
+        if (bruecke) {
+          // Ein Fluss läuft unter der Brücke durch. Begehbar ist nur die Brücke.
+          for (var y = by + 1; y <= by + 2; y++) {
+            for (var x = bx - 6; x < bx + 10; x++) {
+              if (x >= bx && x < bx + 4) continue;
+              if (x < 2 || y < 2 || x >= width - 2 || y >= height - 2) continue;
+              final ri = idx(x, y);
+              final t0 = tiles[ri];
+              if ((t0 == Tile.grass || t0 == Tile.tall || t0 == Tile.tree) && !routeCells.contains(ri)) {
+                tiles[ri] = Tile.water;
+              }
+            }
           }
         }
         tiles[idx(bx + 1, by + 4)] = Tile.sign;
-        final (name, datei) = list[naechstes];
-        naechstes++;
         final lm = Landmark(
           x: bx,
           y: by,

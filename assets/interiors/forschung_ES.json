@@ -27,7 +27,7 @@
   "buildings": [],
   "npcs": [
     {
-      "id": "forscherin",
+      "id": "passant_3",
       "name": "Dra. Carmen Ortega",
       "role": "arena",
       "emoji": "🧑‍🔬",

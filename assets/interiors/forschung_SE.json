@@ -27,7 +27,7 @@
   "buildings": [],
   "npcs": [
     {
-      "id": "forscherin",
+      "id": "passant_5",
       "name": "Prof. Dr. Astrid Lindqvist",
       "role": "arena",
       "emoji": "🧑‍🔬",

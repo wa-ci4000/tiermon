@@ -27,7 +27,7 @@
   "buildings": [],
   "npcs": [
     {
-      "id": "forscherin",
+      "id": "passant_5",
       "name": "Dr. Camille Rousseau",
       "role": "arena",
       "emoji": "🧑‍🔬",

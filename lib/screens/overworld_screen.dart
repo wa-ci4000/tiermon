@@ -369,11 +369,13 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
       return true;
     }
     if (outcome == BattleOutcome.lost) {
+      final verlust = player.coins * 3 ~/ 10;
+      player.coins -= verlust;
       for (final c in player.party) {
         c.heal();
       }
       await SaveStore.save(player);
-      _showSnack('$trainerName hat gewonnen. Deine Tiere wurden im Labor versorgt.');
+      _showSnack('$trainerName hat gewonnen. Du verlierst $verlust Münzen. Deine Tiere wurden versorgt.');
     }
     return false;
   }
@@ -560,6 +562,9 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
     if (outcome == BattleOutcome.lost) {
       Navigator.of(context).popUntil((r) => r.isFirst);
       final start = _world.startTown;
+      final verlust = player.coins * 3 ~/ 10;
+      player.coins -= verlust;
+      _showSnack('Alle deine Tiere sind kampfunfähig. Du verlierst $verlust Münzen.');
       setState(() {
         for (final c in [...player.party, ...player.box]) {
           c.heal();

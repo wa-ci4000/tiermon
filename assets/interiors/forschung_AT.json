@@ -27,7 +27,7 @@
   "buildings": [],
   "npcs": [
     {
-      "id": "forscherin",
+      "id": "passant_2",
       "name": "Dr. Mara Hofer",
       "role": "arena",
       "emoji": "🧑‍🔬",

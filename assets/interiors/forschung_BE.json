@@ -27,7 +27,7 @@
   "buildings": [],
   "npcs": [
     {
-      "id": "forscherin",
+      "id": "passant_3",
       "name": "Dr. Lotte Peeters",
       "role": "arena",
       "emoji": "🧑‍🔬",

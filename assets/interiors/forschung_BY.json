@@ -27,7 +27,7 @@
   "buildings": [],
   "npcs": [
     {
-      "id": "forscherin",
+      "id": "passant_5",
       "name": "Dr. Natalia Kovalenko",
       "role": "arena",
       "emoji": "🧑‍🔬",

@@ -297,8 +297,12 @@ class _BattleScreenState extends State<BattleScreen> with TickerProviderStateMix
   }
 
   /// Angriff des Spielers: erst die Attacke wählen, dann die Runde.
-  Future<void> _attackTurn(Attack move) async {
+  Future<void> _attackTurn(Attack move, {bool notfall = false}) async {
     if (_busy || _over) return;
+    if (!notfall) {
+      if (_active.ppOf(move) <= 0) return;
+      _active.usePp(move);
+    }
     setState(() => _moveMenu = false);
     final wildMove = _wildMove();
     final playerFirst = effectiveSpeed(_active) >= effectiveSpeed(_wild);
@@ -716,12 +720,24 @@ class _BattleScreenState extends State<BattleScreen> with TickerProviderStateMix
               children: [
                 for (final m in _myMoves)
                   FilledButton(
-                    onPressed: idle ? () => _attackTurn(m) : null,
-                    child: Text(
-                      '${m.name} · ${gattungLabels[m.gattung] ?? m.gattung}'
-                      '${m.isStatus ? '' : ' · ${m.power}'}',
-                      textAlign: TextAlign.center,
+                    onPressed: idle && _active.ppOf(m) > 0 ? () => _attackTurn(m) : null,
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          '${m.name} · ${gattungLabels[m.gattung] ?? m.gattung}',
+                          textAlign: TextAlign.center,
+                        ),
+                        Text('PP ${_active.ppOf(m)}/${m.maxPp}', style: const TextStyle(fontSize: 12)),
+                      ],
                     ),
+                  ),
+                if (_myMoves.every((m) => _active.ppOf(m) <= 0))
+                  FilledButton(
+                    onPressed: idle
+                        ? () => _attackTurn(widget.data.attacks['kratzen']!, notfall: true)
+                        : null,
+                    child: const Text('Notangriff'),
                   ),
                 OutlinedButton(
                   onPressed: idle ? () => setState(() => _moveMenu = false) : null,

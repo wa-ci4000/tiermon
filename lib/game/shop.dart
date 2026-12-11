@@ -26,13 +26,13 @@ class ShopItem {
 }
 
 const List<ShopItem> shopItems = [
-  ShopItem(id: 'netz5', name: 'Fangnetze (5er)', emoji: '🥅', price: 10,
+  ShopItem(id: 'netz5', name: 'Fangnetze (5er)', emoji: '🥅', price: 20,
       description: 'Normale Netze zum Fangen.'),
-  ShopItem(id: 'grossnetz3', name: 'Großnetze (3er)', emoji: '🥅', price: 30,
+  ShopItem(id: 'grossnetz3', name: 'Großnetze (3er)', emoji: '🥅', price: 60,
       description: 'Bessere Netze mit höherer Fangquote.'),
-  ShopItem(id: 'koeder3', name: 'Köder (3er)', emoji: '🪱', price: 15,
+  ShopItem(id: 'koeder3', name: 'Köder (3er)', emoji: '🪱', price: 30,
       description: 'Erhöht die Fangchance des nächsten Netzes um ein Drittel.'),
-  ShopItem(id: 'abwehr', name: 'Abwehrspray', emoji: '🧴', price: 25,
+  ShopItem(id: 'abwehr', name: 'Abwehrspray', emoji: '🧴', price: 50,
       description: 'Verhindert 100 Schritte lang wilde Begegnungen im hohen Gras.'),
 ];
 

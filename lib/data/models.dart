@@ -61,6 +61,9 @@ class Attack {
   final String anim;
   final String beschreibung;
 
+  /// Anzahl der Einsätze vor der nächsten Heilung. Starke Attacken haben weniger.
+  int get maxPp => power == 0 ? 20 : power <= 40 ? 25 : power <= 70 ? 15 : 10;
+
   const Attack({
     required this.id,
     required this.name,
@@ -192,6 +195,11 @@ class Creature {
 
   String get displayName => nickname ?? species.name;
 
+  /// Verbleibende Einsätze je Attacke-ID. Fehlt ein Eintrag, ist die Attacke voll.
+  final Map<String, int> pp = {};
+  int ppOf(Attack a) => pp[a.id] ?? a.maxPp;
+  void usePp(Attack a) => pp[a.id] = ppOf(a) - 1;
+
   Creature({required this.species, required this.level, this.xp = 0}) {
     currentHp = maxHp;
   }
@@ -238,7 +246,10 @@ class Creature {
     spdStage = 0;
   }
 
-  void heal() => currentHp = maxHp;
+  void heal() {
+    currentHp = maxHp;
+    pp.clear();
+  }
 
   Map<String, dynamic> toJson() => {
         'id': species.id,

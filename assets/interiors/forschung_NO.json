@@ -27,7 +27,7 @@
   "buildings": [],
   "npcs": [
     {
-      "id": "forscherin",
+      "id": "passant_8",
       "name": "Dr. Ingrid Haugen",
       "role": "arena",
       "emoji": "🧑‍🔬",

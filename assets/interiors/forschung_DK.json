@@ -27,7 +27,7 @@
   "buildings": [],
   "npcs": [
     {
-      "id": "forscherin",
+      "id": "passant_1",
       "name": "Prof. Dr. Ida Nielsen",
       "role": "arena",
       "emoji": "🧑‍🔬",

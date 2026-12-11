@@ -27,7 +27,7 @@
   "buildings": [],
   "npcs": [
     {
-      "id": "forscherin",
+      "id": "passant_7",
       "name": "Dr. Femke de Vries",
       "role": "arena",
       "emoji": "🧑‍🔬",

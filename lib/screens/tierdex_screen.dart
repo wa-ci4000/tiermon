@@ -60,7 +60,7 @@ class TierdexScreen extends StatelessWidget {
                   subtitle: Text(_statusText(status)),
                   trailing: Icon(_statusIcon(status), color: _statusColor(status)),
                   onTap: status == DexStatus.unknown
-                      ? null
+                      ? () => _hint(context, a, data)
                       : () => Navigator.push(
                             context,
                             MaterialPageRoute(builder: (_) => TierdexDetail(data: data, player: player, animal: a)),
@@ -170,4 +170,22 @@ class TierdexDetail extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Für ein noch nicht begegnetes Tier: nur der Hinweis, wo es zu finden ist.
+void _hint(BuildContext context, Animal a, GameData data) {
+  final orte = [for (final c in data.countries) if (a.countries.contains(c.code)) c.name];
+  final text = a.lebensraum == 'hoehle'
+      ? 'Dieses Tier lebt nur in Höhlen. Suche nach Höhleneingängen.'
+      : orte.isEmpty
+          ? 'Der Fundort ist noch unbekannt.'
+          : 'Zu finden in: ${orte.join(', ')}';
+  showDialog<void>(
+    context: context,
+    builder: (ctx) => AlertDialog(
+      title: const Text('Noch nicht begegnet'),
+      content: Text(text),
+      actions: [TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Schließen'))],
+    ),
+  );
 }

@@ -63,7 +63,7 @@ class PlayerState {
         y: world.startTown.entryY,
         party: [],
         box: [],
-        coins: 100,
+        coins: 40,
         nets: 10,
         greatNets: 2,
         caught: {},
@@ -125,6 +125,7 @@ Map<String, dynamic> _creatureToJson(Creature c) => {
       'hp': c.currentHp,
       'nickname': c.nickname,
       'renamed': c.renamed,
+      'pp': c.pp,
     };
 
 Creature? _creatureFromJson(Map<String, dynamic> json, GameData data) {
@@ -134,6 +135,7 @@ Creature? _creatureFromJson(Map<String, dynamic> json, GameData data) {
   creature.currentHp = (json['hp'] as int).clamp(0, creature.maxHp).toInt();
   creature.nickname = json['nickname'] as String?;
   creature.renamed = json['renamed'] as bool? ?? false;
+  creature.pp.addAll(Map<String, int>.from(json['pp'] as Map? ?? const {}));
   return creature;
 }
 

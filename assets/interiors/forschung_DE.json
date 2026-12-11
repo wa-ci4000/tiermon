@@ -27,7 +27,7 @@
   "buildings": [],
   "npcs": [
     {
-      "id": "forscherin",
+      "id": "passant_8",
       "name": "Prof. Dr. Ines Vogel",
       "role": "arena",
       "emoji": "🧑‍🔬",

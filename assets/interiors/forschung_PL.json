@@ -27,7 +27,7 @@
   "buildings": [],
   "npcs": [
     {
-      "id": "forscherin",
+      "id": "passant_1",
       "name": "Dr. Agnieszka Nowak",
       "role": "arena",
       "emoji": "🧑‍🔬",

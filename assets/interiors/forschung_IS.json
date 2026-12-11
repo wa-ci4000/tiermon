@@ -27,7 +27,7 @@
   "buildings": [],
   "npcs": [
     {
-      "id": "forscherin",
+      "id": "passant_3",
       "name": "Dr. Sigrún Jónsdóttir",
       "role": "arena",
       "emoji": "🧑‍🔬",

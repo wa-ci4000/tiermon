@@ -27,7 +27,7 @@
   "buildings": [],
   "npcs": [
     {
-      "id": "forscherin",
+      "id": "passant_4",
       "name": "Dr. Jelena Petrović",
       "role": "arena",
       "emoji": "🧑‍🔬",

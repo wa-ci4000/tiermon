@@ -100,7 +100,8 @@ class TileAssets {
 
   /// Zeichnet ein Feld (col, row) eines Figurenbogens mit 32er-Raster.
   void drawSheetFrame(Canvas canvas, String sheet, int col, int row, Rect dst, Paint paint) {
-    final img = sheets[sheet]!;
+    final img = sheets[sheet];
+    if (img == null) return;
     final src = Rect.fromLTWH(col * 32.0, row * 32.0, 32, 32);
     canvas.drawImageRect(img, src, dst, paint);
   }

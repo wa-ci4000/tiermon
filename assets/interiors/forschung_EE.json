@@ -27,7 +27,7 @@
   "buildings": [],
   "npcs": [
     {
-      "id": "forscherin",
+      "id": "passant_2",
       "name": "Dr. Kadri Tamm",
       "role": "arena",
       "emoji": "🧑‍🔬",
