@@ -201,7 +201,7 @@ class Creature {
   int get defense => species.stats.def * level ~/ 50 + 5;
   int get speed => species.stats.spd * level ~/ 50 + 5;
   bool get fainted => currentHp <= 0;
-  int get xpForNextLevel => level * level * level;
+  int get xpForNextLevel => xpForLevel(level);
 
   /// Stärke des Talents: 0.1 pro Stufe, z. B. Angriff +20 % bei Stufe 2.
   double get talentBonus => 1 + 0.1 * species.talentStufe;
@@ -247,3 +247,9 @@ class Creature {
         'hp': currentHp,
       };
 }
+
+/// Erfahrung bis zum nächsten Level. Am Anfang schnell, damit man nach ein bis zwei Kämpfen aufsteigt.
+int xpForLevel(int level) => 10 + 2 * level * level;
+
+/// Erfahrung für einen besiegten Gegner.
+int xpGainFor(int wildLevel, int rarity) => max(1, wildLevel * rarity * 10);

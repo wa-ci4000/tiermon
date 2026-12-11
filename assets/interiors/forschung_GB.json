@@ -1,0 +1,39 @@
+{
+  "id": "forschung_GB",
+  "name": "Forschungsstation",
+  "country": "GB",
+  "width": 10,
+  "height": 8,
+  "spawn": {
+    "x": 4,
+    "y": 6
+  },
+  "legend": {
+    "f": "Boden",
+    "w": "Wand",
+    "k": "Möbel",
+    "E": "Ausgang"
+  },
+  "rows": [
+    "wwwwwwwwww",
+    "wfrrffrrfw",
+    "wfbffffbfw",
+    "wffffffffw",
+    "wffffffffw",
+    "wffffffffw",
+    "wffffffffw",
+    "wwwwEwwwww"
+  ],
+  "buildings": [],
+  "npcs": [
+    {
+      "id": "forscherin",
+      "name": "Prof. Dr. Eleanor Hale",
+      "role": "arena",
+      "emoji": "🧑‍🔬",
+      "x": 4,
+      "y": 2
+    }
+  ],
+  "tileset": "innenraum"
+}

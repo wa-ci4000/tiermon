@@ -7,6 +7,7 @@ import '../data/game_data.dart';
 import '../data/models.dart';
 import '../game/player_state.dart';
 import '../game/rules.dart';
+import '../game/settings.dart';
 import '../render/strip_painter.dart';
 import '../render/tile_assets.dart';
 import '../widgets/strip_frame.dart';
@@ -22,6 +23,9 @@ class BattleScreen extends StatefulWidget {
   final GameData data;
   final Creature wild;
   final Random rng;
+  /// Team der Forscherin. Ist es gesetzt, ist der Kampf ein Trainerkampf: kein Fangen, keine Flucht.
+  final List<Creature>? trainerTeam;
+  final String? trainerName;
 
   const BattleScreen({
     super.key,
@@ -29,6 +33,8 @@ class BattleScreen extends StatefulWidget {
     required this.data,
     required this.wild,
     required this.rng,
+    this.trainerTeam,
+    this.trainerName,
   });
 
   @override
@@ -73,7 +79,10 @@ class _BattleScreenState extends State<BattleScreen> with TickerProviderStateMix
     duration: const Duration(milliseconds: 440),
   );
 
-  Creature get _wild => widget.wild;
+  late Creature _enemy = widget.wild;
+  Creature get _wild => _enemy;
+  bool get _trainer => widget.trainerTeam != null;
+  late final List<Creature> _trainerQueue = [...?widget.trainerTeam?.skip(1)];
 
   // Dialogbox: Meldungen erscheinen nacheinander mit Schreibmaschinen-Effekt.
   final List<String> _queue = [];
@@ -96,7 +105,12 @@ class _BattleScreenState extends State<BattleScreen> with TickerProviderStateMix
     _wild.resetStages();
     widget.player.seen.add(_wild.species.id);
     Audio.instance.setScene('kampf');
-    _add('Ein wildes ${_wild.species.name} (Lv ${_wild.level}) erscheint!');
+    if (_trainer) {
+      _add('${widget.trainerName} fordert dich heraus!');
+      _add('${widget.trainerName} schickt ${_wild.species.name} (Lv ${_wild.level}) los!');
+    } else {
+      _add('Ein wildes ${_wild.species.name} (Lv ${_wild.level}) erscheint!');
+    }
   }
 
   @override
@@ -123,9 +137,11 @@ class _BattleScreenState extends State<BattleScreen> with TickerProviderStateMix
       if (!mounted) return;
       final line = _queue.removeAt(0);
       setState(() => _text = line);
-      _type.duration = Duration(milliseconds: (35 * line.length).clamp(400, 4000).toInt());
+      _type.duration = Duration(
+        milliseconds: (35 * line.length / GameSettings.textSpeed).round().clamp(200, 6000).toInt(),
+      );
       await _type.forward(from: 0);
-      await Future<void>.delayed(const Duration(milliseconds: 900));
+      await Future<void>.delayed(Duration(milliseconds: (900 / GameSettings.textSpeed).round()));
     }
     if (mounted) setState(() => _pumping = false);
   }
@@ -234,6 +250,17 @@ class _BattleScreenState extends State<BattleScreen> with TickerProviderStateMix
   /// Nach jeder Aktion prüfen, ob gewonnen, gewechselt oder verloren wurde.
   void _afterTurn() {
     if (_wild.fainted) {
+      if (_trainer && _trainerQueue.isNotEmpty) {
+        final gain = xpGainFor(_wild.level, _wild.species.rarity);
+        final leveled = _active.gainXp(gain);
+        _add('${_wild.species.name} ist besiegt! ${_active.species.name} erhält $gain EP.');
+        if (leveled) _add('${_active.species.name} steigt auf Level ${_active.level}!');
+        _enemy = _trainerQueue.removeAt(0);
+        _enemy.resetStages();
+        widget.player.seen.add(_enemy.species.id);
+        _add('${widget.trainerName} schickt ${_enemy.species.name} (Lv ${_enemy.level}) los!');
+        return;
+      }
       _win();
       return;
     }
@@ -254,7 +281,7 @@ class _BattleScreenState extends State<BattleScreen> with TickerProviderStateMix
 
   void _win() {
     _outcome = BattleOutcome.won;
-    final xpGain = max(1, _wild.level * _wild.species.rarity * 6);
+    final xpGain = xpGainFor(_wild.level, _wild.species.rarity);
     final coins = max(1, _wild.level * _wild.species.rarity);
     final leveled = _active.gainXp(xpGain);
     widget.player.coins += coins;
@@ -454,7 +481,7 @@ class _BattleScreenState extends State<BattleScreen> with TickerProviderStateMix
             _placed(ally, _sprite(_active, front: false)),
             _overlay(enemy, ally),
             Positioned(left: 8, top: 8, child: _infoCard(_wild)),
-            Positioned(right: 8, bottom: 8, child: _infoCard(_active)),
+            Positioned(right: 8, bottom: 8, child: _infoCard(_active, showXp: true)),
           ],
         );
       },
@@ -603,7 +630,7 @@ class _BattleScreenState extends State<BattleScreen> with TickerProviderStateMix
     );
   }
 
-  Widget _infoCard(Creature c) {
+  Widget _infoCard(Creature c, {bool showXp = false}) {
     return Container(
       width: 170,
       padding: const EdgeInsets.all(8),
@@ -623,6 +650,15 @@ class _BattleScreenState extends State<BattleScreen> with TickerProviderStateMix
           LinearProgressIndicator(value: c.currentHp / c.maxHp),
           const SizedBox(height: 2),
           Text('${c.currentHp} / ${c.maxHp} KP'),
+          if (showXp) ...[
+            const SizedBox(height: 4),
+            LinearProgressIndicator(
+              value: (c.xp / c.xpForNextLevel).clamp(0.0, 1.0).toDouble(),
+              color: const Color(0xFF1E88E5),
+            ),
+            const SizedBox(height: 2),
+            Text('EP ${c.xp} / ${c.xpForNextLevel}', style: const TextStyle(fontSize: 12)),
+          ],
         ],
       ),
     );
@@ -709,19 +745,19 @@ class _BattleScreenState extends State<BattleScreen> with TickerProviderStateMix
                   child: const Text('Attacke'),
                 ),
                 FilledButton.tonal(
-                  onPressed: idle && p.nets > 0 ? () => _throwNet(great: false) : null,
+                  onPressed: idle && !_trainer && p.nets > 0 ? () => _throwNet(great: false) : null,
                   child: Text('Netz (${p.nets})'),
                 ),
                 FilledButton.tonal(
-                  onPressed: idle && p.greatNets > 0 ? () => _throwNet(great: true) : null,
+                  onPressed: idle && !_trainer && p.greatNets > 0 ? () => _throwNet(great: true) : null,
                   child: Text('Großnetz (${p.greatNets})'),
                 ),
                 FilledButton.tonal(
-                  onPressed: idle && p.bait > 0 && !_baitActive ? _useBait : null,
+                  onPressed: idle && !_trainer && p.bait > 0 && !_baitActive ? _useBait : null,
                   child: Text('Köder (${p.bait})'),
                 ),
                 OutlinedButton(
-                  onPressed: idle ? _flee : null,
+                  onPressed: idle && !_trainer ? _flee : null,
                   child: const Text('Flucht'),
                 ),
               ],

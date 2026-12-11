@@ -167,6 +167,7 @@ class WorldPainter extends CustomPainter {
           DoorKind.post => 'postfiliale_top',
           DoorKind.station => 'bahnhof_top',
           DoorKind.shop => 'supermarkt_top',
+          DoorKind.research => 'forschungsstation_top',
         };
         _drawBuilding(canvas, assets.sprites[name]!, (town.cx + fx) * tileSize, (town.cy + fy) * tileSize);
       }

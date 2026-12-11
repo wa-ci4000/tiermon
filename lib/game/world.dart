@@ -5,7 +5,7 @@ import '../data/models.dart';
 /// Kachelarten der Overworld. Die Grafik kommt aus dem Atlas (lib/render/tile_assets.dart).
 enum Tile { sea, grass, tall, path, tree, water, rock, cave, building, door, plaza, forest, bridge, deko, landmark, sign }
 
-enum DoorKind { clinic, shop, station, post }
+enum DoorKind { clinic, shop, station, post, research }
 
 /// Eine Stadt entspricht einem Land.
 class Town {
@@ -132,6 +132,7 @@ class World {
     (DoorKind.post, 5, -5, 6, -3),
     (DoorKind.station, -1, 5, 0, 5),
     (DoorKind.shop, 5, 5, 6, 5),
+    (DoorKind.research, -1, -5, 0, -3),
   ];
 
   static bool isWalkable(Tile tile) =>

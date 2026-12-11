@@ -29,6 +29,8 @@ class CityScreen extends StatefulWidget {
   final bool startNorth;
   /// Wird in der Höhle mit einer gewissen Wahrscheinlichkeit pro Schritt aufgerufen.
   final Future<void> Function()? onWildEncounter;
+  /// Forscherin-Kampf. Liefert true, wenn der Spieler gewonnen hat.
+  final Future<bool> Function(String trainerName)? onArena;
 
   const CityScreen({
     super.key,
@@ -37,6 +39,7 @@ class CityScreen extends StatefulWidget {
     this.onStarter,
     this.startNorth = false,
     this.onWildEncounter,
+    this.onArena,
   });
 
   @override
@@ -263,7 +266,39 @@ class _CityScreenState extends State<CityScreen> with TickerProviderStateMixin {
         await _homeTalk(npc);
       case 'starter':
         await _starterTalk(npc);
+      case 'arena':
+        await _arenaTalk(npc);
     }
+  }
+
+  Future<void> _arenaTalk(CityNpc npc) async {
+    final cb = widget.onArena;
+    if (cb == null) return;
+    final kampf = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(npc.name),
+        content: const Text(
+          'Du willst ein Forschungsabzeichen? Dann zeig mir, was deine Tiere können. '
+          'Drei gegen drei, eins nach dem anderen.',
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Nicht jetzt')),
+          FilledButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('Kampf beginnen')),
+        ],
+      ),
+    );
+    if (kampf != true || !mounted) return;
+    final won = await cb(npc.name);
+    if (!mounted || !won) return;
+    await showDialog<void>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Forschungsabzeichen'),
+        content: Text('${npc.name} überreicht dir das Abzeichen. Es ist jetzt in deiner Sammlung.'),
+        actions: [FilledButton(onPressed: () => Navigator.pop(ctx), child: const Text('Danke'))],
+      ),
+    );
   }
 
   Future<void> _homeTalk(CityNpc npc) async {

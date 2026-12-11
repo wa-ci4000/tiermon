@@ -1,6 +1,8 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+
+import '../game/settings.dart';
 import 'package:flutter/services.dart' show rootBundle;
 
 /// Einleitung „Das Vermächtnis“: Seiten erscheinen Buchstabe für Buchstabe.
@@ -47,7 +49,7 @@ class _IntroScreenState extends State<IntroScreen> with TickerProviderStateMixin
 
   void _startPage() {
     if (_pages.isEmpty) return;
-    _typing.duration = Duration(milliseconds: 35 * _pages[_index].length);
+    _typing.duration = Duration(milliseconds: (35 * _pages[_index].length / GameSettings.textSpeed).round());
     _typing.forward(from: 0);
   }
 

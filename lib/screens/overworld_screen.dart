@@ -20,6 +20,8 @@ import 'character_screen.dart';
 import 'tierdex_screen.dart';
 import 'weltkarte_screen.dart';
 import 'city_screen.dart';
+import '../game/arena.dart';
+import 'settings_screen.dart';
 import 'menu_screens.dart';
 import 'world_painter.dart';
 
@@ -319,18 +321,87 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
     final id = switch (kind) {
       DoorKind.clinic => 'tierarzt_$code',
       DoorKind.post => 'post_$code',
+      DoorKind.research => 'forschung_$code',
       _ => 'supermarkt',
     };
     final interior = await CityMap.load(id, folder: 'interiors');
     if (!mounted) return;
     await Navigator.of(context).push(
-      MaterialPageRoute(builder: (_) => CityScreen(city: interior, player: player)),
+      MaterialPageRoute(
+        builder: (_) => CityScreen(
+          city: interior,
+          player: player,
+          onArena: kind == DoorKind.research ? (name) => _arena(name, code) : null,
+        ),
+      ),
     );
     if (!mounted) return;
     _busy = false;
     Audio.instance.setScene('karte');
     await SaveStore.save(player);
     setState(() {});
+  }
+
+  /// Forscherin-Kampf. Gewinnt man, erhält man das Forschungsabzeichen des Landes.
+  Future<bool> _arena(String trainerName, String code) async {
+    final player = _player;
+    final land = widget.data.countryByCode(code);
+    if (player == null || land == null) return false;
+    final team = arenaTeam(widget.data, land);
+    if (team.isEmpty) return false;
+    final outcome = await Navigator.of(context).push<BattleOutcome>(
+      MaterialPageRoute(
+        builder: (_) => BattleScreen(
+          player: player,
+          data: widget.data,
+          wild: team.first,
+          rng: Random(),
+          trainerTeam: team,
+          trainerName: trainerName,
+        ),
+      ),
+    );
+    if (!mounted) return false;
+    if (outcome == BattleOutcome.won) {
+      player.badges.add(code);
+      await SaveStore.save(player);
+      setState(() {});
+      return true;
+    }
+    if (outcome == BattleOutcome.lost) {
+      for (final c in player.party) {
+        c.heal();
+      }
+      await SaveStore.save(player);
+      _showSnack('$trainerName hat gewonnen. Deine Tiere wurden im Labor versorgt.');
+    }
+    return false;
+  }
+
+  void _showBadges(PlayerState p) {
+    showDialog<void>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text('Forschungsabzeichen ${p.badges.length}/32'),
+        content: SizedBox(
+          width: double.maxFinite,
+          child: ListView(
+            shrinkWrap: true,
+            children: [
+              for (final c in widget.data.countries)
+                ListTile(
+                  dense: true,
+                  leading: Icon(
+                    p.badges.contains(c.code) ? Icons.check_circle : Icons.radio_button_unchecked,
+                  ),
+                  title: Text(c.name),
+                ),
+            ],
+          ),
+        ),
+        actions: [TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Schließen'))],
+      ),
+    );
   }
 
   /// Engpass-Wächter: schickt Reisende mit zu niedrigem Level zurück.
@@ -543,6 +614,23 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
                   context,
                   MaterialPageRoute(builder: (_) => TierdexScreen(data: widget.data, player: player)),
                 );
+              },
+            ),
+            ListTile(
+              leading: const Icon(Icons.workspace_premium),
+              title: Text('Forschungsabzeichen (${player.badges.length}/32)'),
+              onTap: () {
+                Navigator.pop(ctx);
+                _showBadges(player);
+              },
+            ),
+            ListTile(
+              leading: const Icon(Icons.settings),
+              title: const Text('Einstellungen'),
+              onTap: () {
+                Navigator.pop(ctx);
+                Navigator.push(context, MaterialPageRoute(builder: (_) => const SettingsScreen()))
+                    .then((_) => setState(() {}));
               },
             ),
             ListTile(

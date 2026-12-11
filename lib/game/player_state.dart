@@ -28,6 +28,8 @@ class PlayerState {
   final Set<String> seen;
   /// Länder, deren Ort schon zu Fuß erreicht wurde (für die Schnellreise).
   final Set<String> besucht;
+  /// Gewonnene Forschungsabzeichen (Ländercodes).
+  final Set<String> badges;
   /// Schrittzähler für den Laufwechsel der Figur (wird nicht gespeichert).
   int stepFrame = 0;
 
@@ -48,8 +50,10 @@ class PlayerState {
     this.facingY = 1,
     Set<String>? seen,
     Set<String>? besucht,
+    Set<String>? badges,
   }) : seen = seen ?? <String>{},
-       besucht = besucht ?? <String>{};
+       besucht = besucht ?? <String>{},
+       badges = badges ?? <String>{};
 
   factory PlayerState.newGame(World world, {String name = 'Trainer', int avatar = 0}) =>
       PlayerState(
@@ -82,6 +86,7 @@ class PlayerState {
         'caught': caught.toList(),
         'seen': seen.toList(),
         'besucht': besucht.toList(),
+      'badges': badges.toList(),
       };
 
   factory PlayerState.fromJson(Map<String, dynamic> json, GameData data) {
@@ -104,6 +109,7 @@ class PlayerState {
       greatNets: json['greatNets'] as int,
       caught: Set<String>.from(json['caught'] as List<dynamic>),
       besucht: Set<String>.from(json['besucht'] as List<dynamic>? ?? const ['DE']),
+      badges: Set<String>.from(json['badges'] as List<dynamic>? ?? const []),
       seen: {
         ...Set<String>.from(json['seen'] as List<dynamic>? ?? const []),
         ...Set<String>.from(json['caught'] as List<dynamic>),
