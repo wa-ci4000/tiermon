@@ -32,7 +32,7 @@ class TileAssets {
   ];
 
   static const _stripNames = ['kampfbeginn', 'netzwurf', 'koeder', 'abwehrspray'];
-  static const _buildingSprites = ['tierarztpraxis', 'tierarztpraxis_top', 'supermarkt', 'supermarkt_top', 'baeckerei', 'postfiliale', 'postfiliale_top', 'bahnhof_top', 'wohnhaus'];
+  static const _buildingSprites = ['tierarztpraxis', 'tierarztpraxis_top', 'supermarkt', 'supermarkt_top', 'baeckerei', 'postfiliale', 'postfiliale_top', 'bahnhof_top', 'forschungsstation_top', 'wohnhaus'];
 
   static Future<void> load() async {
     if (_instance != null) return;
