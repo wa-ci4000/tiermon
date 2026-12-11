@@ -164,7 +164,7 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
     // Grenze: ein Land mit höherer Stufe betritt man erst mit passendem Level.
     final here = _world.regionAt(player.x, player.y);
     final there = _world.regionAt(nx, ny);
-    if (there.index != here.index) {
+    if (there.index != here.index && there.country.stufe > here.country.stufe) {
       final need = requiredLead(there.country.stufe);
       if (_teamLevel(player) < need) {
         if (_world.gates.containsKey(_world.indexOf(nx, ny))) {

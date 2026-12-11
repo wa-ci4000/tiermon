@@ -126,6 +126,14 @@ class World {
 
   DoorKind? doorAt(int x, int y) => doors[indexOf(x, y)];
 
+  /// Dienstleistungsgebäude relativ zum Ortszentrum: Art, linke obere Ecke des 3 × 3-Feldes, Türfeld.
+  static const List<(DoorKind, int, int, int, int)> serviceLayout = [
+    (DoorKind.clinic, -9, -5, -8, -3),
+    (DoorKind.post, 5, -5, 6, -3),
+    (DoorKind.station, -1, 5, 0, 5),
+    (DoorKind.shop, 5, 5, 6, 5),
+  ];
+
   static bool isWalkable(Tile tile) =>
       tile == Tile.grass ||
       tile == Tile.tall ||
@@ -256,29 +264,26 @@ class World {
       }
     }
 
-    // Stadtplätze mit vier Gebäuden: Post links außen, Tierarzt, Bahnhof in der Mitte, Supermarkt rechts.
+    // Stadtplätze: großer Platz, die Dienstleistungsgebäude stehen verteilt an den Ecken.
     final doors = <int, DoorKind>{};
     final caveLinkPartner = <int, int>{};
     final caveIsB = <int>{};
     for (final t in towns) {
-      for (var y = t.cy - 1; y <= t.cy + 2; y++) {
-        for (var x = t.cx - 8; x <= t.cx + 8; x++) {
+      for (var y = t.cy - 2; y <= t.cy + 4; y++) {
+        for (var x = t.cx - 9; x <= t.cx + 9; x++) {
           put(x, y, Tile.plaza);
         }
       }
-      for (var y = t.cy - 4; y <= t.cy - 2; y++) {
-        for (final x in [t.cx - 8, t.cx - 7, t.cx - 6, t.cx - 4, t.cx - 3, t.cx - 2, t.cx - 1, t.cx, t.cx + 1, t.cx + 2, t.cx + 3, t.cx + 4]) {
-          put(x, y, Tile.building);
+      for (final s in serviceLayout) {
+        final (kind, fx, fy, dx, dy) = s;
+        for (var y = t.cy + fy; y < t.cy + fy + 3; y++) {
+          for (var x = t.cx + fx; x < t.cx + fx + 3; x++) {
+            put(x, y, Tile.building);
+          }
         }
+        put(t.cx + dx, t.cy + dy, Tile.door);
+        doors[idx(t.cx + dx, t.cy + dy)] = kind;
       }
-      put(t.cx - 7, t.cy - 2, Tile.door);
-      put(t.cx - 3, t.cy - 2, Tile.door);
-      put(t.cx, t.cy - 2, Tile.door);
-      put(t.cx + 3, t.cy - 2, Tile.door);
-      doors[idx(t.cx - 7, t.cy - 2)] = DoorKind.post;
-      doors[idx(t.cx - 3, t.cy - 2)] = DoorKind.clinic;
-      doors[idx(t.cx, t.cy - 2)] = DoorKind.station;
-      doors[idx(t.cx + 3, t.cy - 2)] = DoorKind.shop;
     }
 
     // Routen: minimaler Spannbaum    // Routen: minimaler Spannbaum über alle Städte, dazu je zwei nahe Nachbarn.
@@ -507,15 +512,21 @@ class World {
           final my = by + 4 - t.cy;
           if (mx * mx + my * my > viertelRadius * viertelRadius) continue;
           final roll = rng.nextDouble();
-          if (roll < 0.6) {
-            for (final ax in [bx, bx + 4]) {
-              if (rng.nextDouble() < 0.25 || !frei(ax, by, 3, 3)) continue;
-              for (var y = by; y < by + 3; y++) {
+          if (roll < 0.75) {
+            for (final p in const [
+              [0, 0],
+              [4, 0],
+              [2, 4],
+            ]) {
+              final ax = bx + p[0];
+              final ay = by + p[1];
+              if (rng.nextDouble() < 0.2 || !frei(ax, ay, 3, 3)) continue;
+              for (var y = ay; y < ay + 3; y++) {
                 for (var x = ax; x < ax + 3; x++) {
                   tiles[idx(x, y)] = Tile.deko;
                 }
               }
-              dekoHaeuser.add((ax, by, rng.nextInt(8)));
+              dekoHaeuser.add((ax, ay, rng.nextInt(8)));
             }
           } else if (roll < 0.85) {
             for (var y = by; y < by + 8; y++) {
@@ -565,7 +576,34 @@ class World {
       }
     }
 
-    // Engpässe: Wo eine Route in ein Land mit höherer Stufe führt, steht ein Wächter.
+    // Ländergrenzen: überall Fels. Die einzigen Übergänge sind die Routen (Engpässe).
+    for (var y = 0; y < height; y++) {
+      for (var x = 0; x < width; x++) {
+        final i = idx(x, y);
+        if (routeCells.contains(i)) continue;
+        final t = tiles[i];
+        if (t != Tile.grass && t != Tile.tall && t != Tile.tree && t != Tile.forest) continue;
+        final r = regionOf[i];
+        var border = false;
+        for (final d in const [
+          [1, 0],
+          [-1, 0],
+          [0, 1],
+          [0, -1],
+        ]) {
+          final nx = x + d[0];
+          final ny = y + d[1];
+          if (nx < 0 || ny < 0 || nx >= width || ny >= height) continue;
+          if (regionOf[idx(nx, ny)] != r) {
+            border = true;
+            break;
+          }
+        }
+        if (border) tiles[i] = Tile.rock;
+      }
+    }
+
+    // Engpässe: Jeder Übergang über eine Route ist ein Engpass. Hat das Zielland eine höhere Stufe, steht dort ein Wächter.
     // Fels engt den Weg an dieser Stelle ein.
     final gates = <int, int>{};
     for (final i in routeCells) {
@@ -585,11 +623,11 @@ class World {
         if (ra == rb) continue;
         final sa = towns[ra].country.stufe;
         final sb = towns[rb].country.stufe;
-        if (sa == sb) continue;
         final gate = sa > sb ? i : j;
         final gx = gate % width;
         final gy = gate ~/ width;
-        gates[gate] = max(sa, sb);
+        // Wert 0: Übergang ohne Wächter, sonst die Mindeststufe des höheren Landes.
+        gates[gate] = sa == sb ? 0 : max(sa, sb);
         final horizontal = routeCells.contains(idx(gx - 1, gy)) || routeCells.contains(idx(gx + 1, gy));
         for (final off in const [-2, -1, 1, 2]) {
           final ex = horizontal ? gx : gx + off;

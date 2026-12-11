@@ -50,9 +50,9 @@ int rarityWeight(int rarity) {
     case 1:
       return 60;
     case 2:
-      return 30;
+      return 25;
     default:
-      return 10;
+      return 6;
   }
 }
 

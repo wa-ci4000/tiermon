@@ -14,7 +14,7 @@ import '../widgets/strip_frame.dart';
 enum BattleOutcome { won, caught, fled, lost }
 
 /// Anzeigegröße der Kampf-Sprites (64 × 64 Quelle, auf 128 skaliert).
-const double _spriteBox = 128;
+const double _spriteBox = 256;
 
 /// Rundenbasierter Kampf mit Attacken, Gattungen und Animation.
 class BattleScreen extends StatefulWidget {
@@ -37,7 +37,6 @@ class BattleScreen extends StatefulWidget {
 
 class _BattleScreenState extends State<BattleScreen> with TickerProviderStateMixin {
   late Creature _active;
-  final List<String> _log = [];
   BattleOutcome? _outcome;
   bool _baitActive = false;
   bool _busy = false;
@@ -76,6 +75,15 @@ class _BattleScreenState extends State<BattleScreen> with TickerProviderStateMix
 
   Creature get _wild => widget.wild;
 
+  // Dialogbox: Meldungen erscheinen nacheinander mit Schreibmaschinen-Effekt.
+  final List<String> _queue = [];
+  bool _pumping = false;
+  String _text = '';
+  late final AnimationController _type = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 600),
+  )..addListener(() => setState(() {}));
+
   bool get _over => _outcome != null;
 
   List<Attack> get _myMoves => _active.moves(widget.data.attacks);
@@ -88,7 +96,7 @@ class _BattleScreenState extends State<BattleScreen> with TickerProviderStateMix
     _wild.resetStages();
     widget.player.seen.add(_wild.species.id);
     Audio.instance.setScene('kampf');
-    _log.add('Ein wildes ${_wild.species.name} (Lv ${_wild.level}) erscheint!');
+    _add('Ein wildes ${_wild.species.name} (Lv ${_wild.level}) erscheint!');
   }
 
   @override
@@ -99,10 +107,35 @@ class _BattleScreenState extends State<BattleScreen> with TickerProviderStateMix
     _shake.dispose();
     _net.dispose();
     _bait.dispose();
+    _type.dispose();
     super.dispose();
   }
 
-  void _add(String line) => _log.add(line);
+  void _add(String line) {
+    _queue.add(line);
+    Future.microtask(_pump);
+  }
+
+  Future<void> _pump() async {
+    if (_pumping) return;
+    if (mounted) setState(() => _pumping = true);
+    while (_queue.isNotEmpty) {
+      if (!mounted) return;
+      final line = _queue.removeAt(0);
+      setState(() => _text = line);
+      _type.duration = Duration(milliseconds: (35 * line.length).clamp(400, 4000).toInt());
+      await _type.forward(from: 0);
+      await Future<void>.delayed(const Duration(milliseconds: 900));
+    }
+    if (mounted) setState(() => _pumping = false);
+  }
+
+  /// Wartet, bis alle Meldungen gelesen sind.
+  Future<void> _waitText() async {
+    while (mounted && (_pumping || _queue.isNotEmpty)) {
+      await Future<void>.delayed(const Duration(milliseconds: 80));
+    }
+  }
 
   /// Stufenänderung von Angriff, Verteidigung oder Tempo.
   String _applyStage(Creature target, String effect, int value) {
@@ -251,6 +284,7 @@ class _BattleScreenState extends State<BattleScreen> with TickerProviderStateMix
     }
     if (!mounted) return;
     setState(_afterTurn);
+    await _waitText();
   }
 
   void _useBait() {
@@ -314,6 +348,7 @@ class _BattleScreenState extends State<BattleScreen> with TickerProviderStateMix
       _busy = false;
       _afterTurn();
     });
+    await _waitText();
   }
 
   void _catchWild() {
@@ -374,6 +409,7 @@ class _BattleScreenState extends State<BattleScreen> with TickerProviderStateMix
     await _strike(byPlayer: false, move: _wildMove());
     if (!mounted) return;
     setState(_afterTurn);
+    await _waitText();
   }
 
   @override
@@ -383,8 +419,8 @@ class _BattleScreenState extends State<BattleScreen> with TickerProviderStateMix
       body: SafeArea(
         child: Column(
           children: [
-            Expanded(flex: 5, child: _arena()),
-            Expanded(flex: 3, child: _controls()),
+            Expanded(flex: 6, child: _arena()),
+            Expanded(flex: 4, child: _controls()),
           ],
         ),
       ),
@@ -396,8 +432,8 @@ class _BattleScreenState extends State<BattleScreen> with TickerProviderStateMix
       builder: (context, box) {
         final w = box.maxWidth;
         final h = box.maxHeight;
-        final enemy = Offset(w * 0.70, h * 0.36);
-        final ally = Offset(w * 0.30, h * 0.70);
+        final enemy = Offset(w * 0.70, h * 0.34);
+        final ally = Offset(w * 0.30, h * 0.64);
         return Stack(
           children: [
             Positioned.fill(
@@ -594,24 +630,36 @@ class _BattleScreenState extends State<BattleScreen> with TickerProviderStateMix
 
   Widget _controls() {
     final p = widget.player;
-    final idle = !_busy && !_over;
-    final lines = _log.length > 4 ? _log.sublist(_log.length - 4) : _log;
+    final idle = !_busy && !_over && !_pumping;
+    final count = (_text.length * _type.value).floor().clamp(0, _text.length).toInt();
+    final shown = _text.substring(0, count);
     return Padding(
-      padding: const EdgeInsets.all(12),
+      padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
       child: Column(
         children: [
           Expanded(
             child: Container(
               width: double.infinity,
-              padding: const EdgeInsets.all(10),
+              padding: const EdgeInsets.fromLTRB(18, 14, 18, 8),
               decoration: BoxDecoration(
-                color: Theme.of(context).colorScheme.surfaceContainerHighest,
-                borderRadius: BorderRadius.circular(12),
+                color: Colors.white,
+                border: Border.all(color: const Color(0xFF3C3C3C), width: 3),
+                borderRadius: BorderRadius.circular(14),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.end,
-                children: [for (final line in lines) Text(line)],
+                children: [
+                  Expanded(
+                    child: Text(shown, style: const TextStyle(fontSize: 21, height: 1.35)),
+                  ),
+                  Align(
+                    alignment: Alignment.centerRight,
+                    child: Icon(
+                      _pumping ? Icons.more_horiz : Icons.arrow_drop_down,
+                      color: const Color(0xFF3C3C3C),
+                    ),
+                  ),
+                ],
               ),
             ),
           ),
@@ -620,7 +668,7 @@ class _BattleScreenState extends State<BattleScreen> with TickerProviderStateMix
             SizedBox(
               width: double.infinity,
               child: FilledButton(
-                onPressed: () => Navigator.pop(context, _outcome),
+                onPressed: _pumping ? null : () => Navigator.pop(context, _outcome),
                 child: const Text('Weiter'),
               ),
             )
@@ -633,10 +681,14 @@ class _BattleScreenState extends State<BattleScreen> with TickerProviderStateMix
                 for (final m in _myMoves)
                   FilledButton(
                     onPressed: idle ? () => _attackTurn(m) : null,
-                    child: Text('${m.name}${m.isStatus ? '' : ' · ${m.power}'}'),
+                    child: Text(
+                      '${m.name} · ${gattungLabels[m.gattung] ?? m.gattung}'
+                      '${m.isStatus ? '' : ' · ${m.power}'}',
+                      textAlign: TextAlign.center,
+                    ),
                   ),
                 OutlinedButton(
-                  onPressed: () => setState(() => _moveMenu = false),
+                  onPressed: idle ? () => setState(() => _moveMenu = false) : null,
                   child: const Text('Zurück'),
                 ),
               ],
@@ -648,7 +700,12 @@ class _BattleScreenState extends State<BattleScreen> with TickerProviderStateMix
               alignment: WrapAlignment.center,
               children: [
                 FilledButton(
-                  onPressed: idle ? () => setState(() => _moveMenu = true) : null,
+                  onPressed: idle
+                      ? () {
+                          _add('Welche Attacke setzt ${_active.species.name} ein?');
+                          setState(() => _moveMenu = true);
+                        }
+                      : null,
                   child: const Text('Attacke'),
                 ),
                 FilledButton.tonal(

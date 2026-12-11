@@ -160,10 +160,16 @@ class WorldPainter extends CustomPainter {
   void _drawTowns(Canvas canvas, TileAssets assets, int x0, int x1, int y0, int y1) {
     for (final town in world.towns) {
       if (town.cx < x0 - 8 || town.cx > x1 + 8 || town.cy < y0 - 8 || town.cy > y1 + 8) continue;
-      _drawBuilding(canvas, assets.sprites['postfiliale_top']!, (town.cx - 8) * tileSize, (town.cy - 4) * tileSize);
-      _drawBuilding(canvas, assets.sprites['tierarztpraxis_top']!, (town.cx - 4) * tileSize, (town.cy - 4) * tileSize);
-      _drawBuilding(canvas, assets.sprites['bahnhof_top']!, (town.cx - 1) * tileSize, (town.cy - 4) * tileSize);
-      _drawBuilding(canvas, assets.sprites['supermarkt_top']!, (town.cx + 2) * tileSize, (town.cy - 4) * tileSize);
+      for (final sv in World.serviceLayout) {
+        final (kind, fx, fy, _, _) = sv;
+        final name = switch (kind) {
+          DoorKind.clinic => 'tierarztpraxis_top',
+          DoorKind.post => 'postfiliale_top',
+          DoorKind.station => 'bahnhof_top',
+          DoorKind.shop => 'supermarkt_top',
+        };
+        _drawBuilding(canvas, assets.sprites[name]!, (town.cx + fx) * tileSize, (town.cy + fy) * tileSize);
+      }
 
       final tp = TextPainter(
         text: TextSpan(
