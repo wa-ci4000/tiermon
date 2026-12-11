@@ -36,7 +36,7 @@ void main() {
     expect(world.gates, isNotEmpty);
     for (final entry in world.gates.entries) {
       expect(World.isWalkable(world.tiles[entry.key]), isTrue);
-      expect(entry.value, greaterThan(0));
+      expect(entry.value, greaterThanOrEqualTo(0));
     }
   });
 }

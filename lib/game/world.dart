@@ -432,6 +432,47 @@ class World {
       caveIsB.add(ib);
     }
 
+    // Weg um Hindernisse herum (Breitensuche): verbindet zwei Punkte, auch wenn gerade Wege blockiert sind.
+    void carvePath(int sx, int sy, int tx, int ty) {
+      final start = idx(sx, sy);
+      final goal = idx(tx, ty);
+      final prev = <int, int>{start: -1};
+      final queue = <int>[start];
+      var head = 0;
+      var found = false;
+      while (head < queue.length) {
+        final cur = queue[head++];
+        if (cur == goal) {
+          found = true;
+          break;
+        }
+        final x = cur % width;
+        final y = cur ~/ width;
+        for (final d in const [
+          [1, 0],
+          [-1, 0],
+          [0, 1],
+          [0, -1],
+        ]) {
+          final nx = x + d[0];
+          final ny = y + d[1];
+          if (nx < 0 || ny < 0 || nx >= width || ny >= height) continue;
+          final ni = idx(nx, ny);
+          if (prev.containsKey(ni)) continue;
+          final t = tiles[ni];
+          if (t == Tile.building || t == Tile.door || t == Tile.cave || t == Tile.sea) continue;
+          prev[ni] = cur;
+          queue.add(ni);
+        }
+      }
+      if (!found) return;
+      var c = goal;
+      while (c != start) {
+        carve(c % width, c ~/ width);
+        c = prev[c]!;
+      }
+    }
+
     // Sicherheitsnetz: Jeder Ort muss vom Startort aus erreichbar sein. Höhlen zählen als Verbindung.
     Set<int> reachableFrom(int sx, int sy) {
       final seen = <int>{idx(sx, sy)};
@@ -484,7 +525,7 @@ class World {
       }
       final target = near;
       if (target == null) break;
-      carveLine(u.entryX, u.entryY, target.entryX, target.entryY);
+      carvePath(u.entryX, u.entryY, target.entryX, target.entryY);
     }
 
     // Stadtviertel: Wohnhäuser, Parks und Wahrzeichen rund um jede Hauptstadt. Routen bleiben frei.
