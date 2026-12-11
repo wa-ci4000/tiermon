@@ -286,7 +286,7 @@ class World {
       }
     }
 
-    // Routen: minimaler Spannbaum    // Routen: minimaler Spannbaum über alle Städte, dazu je zwei nahe Nachbarn.
+    // Routen: minimaler Spannbaum über alle Städte, dazu je zwei nahe Nachbarn.
     final edges = <_Edge>[];
     for (var i = 0; i < n; i++) {
       for (var j = i + 1; j < n; j++) {
@@ -502,6 +502,8 @@ class World {
       return seen;
     }
 
+    // Sicherheitsnetz als Funktion: wird nach Routen und Höhlen sowie am Ende aufgerufen.
+    void sichereVerbindung() {
     final anchor = towns[startIdx < 0 ? 0 : startIdx];
     for (var attempt = 0; attempt < n; attempt++) {
       final seen = reachableFrom(anchor.entryX, anchor.entryY);
@@ -530,6 +532,10 @@ class World {
       if (target == null) break;
       carvePath(u.entryX, u.entryY, target.entryX, target.entryY);
     }
+
+    }
+
+    sichereVerbindung();
 
     // Stadtviertel: Wohnhäuser, Parks und Wahrzeichen rund um jede Hauptstadt. Routen bleiben frei.
     bool frei(int x0, int y0, int w, int h) {
@@ -725,6 +731,8 @@ class World {
         }
       }
     }
+
+    sichereVerbindung();
 
     final routeList = <(int, int, bool)>[
       for (final e in chosen) (e.a, e.b, false),
