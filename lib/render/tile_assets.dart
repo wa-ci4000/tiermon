@@ -15,11 +15,20 @@ class TileAssets {
   final Map<String, ui.Image> sheets;
   final Map<String, ui.Image> strips;
   final Map<String, ui.Image> sprites;
+  final Map<String, ui.Image> wahrzeichen;
 
-  TileAssets._(this.atlases, this.tiles, this.sheets, this.strips, this.sprites);
+  TileAssets._(this.atlases, this.tiles, this.sheets, this.strips, this.sprites, this.wahrzeichen);
 
   static const _sheetNames = [
     'figur1', 'figur2', 'figur3', 'figur4', 'dr_lena', 'greta', 'mila', 'oma_ilse', 'kurier',
+    'passant_1', 'passant_2', 'passant_3', 'passant_4', 'passant_5', 'passant_6', 'passant_7', 'passant_8',
+  ];
+
+  /// Wohnhaus-Varianten für die Stadtviertel.
+  static const _hausDateien = [
+    'wohnhaus_satteldach_rot.png', 'wohnhaus_satteldach_gruen.png', 'wohnhaus_satteldach_grau.png',
+    'wohnhaus_walmdach_braun.png', 'wohnhaus_flachdach_gruen.png', 'wohnhaus_eck_rot.png',
+    'wohnhaus_eck_braun.png', 'wohnhaus_flachdach_braun.png',
   ];
 
   static const _stripNames = ['kampfbeginn', 'netzwurf', 'koeder', 'abwehrspray'];
@@ -57,7 +66,18 @@ class TileAssets {
     for (final s in _buildingSprites) {
       sprites[s] = await _decode('assets/sprites/buildings/$s.png');
     }
-    _instance = TileAssets._(atlases, tiles, sheets, strips, sprites);
+    for (var v = 0; v < _hausDateien.length; v++) {
+      sprites['haus_$v'] = await _decode('assets/sprites/buildings/${_hausDateien[v]}');
+    }
+    final wz = jsonDecode(await rootBundle.loadString('assets/data/wahrzeichen.json')) as Map<String, dynamic>;
+    final wahrzeichen = <String, ui.Image>{};
+    for (final land in wz.values) {
+      for (final w in land as List<dynamic>) {
+        final datei = (w as Map<String, dynamic>)['datei'] as String;
+        wahrzeichen[datei] = await _decode('assets/sprites/$datei');
+      }
+    }
+    _instance = TileAssets._(atlases, tiles, sheets, strips, sprites, wahrzeichen);
   }
 
   static Future<ui.Image> _decode(String asset) async {

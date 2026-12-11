@@ -3,7 +3,7 @@ import 'dart:math';
 import '../data/models.dart';
 
 /// Kachelarten der Overworld. Die Grafik kommt aus dem Atlas (lib/render/tile_assets.dart).
-enum Tile { sea, grass, tall, path, tree, water, rock, cave, building, door, plaza, forest, bridge }
+enum Tile { sea, grass, tall, path, tree, water, rock, cave, building, door, plaza, forest, bridge, deko, landmark, sign }
 
 enum DoorKind { clinic, shop, station, post }
 
@@ -19,6 +19,27 @@ class Town {
   /// Ankunftspunkt auf dem Stadtplatz, an dem die Routen beginnen.
   int get entryX => cx;
   int get entryY => cy + 1;
+}
+
+/// Ein Wahrzeichen im Stadtviertel. Der Infoschild-Tile liegt direkt davor.
+class Landmark {
+  final int x;
+  final int y;
+  final int signX;
+  final int signY;
+  final String name;
+  final String datei;
+  final String land;
+
+  const Landmark({
+    required this.x,
+    required this.y,
+    required this.signX,
+    required this.signY,
+    required this.name,
+    required this.datei,
+    required this.land,
+  });
 }
 
 class _Edge {
@@ -71,6 +92,11 @@ class World {
   final Set<int> caveIsB;
   /// Verbindungen zwischen Orten: (Index A, Index B, ist eine Höhlenverbindung).
   final List<(int, int, bool)> routes;
+  /// Wahrzeichen, Wohnhaus-Dekos (x, y, Variante) und Engpässe (Index → Stufe des gesperrten Landes).
+  final List<Landmark> landmarks;
+  final List<(int, int, int)> dekoHaeuser;
+  final Map<int, int> gates;
+  final Map<int, Landmark> signs;
 
   World._({
     required this.width,
@@ -83,6 +109,10 @@ class World {
     required this.caveLinkPartner,
     required this.caveIsB,
     required this.routes,
+    this.landmarks = const [],
+    this.dekoHaeuser = const [],
+    this.gates = const {},
+    this.signs = const {},
   });
 
   int indexOf(int x, int y) => y * width + x;
@@ -102,9 +132,14 @@ class World {
       tile == Tile.path ||
       tile == Tile.plaza ||
       tile == Tile.cave ||
-      tile == Tile.bridge;
+      tile == Tile.bridge ||
+      tile == Tile.sign;
 
-  factory World.generate(List<Country> countries, {int seed = 7}) {
+  factory World.generate(
+    List<Country> countries, {
+    int seed = 7,
+    Map<String, List<(String, String)>> wahrzeichen = const {},
+  }) {
     final rng = Random(seed);
     final width = margin * 2 + (70 * scale).round();
     final height = margin * 2 + (38 * scale).round();
@@ -308,12 +343,15 @@ class World {
     chosen.removeWhere((e) => caveEdges.contains(e));
 
     // Eine Route darf Gebäude und Plätze nicht zerstören. Höhlen bleiben erhalten.
+    final routeCells = <int>{};
     void carve(int x, int y) {
       if (x < 0 || y < 0 || x >= width || y >= height) return;
       final t = tiles[idx(x, y)];
       if (t == Tile.building || t == Tile.door || t == Tile.plaza || t == Tile.cave) return;
+      final ri = idx(x, y);
       // Über Meer und Seen führt eine Brücke, über Wald, Fels und Wiese ein Weg.
-      tiles[idx(x, y)] = (t == Tile.sea || t == Tile.water) ? Tile.bridge : Tile.path;
+      tiles[ri] = (t == Tile.sea || t == Tile.water) ? Tile.bridge : Tile.path;
+      routeCells.add(ri);
     }
 
     void carveLine(int x0, int y0, int x1, int y1) {
@@ -444,6 +482,127 @@ class World {
       carveLine(u.entryX, u.entryY, target.entryX, target.entryY);
     }
 
+    // Stadtviertel: Wohnhäuser, Parks und Wahrzeichen rund um jede Hauptstadt. Routen bleiben frei.
+    bool frei(int x0, int y0, int w, int h) {
+      for (var y = y0; y < y0 + h; y++) {
+        for (var x = x0; x < x0 + w; x++) {
+          if (x < 2 || y < 2 || x >= width - 2 || y >= height - 2) return false;
+          final i = idx(x, y);
+          final t = tiles[i];
+          if (t != Tile.grass && t != Tile.tall && t != Tile.tree) return false;
+          if (routeCells.contains(i)) return false;
+        }
+      }
+      return true;
+    }
+
+    final dekoHaeuser = <(int, int, int)>[];
+    final landmarks = <Landmark>[];
+    final signs = <int, Landmark>{};
+    const viertelRadius = 18;
+    for (final t in towns) {
+      for (var by = t.cy - viertelRadius; by <= t.cy + viertelRadius - 8; by += 9) {
+        for (var bx = t.cx - viertelRadius; bx <= t.cx + viertelRadius - 8; bx += 9) {
+          final mx = bx + 4 - t.cx;
+          final my = by + 4 - t.cy;
+          if (mx * mx + my * my > viertelRadius * viertelRadius) continue;
+          final roll = rng.nextDouble();
+          if (roll < 0.6) {
+            for (final ax in [bx, bx + 4]) {
+              if (rng.nextDouble() < 0.25 || !frei(ax, by, 3, 3)) continue;
+              for (var y = by; y < by + 3; y++) {
+                for (var x = ax; x < ax + 3; x++) {
+                  tiles[idx(x, y)] = Tile.deko;
+                }
+              }
+              dekoHaeuser.add((ax, by, rng.nextInt(8)));
+            }
+          } else if (roll < 0.85) {
+            for (var y = by; y < by + 8; y++) {
+              for (var x = bx; x < bx + 8; x++) {
+                if (frei(x, y, 1, 1) && rng.nextDouble() < 0.35) tiles[idx(x, y)] = Tile.tree;
+              }
+            }
+          }
+        }
+      }
+
+      final list = wahrzeichen[t.country.code] ?? const <(String, String)>[];
+      var naechstes = 0;
+      final kandidaten = <(int, int)>[];
+      for (var by = t.cy - 14; by <= t.cy + 8; by++) {
+        for (var bx = t.cx - 14; bx <= t.cx + 10; bx++) {
+          final mx = bx + 2 - t.cx;
+          final my = by + 2 - t.cy;
+          final d2 = mx * mx + my * my;
+          if (d2 < 36 || d2 > 196) continue;
+          kandidaten.add((bx, by));
+        }
+      }
+      kandidaten.shuffle(rng);
+      for (final (bx, by) in kandidaten) {
+        if (naechstes >= 2 || naechstes >= list.length) break;
+        if (!frei(bx, by, 4, 5)) continue;
+        for (var y = by; y < by + 4; y++) {
+          for (var x = bx; x < bx + 4; x++) {
+            tiles[idx(x, y)] = Tile.landmark;
+          }
+        }
+        tiles[idx(bx + 1, by + 4)] = Tile.sign;
+        final (name, datei) = list[naechstes];
+        naechstes++;
+        final lm = Landmark(
+          x: bx,
+          y: by,
+          signX: bx + 1,
+          signY: by + 4,
+          name: name,
+          datei: datei,
+          land: t.country.name,
+        );
+        landmarks.add(lm);
+        signs[idx(bx + 1, by + 4)] = lm;
+      }
+    }
+
+    // Engpässe: Wo eine Route in ein Land mit höherer Stufe führt, steht ein Wächter.
+    // Fels engt den Weg an dieser Stelle ein.
+    final gates = <int, int>{};
+    for (final i in routeCells) {
+      final x = i % width;
+      final y = i ~/ width;
+      for (final d in const [
+        [1, 0],
+        [0, 1],
+      ]) {
+        final nx = x + d[0];
+        final ny = y + d[1];
+        if (nx >= width || ny >= height) continue;
+        final j = idx(nx, ny);
+        if (!routeCells.contains(j)) continue;
+        final ra = regionOf[i];
+        final rb = regionOf[j];
+        if (ra == rb) continue;
+        final sa = towns[ra].country.stufe;
+        final sb = towns[rb].country.stufe;
+        if (sa == sb) continue;
+        final gate = sa > sb ? i : j;
+        final gx = gate % width;
+        final gy = gate ~/ width;
+        gates[gate] = max(sa, sb);
+        final horizontal = routeCells.contains(idx(gx - 1, gy)) || routeCells.contains(idx(gx + 1, gy));
+        for (final off in const [-2, -1, 1, 2]) {
+          final ex = horizontal ? gx : gx + off;
+          final ey = horizontal ? gy + off : gy;
+          if (ex < 0 || ey < 0 || ex >= width || ey >= height) continue;
+          final e = idx(ex, ey);
+          if (tiles[e] == Tile.grass || tiles[e] == Tile.tall || tiles[e] == Tile.tree) {
+            tiles[e] = Tile.rock;
+          }
+        }
+      }
+    }
+
     // Hohes Gras entlang der Routen
     for (var y = 1; y < height - 1; y++) {
       for (var x = 1; x < width - 1; x++) {
@@ -503,6 +662,10 @@ class World {
       caveLinkPartner: caveLinkPartner,
       caveIsB: caveIsB,
       routes: routeList,
+      landmarks: landmarks,
+      dekoHaeuser: dekoHaeuser,
+      gates: gates,
+      signs: signs,
     );
   }
 }

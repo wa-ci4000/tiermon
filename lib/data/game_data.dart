@@ -9,10 +9,17 @@ class GameData {
   final List<Country> countries;
   final List<Animal> animals;
   final Map<String, Attack> attacks;
+  /// Wahrzeichen je Land-Code: (Name, Bilddatei).
+  final Map<String, List<(String, String)>> wahrzeichen;
   final Map<String, Animal> _animalsById;
   final Map<String, Country> _countriesByCode;
 
-  GameData({required this.countries, required this.animals, required this.attacks})
+  GameData({
+    required this.countries,
+    required this.animals,
+    required this.attacks,
+    this.wahrzeichen = const {},
+  })
       : _animalsById = {for (final a in animals) a.id: a},
         _countriesByCode = {for (final c in countries) c.code: c};
 
@@ -26,7 +33,17 @@ class GameData {
     final attackList = (attacksJson['attacken'] as List<dynamic>)
         .map((e) => Attack.fromJson(e as Map<String, dynamic>))
         .toList();
+    final wzJson =
+        jsonDecode(await rootBundle.loadString('assets/data/wahrzeichen.json')) as Map<String, dynamic>;
+    final wahrzeichen = <String, List<(String, String)>>{
+      for (final e in wzJson.entries)
+        e.key: [
+          for (final w in e.value as List<dynamic>)
+            ((w as Map<String, dynamic>)['name'] as String, w['datei'] as String),
+        ],
+    };
     return GameData(
+      wahrzeichen: wahrzeichen,
       countries: countriesJson.map((e) => Country.fromJson(e as Map<String, dynamic>)).toList(),
       animals: animalsJson.map((e) => Animal.fromJson(e as Map<String, dynamic>)).toList(),
       attacks: {for (final a in attackList) a.id: a},

@@ -4,6 +4,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 
 import '../game/player_state.dart';
+import '../game/rules.dart';
 import '../game/world.dart';
 import '../render/autotile.dart';
 import '../render/tile_assets.dart';
@@ -20,6 +21,8 @@ class WorldPainter extends CustomPainter {
   /// Angelpunkt auf dem Wasser (Kacheln) und Wellenphase, nur beim Angeln gesetzt.
   final Offset? bobber;
   final double bobT;
+  /// Mindest-Level-Prüfung für die Engpässe: Wächter stehen, solange das Team zu niedrig ist.
+  final int teamLevel;
   final Paint _paint = Paint()..filterQuality = FilterQuality.none;
 
   WorldPainter({
@@ -29,6 +32,7 @@ class WorldPainter extends CustomPainter {
     this.bob = 0,
     this.bobber,
     this.bobT = 0,
+    this.teamLevel = 0,
   });
 
   @override
@@ -61,6 +65,7 @@ class WorldPainter extends CustomPainter {
       }
     }
     _drawTowns(canvas, assets, x0, x1, y0, y1);
+    _drawDistrict(canvas, assets, x0, x1, y0, y1);
     _drawPlayer(canvas, assets);
     _drawRod(canvas);
 
@@ -142,7 +147,12 @@ class WorldPainter extends CustomPainter {
         a.drawTile(canvas, 'hoehlenbogen', dst, _paint);
       case Tile.building:
       case Tile.door:
+      case Tile.deko:
+      case Tile.landmark:
         a.drawTile(canvas, grassName(h), dst, _paint);
+      case Tile.sign:
+        a.drawTile(canvas, 'weg_gerade_ow', dst, _paint);
+        a.drawTile(canvas, 'stadt/stadtschild', dst, _paint);
     }
   }
 
@@ -168,6 +178,48 @@ class WorldPainter extends CustomPainter {
         textDirection: TextDirection.ltr,
       )..layout();
       tp.paint(canvas, Offset((town.cx - 5) * tileSize, (town.cy - 6) * tileSize));
+    }
+  }
+
+  /// Wohnhäuser, Wahrzeichen und die Wächter an den Engpässen.
+  void _drawDistrict(Canvas canvas, TileAssets a, int x0, int x1, int y0, int y1) {
+    for (final h in world.dekoHaeuser) {
+      final (x, y, v) = h;
+      if (x > x1 || x + 3 < x0 || y > y1 || y + 3 < y0) continue;
+      final img = a.sprites['haus_$v'];
+      if (img == null) continue;
+      _drawBuilding(canvas, img, x * tileSize, y * tileSize);
+    }
+    for (final lm in world.landmarks) {
+      if (lm.x > x1 + 2 || lm.x + 4 < x0 || lm.y > y1 + 2 || lm.y + 4 < y0) continue;
+      final img = a.wahrzeichen[lm.datei];
+      if (img == null) continue;
+      final box = Rect.fromLTWH((lm.x - 1) * tileSize, (lm.y - 2) * tileSize, 6 * tileSize, 6 * tileSize);
+      final src = Rect.fromLTWH(0, 0, img.width.toDouble(), img.height.toDouble());
+      final scale = min(box.width / img.width, box.height / img.height).toDouble();
+      final w = img.width * scale;
+      final hgt = img.height * scale;
+      canvas.drawImageRect(
+        img,
+        src,
+        Rect.fromLTWH(box.center.dx - w / 2, box.bottom - hgt, w, hgt),
+        _paint,
+      );
+    }
+    for (final entry in world.gates.entries) {
+      final i = entry.key;
+      final x = i % world.width;
+      final y = i ~/ world.width;
+      if (x < x0 || x > x1 || y < y0 || y > y1) continue;
+      if (teamLevel >= requiredLead(entry.value)) continue;
+      a.drawSheetFrame(
+        canvas,
+        'passant_${(i % 8) + 1}',
+        0,
+        0,
+        Rect.fromLTWH(x * tileSize, y * tileSize, tileSize, tileSize),
+        _paint,
+      );
     }
   }
 

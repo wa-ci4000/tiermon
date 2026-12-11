@@ -68,7 +68,7 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
   @override
   void initState() {
     super.initState();
-    _world = World.generate(widget.data.countries);
+    _world = World.generate(widget.data.countries, wahrzeichen: widget.data.wahrzeichen);
     _init();
   }
 
@@ -167,7 +167,11 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
     if (there.index != here.index) {
       final need = requiredLead(there.country.stufe);
       if (_teamLevel(player) < need) {
-        _showSnack('Die Grenze ist noch gesperrt. Dein stärkstes Tier braucht mindestens Level $need.');
+        if (_world.gates.containsKey(_world.indexOf(nx, ny))) {
+          _gateTalk(there.country, need);
+        } else {
+          _showSnack('Die Grenze ist noch gesperrt. Dein stärkstes Tier braucht mindestens Level $need.');
+        }
         return false;
       }
     }
@@ -186,6 +190,11 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
     if (region.index != _lastRegion) {
       _lastRegion = region.index;
       _showSnack('Willkommen in ${region.country.name}!');
+    }
+
+    final sign = _world.signs[_world.indexOf(nx, ny)];
+    if (sign != null) {
+      _showSnack('${sign.name} · ${sign.land}');
     }
 
     if (tile == Tile.cave) {
@@ -322,6 +331,23 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
     Audio.instance.setScene('karte');
     await SaveStore.save(player);
     setState(() {});
+  }
+
+  /// Engpass-Wächter: schickt Reisende mit zu niedrigem Level zurück.
+  void _gateTalk(Country land, int need) {
+    showDialog<void>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text('Grenzwache: ${land.name}'),
+        content: Text(
+          'Halt! Hier kommst du nur mit einem Tier mindestens der Stufe $need weiter.\n\n'
+          'Kehr um, trainiere deine Tiere und komm wieder.',
+        ),
+        actions: [
+          FilledButton(onPressed: () => Navigator.pop(ctx), child: const Text('Verstanden')),
+        ],
+      ),
+    );
   }
 
   /// Höchstes Level im Team. Maßstab für die Grenzen.
@@ -582,6 +608,7 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
                     player: player,
                     playerPos: _walker.position(Offset(player.x + 0.5, player.y + 0.5)),
                     bob: _walker.bob,
+                    teamLevel: _teamLevel(player),
                     bobber: _bobber,
                     bobT: _fishCtrl.value,
                   ),
