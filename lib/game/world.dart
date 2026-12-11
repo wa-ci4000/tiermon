@@ -460,12 +460,15 @@ class World {
           final ni = idx(nx, ny);
           if (prev.containsKey(ni)) continue;
           final t = tiles[ni];
-          if (t == Tile.building || t == Tile.door || t == Tile.cave || t == Tile.sea) continue;
+          if (t == Tile.building || t == Tile.door || t == Tile.cave) continue;
           prev[ni] = cur;
           queue.add(ni);
         }
       }
-      if (!found) return;
+      if (!found) {
+        carveLine(sx, sy, tx, ty);
+        return;
+      }
       var c = goal;
       while (c != start) {
         carve(c % width, c ~/ width);
