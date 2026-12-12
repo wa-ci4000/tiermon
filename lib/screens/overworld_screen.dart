@@ -53,6 +53,8 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
   bool _busy = false;
   int _lastRegion = -1;
   String? _zoneLast;
+  /// Zeitpunkt des letzten Banners je Ziel, damit es am Rand nicht ständig neu erscheint.
+  final Map<String, DateTime> _bannerZuletzt = {};
   String _bannerTitle = '';
   String? _bannerSub;
   bool _bannerVisible = false;
@@ -149,6 +151,14 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
     });
   }
 
+  void _showBannerOnce(String key, String title, [String? sub]) {
+    final jetzt = DateTime.now();
+    final letzt = _bannerZuletzt[key];
+    if (letzt != null && jetzt.difference(letzt) < const Duration(seconds: 25)) return;
+    _bannerZuletzt[key] = jetzt;
+    _showBanner(title, sub);
+  }
+
   void _showSnack(String text) {
     if (!mounted) return;
     _toastTimer?.cancel();
@@ -224,13 +234,13 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
     player.besucht.add(region.country.code);
     if (region.index != _lastRegion) {
       _lastRegion = region.index;
-      _showBanner(region.country.name);
+      _showBannerOnce('land:${region.country.code}', region.country.name);
     }
 
     final zone = _world.zones[_world.indexOf(nx, ny)];
     if (zone?.name != _zoneLast) {
       _zoneLast = zone?.name;
-      if (zone != null) _showBanner(zone.name, 'Naturgebiet');
+      if (zone != null) _showBannerOnce('zone:${zone.name}', zone.name, 'Naturgebiet');
     }
 
     final sign = _world.signs[_world.indexOf(nx, ny)];
