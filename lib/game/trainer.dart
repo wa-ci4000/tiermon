@@ -48,6 +48,7 @@ List<Tierhalter> spawnTierhalter(World w) {
       if (!w.inBounds(nx, ny)) continue;
       if (w.tileAt(nx, ny) != Tile.path) continue;
       if (w.gates.containsKey(w.indexOf(nx, ny))) continue;
+      if (w.zones.containsKey(w.indexOf(nx, ny))) continue;
       final other = w.regionAt(nx, ny);
       if (other.index == gateRegion.index) continue;
       out.add(

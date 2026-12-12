@@ -21,6 +21,22 @@ class Town {
   int get entryY => cy + 1;
 }
 
+/// Ein abgegrenztes Naturgebiet auf einer Ländergrenze. Eigene Tiere aus beiden Ländern, ohne Stufensperre.
+class NaturGebiet {
+  final String name;
+  final String a;
+  final String b;
+  const NaturGebiet({required this.name, required this.a, required this.b});
+}
+
+String _naturName(String a, String b) {
+  final s = {a, b};
+  if (s.containsAll(['DE', 'FR'])) return 'Schwarzwald';
+  if (s.containsAll(['ES', 'FR'])) return 'Pyrenäen';
+  if (s.containsAll(['BE', 'NL'])) return 'Käferwald';
+  return 'Grenzwald';
+}
+
 /// Ein Wahrzeichen im Stadtviertel. Der Infoschild-Tile liegt direkt davor.
 class Landmark {
   final int x;
@@ -76,7 +92,7 @@ class _Noise {
 /// Gebirge mit Höhlen und Meere. Routen verbinden alle Städte.
 class World {
   /// Kacheln pro Grad. Größer heißt mehr Abstand zwischen den Ländern.
-  static const double scale = 4.0;
+  static const double scale = 5.0;
   static const int margin = 12;
   static const double minTownDistance = 30;
 
@@ -97,6 +113,8 @@ class World {
   final List<(int, int, int)> dekoHaeuser;
   final Map<int, int> gates;
   final Map<int, Landmark> signs;
+  /// Naturgebiete je Feld (Index → Gebiet).
+  final Map<int, NaturGebiet> zones;
 
   World._({
     required this.width,
@@ -113,6 +131,7 @@ class World {
     this.dekoHaeuser = const [],
     this.gates = const {},
     this.signs = const {},
+    this.zones = const {},
   });
 
   int indexOf(int x, int y) => y * width + x;
@@ -322,7 +341,7 @@ class World {
     for (var i = 0; i < n; i++) {
       final near = edges.where((e) => e.a == i || e.b == i).toList()
         ..sort((a, b) => a.length.compareTo(b.length));
-      for (final e in near.take(2)) {
+      for (final e in near.take(3)) {
         final key = e.a * 1000 + e.b;
         if (!chosenKeys.contains(key)) {
           chosenKeys.add(key);
@@ -728,11 +747,63 @@ class World {
       }
     }
 
+    // Naturgebiete: abgegrenzte Wald- und Berglandschaften genau auf einer Ländergrenze, an der eine Route
+    // hindurchführt. Die Route ist der Eingang, Fels umgibt das Gebiet. Es verbindet beide Länder.
+    final zones = <int, NaturGebiet>{};
+    final kreuzungen = <(int, int)>[];
+    for (final i in routeCells) {
+      final x = i % width;
+      final y = i ~/ width;
+      for (final d in const [
+        [1, 0],
+        [0, 1],
+      ]) {
+        final nx = x + d[0];
+        final ny = y + d[1];
+        if (nx >= width || ny >= height) continue;
+        final j = idx(nx, ny);
+        if (!routeCells.contains(j) || regionOf[i] == regionOf[j]) continue;
+        kreuzungen.add((i, j));
+      }
+    }
+    kreuzungen.shuffle(rng);
+    final gewaehlt = <int>[];
+    const naturRadius = 6;
+    for (final (i, j) in kreuzungen) {
+      if (gewaehlt.length >= 5) break;
+      final cx = i % width;
+      final cy = i ~/ width;
+      if (towns.any((t) => (t.entryX - cx).abs() + (t.entryY - cy).abs() < 14)) continue;
+      if (gewaehlt.any((g) => (g % width - cx).abs() + (g ~/ width - cy).abs() < 40)) continue;
+      gewaehlt.add(i);
+      final ta = towns[regionOf[i]];
+      final tb = towns[regionOf[j]];
+      final zone = NaturGebiet(name: _naturName(ta.country.code, tb.country.code), a: ta.country.code, b: tb.country.code);
+      for (var y = cy - naturRadius - 1; y <= cy + naturRadius + 1; y++) {
+        for (var x = cx - naturRadius - 1; x <= cx + naturRadius + 1; x++) {
+          if (x < 2 || y < 2 || x >= width - 2 || y >= height - 2) continue;
+          final d2 = (x - cx) * (x - cx) + (y - cy) * (y - cy);
+          if (d2 > (naturRadius + 1) * (naturRadius + 1)) continue;
+          final k = idx(x, y);
+          if (routeCells.contains(k)) continue;
+          final t0 = tiles[k];
+          final natuerlich = t0 == Tile.grass || t0 == Tile.tall || t0 == Tile.tree || t0 == Tile.forest;
+          if (d2 > naturRadius * naturRadius) {
+            // Außenring: geschlossene Felswand
+            if (natuerlich) tiles[k] = Tile.rock;
+            continue;
+          }
+          zones[k] = zone;
+          if (natuerlich) tiles[k] = rng.nextDouble() < 0.7 ? Tile.tall : Tile.tree;
+        }
+      }
+    }
+
     // Ländergrenzen: überall Fels. Die einzigen Übergänge sind die Routen (Engpässe).
     for (var y = 0; y < height; y++) {
       for (var x = 0; x < width; x++) {
         final i = idx(x, y);
-        if (routeCells.contains(i)) continue;
+        if (routeCells.contains(i) || zones.containsKey(i)) continue;
         final t = tiles[i];
         if (t != Tile.grass && t != Tile.tall && t != Tile.tree && t != Tile.forest) continue;
         final r = regionOf[i];
@@ -779,7 +850,8 @@ class World {
         final gx = gate % width;
         final gy = gate ~/ width;
         // Wert 0: Übergang ohne Wächter, sonst die Mindeststufe des höheren Landes.
-        gates[gate] = sa == sb ? 0 : max(sa, sb);
+        gates[gate] = (sa == sb || zones.containsKey(gate)) ? 0 : max(sa, sb);
+        if (zones.containsKey(gate)) continue;
         final horizontal = routeCells.contains(idx(gx - 1, gy)) || routeCells.contains(idx(gx + 1, gy));
         for (final off in const [-2, -1, 1, 2]) {
           final ex = horizontal ? gx : gx + off;
@@ -881,6 +953,7 @@ class World {
       dekoHaeuser: dekoHaeuser,
       gates: gates,
       signs: signs,
+      zones: zones,
     );
   }
 }

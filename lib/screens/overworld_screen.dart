@@ -175,7 +175,8 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
     // Grenze: ein Land mit höherer Stufe betritt man erst mit passendem Level.
     final here = _world.regionAt(player.x, player.y);
     final there = _world.regionAt(nx, ny);
-    if (there.index != here.index && there.country.stufe > here.country.stufe) {
+    final inNaturgebiet = _world.zones.containsKey(_world.indexOf(nx, ny));
+    if (there.index != here.index && there.country.stufe > here.country.stufe && !inNaturgebiet) {
       final need = requiredLead(there.country.stufe);
       if (_teamLevel(player) < need) {
         if (_world.gates.containsKey(_world.indexOf(nx, ny))) {
@@ -682,7 +683,10 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
     final player = _player;
     if (player == null) return;
 
-    final pool = widget.data.nativeAnimals(countryCode).where((a) {
+    // In einem Naturgebiet leben die Tiere beider Länder.
+    final zone = _world.zones[_world.indexOf(player.x, player.y)];
+    final codes = zone == null ? [countryCode] : [zone.a, zone.b];
+    final pool = [for (final c in codes) ...widget.data.nativeAnimals(c)].toSet().where((a) {
       return fishing ? a.type == AnimalType.wasser : a.type != AnimalType.wasser;
     }).toList();
 
