@@ -52,6 +52,11 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
   PlayerState? _player;
   bool _busy = false;
   int _lastRegion = -1;
+  String? _zoneLast;
+  String _bannerTitle = '';
+  String? _bannerSub;
+  bool _bannerVisible = false;
+  Timer? _bannerTimer;
   late final AnimationController _fishCtrl = AnimationController(vsync: this, duration: const Duration(milliseconds: 1400));
   Offset? _bobber;
   late final SmoothWalker _walker = SmoothWalker(this);
@@ -65,6 +70,7 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
     _fishCtrl.dispose();
     _walker.dispose();
     _toastTimer?.cancel();
+    _bannerTimer?.cancel();
     super.dispose();
   }
 
@@ -130,6 +136,19 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
     SaveStore.save(player);
   }
 
+  /// Kurzes Banner oben: Ländername beim Betreten, Name des Naturgebiets.
+  void _showBanner(String title, [String? sub]) {
+    _bannerTimer?.cancel();
+    setState(() {
+      _bannerTitle = title;
+      _bannerSub = sub;
+      _bannerVisible = true;
+    });
+    _bannerTimer = Timer(const Duration(milliseconds: 2400), () {
+      if (mounted) setState(() => _bannerVisible = false);
+    });
+  }
+
   void _showSnack(String text) {
     if (!mounted) return;
     _toastTimer?.cancel();
@@ -168,7 +187,11 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
     // Ein Tierhalter, der noch nicht besiegt ist, versperrt den Weg und fordert zum Kampf.
     final sperre = _tierhalterAt(nx, ny);
     if (sperre != null && !_besiegt(sperre)) {
-      _tierhalterAngriff(sperre);
+      if (vonVorne(sperre, player.x, player.y)) {
+        _tierhalterAngriff(sperre);
+      } else {
+        _showSnack('${sperre.name} blockiert den Weg. Tritt von vorne an ihn heran.');
+      }
       return false;
     }
 
@@ -201,7 +224,13 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
     player.besucht.add(region.country.code);
     if (region.index != _lastRegion) {
       _lastRegion = region.index;
-      _showSnack('Willkommen in ${region.country.name}!');
+      _showBanner(region.country.name);
+    }
+
+    final zone = _world.zones[_world.indexOf(nx, ny)];
+    if (zone?.name != _zoneLast) {
+      _zoneLast = zone?.name;
+      if (zone != null) _showBanner(zone.name, 'Naturgebiet');
     }
 
     final sign = _world.signs[_world.indexOf(nx, ny)];
@@ -239,8 +268,10 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
     if (ft != null) {
       if (_besiegt(ft)) {
         await _tierhalterRevanche(ft);
-      } else {
+      } else if (vonVorne(ft, player.x, player.y)) {
         _tierhalterAngriff(ft);
+      } else {
+        _showSnack('${ft.name} sieht nur nach vorne. Tritt von vorne an ihn heran.');
       }
       return;
     }
@@ -893,6 +924,14 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
               child: IgnorePointer(child: ToastBubble(text: _toast, visible: _toastVisible)),
             ),
             Positioned(
+              top: 52,
+              left: 24,
+              right: 24,
+              child: IgnorePointer(
+                child: _BannerView(title: _bannerTitle, sub: _bannerSub, visible: _bannerVisible),
+              ),
+            ),
+            Positioned(
               top: 4,
               right: 4,
               child: IconButton.filledTonal(onPressed: _openMenu, icon: const Icon(Icons.menu)),
@@ -927,6 +966,43 @@ class _Hud extends StatelessWidget {
       child: Text(
         text,
         style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w600),
+      ),
+    );
+  }
+}
+
+/// Banner oben im Bild: Ländername beim Betreten eines Landes oder Name eines Naturgebiets.
+class _BannerView extends StatelessWidget {
+  final String title;
+  final String? sub;
+  final bool visible;
+
+  const _BannerView({required this.title, this.sub, required this.visible});
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedOpacity(
+      opacity: visible ? 1 : 0,
+      duration: const Duration(milliseconds: 350),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
+        decoration: BoxDecoration(
+          color: const Color(0xE6263238),
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(color: const Color(0xFFFFD54F), width: 2),
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              title,
+              textAlign: TextAlign.center,
+              style: const TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.bold),
+            ),
+            if (sub != null)
+              Text(sub!, style: const TextStyle(color: Color(0xFFFFD54F), fontSize: 13)),
+          ],
+        ),
       ),
     );
   }

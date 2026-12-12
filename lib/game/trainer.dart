@@ -10,6 +10,9 @@ class Tierhalter {
   final int seed;
   int x;
   int y;
+  /// Blickrichtung (fx, fy): von der Grenze weg. Aktiviert wird nur, wer aus dieser Richtung kommt.
+  final int fx;
+  final int fy;
 
   Tierhalter({
     required this.id,
@@ -18,6 +21,8 @@ class Tierhalter {
     required this.seed,
     required this.x,
     required this.y,
+    required this.fx,
+    required this.fy,
   });
 }
 
@@ -59,6 +64,8 @@ List<Tierhalter> spawnTierhalter(World w) {
           seed: rng.nextInt(1 << 30),
           x: nx,
           y: ny,
+          fx: d[0],
+          fy: d[1],
         ),
       );
       break;
@@ -71,13 +78,15 @@ List<Tierhalter> spawnTierhalter(World w) {
 bool siehtSpieler(Tierhalter t, World w, int px, int py) {
   final dx = px - t.x;
   final dy = py - t.y;
-  if (dx != 0 && dy != 0) return false;
-  final dist = dx.abs() + dy.abs();
-  if (dist == 0 || dist > 4) return false;
-  final sx = dx.sign;
-  final sy = dy.sign;
-  for (var k = 1; k < dist; k++) {
-    if (!World.isWalkable(w.tileAt(t.x + sx * k, t.y + sy * k))) return false;
+  // Nur in Blickrichtung, bis zu vier Felder weit.
+  final k = dx * t.fx + dy * t.fy;
+  if (k < 1 || k > 4) return false;
+  if (dx != k * t.fx || dy != k * t.fy) return false;
+  for (var s = 1; s < k; s++) {
+    if (!World.isWalkable(w.tileAt(t.x + t.fx * s, t.y + t.fy * s))) return false;
   }
   return true;
 }
+
+/// Steht der Spieler direkt vor dem Tierhalter (in Blickrichtung)?
+bool vonVorne(Tierhalter t, int px, int py) => px == t.x + t.fx && py == t.y + t.fy;

@@ -186,19 +186,6 @@ class WorldPainter extends CustomPainter {
         _drawBuilding(canvas, img, (town.cx + fx) * tileSize, (town.cy + fy) * tileSize);
       }
 
-      final tp = TextPainter(
-        text: TextSpan(
-          text: town.country.name,
-          style: const TextStyle(
-            color: Colors.white,
-            fontSize: 12,
-            fontWeight: FontWeight.bold,
-            shadows: [Shadow(blurRadius: 3, color: Colors.black)],
-          ),
-        ),
-        textDirection: TextDirection.ltr,
-      )..layout();
-      tp.paint(canvas, Offset((town.cx - 5) * tileSize, (town.cy - 6) * tileSize));
     }
   }
 
@@ -253,7 +240,8 @@ class WorldPainter extends CustomPainter {
     for (final t in trainers) {
       if (t.x < x0 - 1 || t.x > x1 + 1 || t.y < y0 - 1 || t.y > y1 + 1) continue;
       final dst = Rect.fromLTWH(t.x * tileSize, (t.y - 0.5) * tileSize, tileSize, tileSize);
-      a.drawSheetFrame(canvas, 'passant_${(t.seed % 8) + 1}', 0, 0, dst, _paint);
+      final reihe = t.fy == 1 ? 0 : (t.fx == -1 ? 1 : (t.fx == 1 ? 2 : 3));
+      a.drawSheetFrame(canvas, 'passant_${(t.seed % 8) + 1}', 0, reihe, dst, _paint);
       if (alarmId == t.id) {
         final c = Offset((t.x + 0.5) * tileSize, (t.y - 0.9) * tileSize);
         canvas.drawRRect(

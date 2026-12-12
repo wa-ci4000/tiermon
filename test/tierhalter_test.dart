@@ -22,6 +22,7 @@ void main() {
     for (final t in trainers) {
       expect(world.tileAt(t.x, t.y), Tile.path, reason: t.id);
       expect(world.gates.containsKey(world.indexOf(t.x, t.y)), isFalse, reason: t.id);
+      expect((t.fx.abs() + t.fy.abs()), 1, reason: t.id);
     }
   });
 

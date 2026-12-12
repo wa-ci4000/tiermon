@@ -178,7 +178,7 @@ class _CityScreenState extends State<CityScreen> with TickerProviderStateMixin {
     if (yes != true || !mounted) return;
     widget.onStarter?.call(npc.id);
     _snack('${npc.name} ist jetzt dein Starttier!');
-    setState(() {});
+    setState(() => widget.city.npcs.remove(npc));
   }
 
   void _snack(String text) {
