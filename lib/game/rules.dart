@@ -57,7 +57,16 @@ int rarityWeight(int rarity) {
 }
 
 /// Wählt zufällig ein Tier aus der Liste der heimischen Tiere. Gibt null zurück, wenn keine da sind.
-Animal? pickWildAnimal({required List<Animal> pool, required Random rng}) {
+/// Tiere, die nur nachts (18 bis 7 Uhr) erscheinen.
+const Set<String> nachtaktiv = {
+  'uhu', 'igel', 'dachs', 'wildkatze', 'grosses_mausohr', 'zwergfledermaus', 'braunes_langohr', 'grosse_hufeisennase',
+};
+
+/// Nachtzeit: 18 bis 7 Uhr.
+bool istNacht(DateTime t) => t.hour >= 18 || t.hour < 7;
+
+Animal? pickWildAnimal({required List<Animal> pool, required Random rng, bool nacht = true}) {
+  if (!nacht) pool = pool.where((a) => !nachtaktiv.contains(a.id)).toList();
   if (pool.isEmpty) return null;
   final total = pool.fold<int>(0, (sum, a) => sum + rarityWeight(a.rarity));
   var roll = rng.nextInt(total);

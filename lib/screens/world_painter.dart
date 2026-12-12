@@ -4,6 +4,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 
 import '../game/player_state.dart';
+import '../game/trainer.dart';
 import '../game/rules.dart';
 import '../game/world.dart';
 import '../render/autotile.dart';
@@ -23,6 +24,10 @@ class WorldPainter extends CustomPainter {
   final double bobT;
   /// Mindest-Level-Prüfung für die Engpässe: Wächter stehen, solange das Team zu niedrig ist.
   final int teamLevel;
+  /// Tierhalter auf der Karte, der gerade auf den Spieler zuläuft (Sprechblase), und die Nachtfärbung.
+  final List<Tierhalter> trainers;
+  final String? alarmId;
+  final double nightAlpha;
   final Paint _paint = Paint()..filterQuality = FilterQuality.none;
 
   WorldPainter({
@@ -33,6 +38,9 @@ class WorldPainter extends CustomPainter {
     this.bobber,
     this.bobT = 0,
     this.teamLevel = 0,
+    this.trainers = const [],
+    this.alarmId,
+    this.nightAlpha = 0,
   });
 
   @override
@@ -68,8 +76,12 @@ class WorldPainter extends CustomPainter {
     _drawDistrict(canvas, assets, x0, x1, y0, y1);
     _drawPlayer(canvas, assets);
     _drawRod(canvas);
+    _drawTrainers(canvas, assets, x0, x1, y0, y1);
 
     canvas.restore();
+    if (nightAlpha > 0) {
+      canvas.drawRect(Offset.zero & size, Paint()..color = Color.fromRGBO(8, 16, 48, nightAlpha));
+    }
   }
 
   Tile? _tileOrNull(int x, int y) => world.inBounds(x, y) ? world.tileAt(x, y) : null;
@@ -235,6 +247,29 @@ class WorldPainter extends CustomPainter {
   void _drawBuilding(Canvas canvas, ui.Image sprite, double left, double top) {
     final src = Rect.fromLTWH(0, 0, sprite.width.toDouble(), sprite.height.toDouble());
     canvas.drawImageRect(sprite, src, Rect.fromLTWH(left, top, 3 * tileSize, 3 * tileSize), _paint);
+  }
+
+  void _drawTrainers(Canvas canvas, TileAssets a, int x0, int x1, int y0, int y1) {
+    for (final t in trainers) {
+      if (t.x < x0 - 1 || t.x > x1 + 1 || t.y < y0 - 1 || t.y > y1 + 1) continue;
+      final dst = Rect.fromLTWH(t.x * tileSize, (t.y - 0.5) * tileSize, tileSize, tileSize);
+      a.drawSheetFrame(canvas, 'passant_${(t.seed % 8) + 1}', 0, 0, dst, _paint);
+      if (alarmId == t.id) {
+        final c = Offset((t.x + 0.5) * tileSize, (t.y - 0.9) * tileSize);
+        canvas.drawRRect(
+          RRect.fromRectAndRadius(Rect.fromCenter(center: c, width: 24, height: 24), const Radius.circular(8)),
+          Paint()..color = Colors.white,
+        );
+        final tp = TextPainter(
+          text: const TextSpan(
+            text: '!',
+            style: TextStyle(color: Colors.red, fontSize: 18, fontWeight: FontWeight.bold),
+          ),
+          textDirection: TextDirection.ltr,
+        )..layout();
+        tp.paint(canvas, c - Offset(tp.width / 2, tp.height / 2));
+      }
+    }
   }
 
   void _drawPlayer(Canvas canvas, TileAssets assets) {

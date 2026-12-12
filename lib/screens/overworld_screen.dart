@@ -21,6 +21,7 @@ import 'tierdex_screen.dart';
 import 'weltkarte_screen.dart';
 import 'city_screen.dart';
 import '../game/arena.dart';
+import '../game/trainer.dart';
 import 'settings_screen.dart';
 import 'menu_screens.dart';
 import 'world_painter.dart';
@@ -71,6 +72,7 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
   void initState() {
     super.initState();
     _world = World.generate(widget.data.countries, wahrzeichen: widget.data.wahrzeichen);
+    _tierhalter = spawnTierhalter(_world);
     _init();
   }
 
@@ -163,6 +165,13 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
     final tile = _world.tileAt(nx, ny);
     if (!World.isWalkable(tile)) return false;
 
+    // Ein Tierhalter, der noch nicht besiegt ist, versperrt den Weg und fordert zum Kampf.
+    final sperre = _tierhalterAt(nx, ny);
+    if (sperre != null && !_besiegt(sperre)) {
+      _tierhalterAngriff(sperre);
+      return false;
+    }
+
     // Grenze: ein Land mit höherer Stufe betritt man erst mit passendem Level.
     final here = _world.regionAt(player.x, player.y);
     final there = _world.regionAt(nx, ny);
@@ -199,6 +208,12 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
       _showSnack('${sign.name} · ${sign.land}');
     }
 
+    final sichtet = _sichtAngriff(nx, ny);
+    if (sichtet != null) {
+      _tierhalterAngriff(sichtet);
+      return false;
+    }
+
     if (tile == Tile.cave) {
       _enterCave(nx, ny);
       return false;
@@ -219,6 +234,16 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
       await _fish(_world.regionAt(fx, fy).country.code, Offset(fx + 0.5, fy + 0.5));
       return;
     }
+    final ft = _tierhalterAt(fx, fy);
+    if (ft != null) {
+      if (_besiegt(ft)) {
+        await _tierhalterRevanche(ft);
+      } else {
+        _tierhalterAngriff(ft);
+      }
+      return;
+    }
+
     final town = _world.regionAt(player.x, player.y);
     final city = _cities[town.country.code];
     if (city != null && player.x == town.entryX && player.y == town.entryY) {
@@ -229,6 +254,137 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
   }
 
   /// Betritt eine Höhle. Der Ausgang bestimmt, wo man wieder herauskommt: Nord oder Süd.
+  /// Tierhalter und das Tier, das gerade auf den Spieler zuläuft.
+  List<Tierhalter> _tierhalter = const [];
+  String? _alarmId;
+
+  double _nachtAlpha() => istNacht(DateTime.now()) ? 0.42 : 0.0;
+
+  Tierhalter? _tierhalterAt(int x, int y) {
+    for (final t in _tierhalter) {
+      if (t.x == x && t.y == y) return t;
+    }
+    return null;
+  }
+
+  bool _besiegt(Tierhalter t) => _player?.tierhalterSieg.containsKey(t.id) ?? false;
+
+  /// Ein besiegter Tierhalter fordert erst nach einem Tag wieder zum Kampf.
+  bool _revancheBereit(Tierhalter t) {
+    final zeit = _player?.tierhalterSieg[t.id];
+    if (zeit == null) return true;
+    return DateTime.now().millisecondsSinceEpoch - zeit >= const Duration(hours: 24).inMilliseconds;
+  }
+
+  Tierhalter? _sichtAngriff(int x, int y) {
+    for (final t in _tierhalter) {
+      if (!_besiegt(t) && siehtSpieler(t, _world, x, y)) return t;
+    }
+    return null;
+  }
+
+  /// Der Tierhalter sieht den Spieler: Sprechblase, er läuft auf den Spieler zu und fordert zum Kampf.
+  Future<void> _tierhalterAngriff(Tierhalter t) async {
+    final player = _player;
+    if (player == null || _busy) return;
+    _busy = true;
+    setState(() => _alarmId = t.id);
+    await Future<void>.delayed(const Duration(milliseconds: 650));
+    for (var schritt = 0; schritt < 30 && (t.x - player.x).abs() + (t.y - player.y).abs() > 1; schritt++) {
+      final dx = player.x - t.x;
+      final dy = player.y - t.y;
+      final bewegeX = dx != 0 && dx.abs() >= dy.abs();
+      final nx = t.x + (bewegeX ? dx.sign : 0);
+      final ny = t.y + (bewegeX ? 0 : dy.sign);
+      if (!mounted) return;
+      setState(() {
+        t.x = nx;
+        t.y = ny;
+      });
+      await Future<void>.delayed(const Duration(milliseconds: 220));
+    }
+    if (!mounted) return;
+    setState(() => _alarmId = null);
+    await _tierhalterGespraech(t, erstmals: true);
+    _busy = false;
+  }
+
+  /// Ein besiegter Tierhalter, den man anspricht.
+  Future<void> _tierhalterRevanche(Tierhalter t) async {
+    if (_busy) return;
+    _busy = true;
+    if (_revancheBereit(t)) {
+      await _tierhalterGespraech(t, erstmals: false);
+    } else {
+      await showDialog<void>(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          title: Text('Tierhalter ${t.name}'),
+          content: const Text('Meine Tiere erholen sich noch. Komm morgen wieder!'),
+          actions: [FilledButton(onPressed: () => Navigator.pop(ctx), child: const Text('Okay'))],
+        ),
+      );
+    }
+    _busy = false;
+  }
+
+  Future<void> _tierhalterGespraech(Tierhalter t, {required bool erstmals}) async {
+    final kampf = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text('Tierhalter ${t.name}'),
+        content: Text(
+          erstmals
+              ? 'Hey, du! Zeig mir, was deine Tiere können!'
+              : 'Meine Tiere sind wieder fit. Dieses Mal besiege ich dich!',
+        ),
+        actions: [
+          if (!erstmals) TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Später')),
+          FilledButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('Kampf!')),
+        ],
+      ),
+    );
+    if (kampf == true) await _tierhalterKampf(t);
+  }
+
+  Future<void> _tierhalterKampf(Tierhalter t) async {
+    final player = _player;
+    final land = widget.data.countryByCode(t.land);
+    if (player == null || land == null) return;
+    final base = max(2, _teamLevel(player) - 4);
+    final team = tierhalterTeam(widget.data, land, base, Random(t.seed));
+    if (team.isEmpty) return;
+    final outcome = await Navigator.of(context).push<BattleOutcome>(
+      MaterialPageRoute(
+        builder: (_) => BattleScreen(
+          player: player,
+          data: widget.data,
+          wild: team.first,
+          rng: Random(),
+          trainerTeam: team,
+          trainerName: t.name,
+        ),
+      ),
+    );
+    if (!mounted) return;
+    if (outcome == BattleOutcome.won) {
+      final gewinn = 30 + base * 2;
+      player.coins += gewinn;
+      player.tierhalterSieg[t.id] = DateTime.now().millisecondsSinceEpoch;
+      await SaveStore.save(player);
+      setState(() {});
+      _showSnack('${t.name} hat verloren. +$gewinn Münzen.');
+    } else if (outcome == BattleOutcome.lost) {
+      final verlust = player.coins * 3 ~/ 10;
+      player.coins -= verlust;
+      for (final c in player.party) {
+        c.heal();
+      }
+      await SaveStore.save(player);
+      _showSnack('${t.name} hat gewonnen. Du verlierst $verlust Münzen.');
+    }
+  }
+
   /// Höhlen-Layouts. Beide Enden eines Höhlensystems nutzen dasselbe Layout.
   static const _hoehlenVarianten = ['hoehle_1', 'hoehle_2', 'hoehle_3', 'hoehle'];
 
@@ -530,7 +686,7 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
       return fishing ? a.type == AnimalType.wasser : a.type != AnimalType.wasser;
     }).toList();
 
-    final species = pickWildAnimal(pool: pool, rng: _rng);
+    final species = pickWildAnimal(pool: pool, rng: _rng, nacht: istNacht(DateTime.now()));
     if (species == null) {
       _showSnack(fishing
           ? 'Hier gibt es keine heimischen Wassertiere.'
@@ -709,6 +865,9 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
                     teamLevel: _teamLevel(player),
                     bobber: _bobber,
                     bobT: _fishCtrl.value,
+                    trainers: _tierhalter,
+                    alarmId: _alarmId,
+                    nightAlpha: _nachtAlpha(),
                   ),
                 ),
               ),

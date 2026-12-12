@@ -1,0 +1,81 @@
+import 'dart:math';
+
+import 'world.dart';
+
+/// Ein Tierhalter. Er fordert den Spieler zum Kampf, sobald der ihn in seiner Sichtlinie betritt.
+class Tierhalter {
+  final String id;
+  final String name;
+  final String land;
+  final int seed;
+  int x;
+  int y;
+
+  Tierhalter({
+    required this.id,
+    required this.name,
+    required this.land,
+    required this.seed,
+    required this.x,
+    required this.y,
+  });
+}
+
+const List<String> _namen = [
+  'Jonas', 'Mara', 'Tobias', 'Lisa', 'Karim', 'Sofia', 'Paul', 'Nina',
+  'Ruben', 'Elif', 'Milan', 'Anja', 'Felix', 'Lukas', 'Ingrid', 'Bastian',
+];
+
+/// Verteilt Tierhalter auf die Wege an den Ländergrenzen, auf der Seite des Landes, aus dem man kommt.
+/// Dort gibt es kein Ausweichen: der Weg ist eng, Fels auf beiden Seiten.
+List<Tierhalter> spawnTierhalter(World w) {
+  final rng = Random(4242);
+  final out = <Tierhalter>[];
+  final gates = w.gates.keys.toList()..sort();
+  for (final g in gates) {
+    if (rng.nextDouble() > 0.6) continue;
+    final gx = g % w.width;
+    final gy = g ~/ w.width;
+    final gateRegion = w.regionAt(gx, gy);
+    for (final d in const [
+      [1, 0],
+      [-1, 0],
+      [0, 1],
+      [0, -1],
+    ]) {
+      final nx = gx + d[0];
+      final ny = gy + d[1];
+      if (!w.inBounds(nx, ny)) continue;
+      if (w.tileAt(nx, ny) != Tile.path) continue;
+      final other = w.regionAt(nx, ny);
+      if (other.index == gateRegion.index) continue;
+      out.add(
+        Tierhalter(
+          id: 'th_${out.length}',
+          name: _namen[rng.nextInt(_namen.length)],
+          land: other.country.code,
+          seed: rng.nextInt(1 << 30),
+          x: nx,
+          y: ny,
+        ),
+      );
+      break;
+    }
+  }
+  return out;
+}
+
+/// Sieht der Tierhalter den Spieler? Nur geradeaus, bis zu vier Felder weit, ohne Hindernis dazwischen.
+bool siehtSpieler(Tierhalter t, World w, int px, int py) {
+  final dx = px - t.x;
+  final dy = py - t.y;
+  if (dx != 0 && dy != 0) return false;
+  final dist = dx.abs() + dy.abs();
+  if (dist == 0 || dist > 4) return false;
+  final sx = dx.sign;
+  final sy = dy.sign;
+  for (var k = 1; k < dist; k++) {
+    if (!World.isWalkable(w.tileAt(t.x + sx * k, t.y + sy * k))) return false;
+  }
+  return true;
+}

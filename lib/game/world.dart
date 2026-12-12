@@ -834,6 +834,29 @@ class World {
       }
     }
 
+    // Hohes Gras abseits der Orte: Felder zwischen den Ländern, auf denen wilde Tiere erscheinen.
+    for (var k = 0; k < 40; k++) {
+      final cx = 3 + rng.nextInt(width - 6);
+      final cy = 3 + rng.nextInt(height - 6);
+      var nah = false;
+      for (final t in towns) {
+        if ((t.cx - cx).abs() + (t.cy - cy).abs() < 8) {
+          nah = true;
+          break;
+        }
+      }
+      if (nah) continue;
+      final rad = 2 + rng.nextInt(2);
+      for (var y = cy - rad; y <= cy + rad; y++) {
+        for (var x = cx - rad; x <= cx + rad; x++) {
+          if (x < 2 || y < 2 || x >= width - 2 || y >= height - 2) continue;
+          if ((x - cx) * (x - cx) + (y - cy) * (y - cy) > rad * rad) continue;
+          final i = idx(x, y);
+          if (tiles[i] == Tile.grass && !routeCells.contains(i)) tiles[i] = Tile.tall;
+        }
+      }
+    }
+
     sichereVerbindung();
 
     final routeList = <(int, int, bool)>[
