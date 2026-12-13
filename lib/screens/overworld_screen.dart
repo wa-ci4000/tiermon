@@ -190,11 +190,15 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
 
     // Ein Tierhalter, der noch nicht besiegt ist, versperrt den Weg und fordert zum Kampf.
     final sperre = _tierhalterAt(nx, ny);
-    if (sperre != null && !_besiegt(sperre)) {
-      if (vonVorne(sperre, player.x, player.y)) {
-        _tierhalterAngriff(sperre);
+    if (sperre != null) {
+      if (!_besiegt(sperre)) {
+        if (vonVorne(sperre, player.x, player.y)) {
+          _tierhalterAngriff(sperre);
+        } else {
+          _showSnack('${sperre.name} blockiert den Weg. Tritt von vorne an ihn heran.');
+        }
       } else {
-        _showSnack('${sperre.name} blockiert den Weg. Tritt von vorne an ihn heran.');
+        _showSnack('${sperre.name} steht hier. Sprich ihn an, um eine Revanche zu fordern.');
       }
       return false;
     }
@@ -408,7 +412,10 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
       player.coins += gewinn;
       player.tierhalterSieg[t.id] = DateTime.now().millisecondsSinceEpoch;
       await SaveStore.save(player);
-      setState(() {});
+      setState(() {
+        t.x = t.sx;
+        t.y = t.sy;
+      });
       _showSnack('${t.name} hat verloren. +$gewinn Münzen.');
     } else if (outcome == BattleOutcome.lost) {
       final verlust = player.coins * 3 ~/ 10;
@@ -416,9 +423,23 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
       for (final c in player.party) {
         c.heal();
       }
+      final ort = _respawnOrt(player);
+      player.x = ort.entryX;
+      player.y = ort.entryY;
+      _lastRegion = ort.index;
       await SaveStore.save(player);
       _showSnack('${t.name} hat gewonnen. Du verlierst $verlust Münzen.');
     }
+  }
+
+  /// Ort nach einer Niederlage: der zuletzt besuchte Tierarzt, sonst der Startort.
+  Town _respawnOrt(PlayerState p) {
+    final code = p.heilCode;
+    if (code == null) return _world.startTown;
+    for (final t in _world.towns) {
+      if (t.country.code == code) return t;
+    }
+    return _world.startTown;
   }
 
   /// Höhlen-Layouts. Beide Enden eines Höhlensystems nutzen dasselbe Layout.
@@ -512,6 +533,7 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
 
   /// Innenraum des Landes öffnen. Die Aktion löst der NPC aus.
   Future<void> _enterHouse(DoorKind kind, String code) async {
+    if (kind == DoorKind.clinic) _player?.heilCode = code;
     final player = _player;
     if (player == null || _busy) return;
     _busy = true;
@@ -761,7 +783,7 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
 
     if (outcome == BattleOutcome.lost) {
       Navigator.of(context).popUntil((r) => r.isFirst);
-      final start = _world.startTown;
+      final start = _respawnOrt(player);
       final verlust = player.coins * 3 ~/ 10;
       player.coins -= verlust;
       _showSnack('Alle deine Tiere sind kampfunfähig. Du verlierst $verlust Münzen.');

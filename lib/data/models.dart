@@ -204,10 +204,17 @@ class Creature {
     currentHp = maxHp;
   }
 
-  int get maxHp => species.stats.hp * level ~/ 25 + level + 10;
-  int get attack => species.stats.atk * level ~/ 50 + 5;
-  int get defense => species.stats.def * level ~/ 50 + 5;
-  int get speed => species.stats.spd * level ~/ 50 + 5;
+  /// Entwicklungsstufe nach Level: Jungtier, ausgewachsen, Senior.
+  String get stageName => level < 10 ? 'Jungtier' : (level < 20 ? 'Ausgewachsen' : 'Senior');
+  double get stageFactor => level < 10 ? 0.85 : (level < 20 ? 1.0 : 1.1);
+  /// Größe des Sprites im Kampf.
+  double get stageScale => level < 10 ? 0.8 : 1.0;
+  int _stufe(int wert) => (wert * stageFactor).round();
+
+  int get maxHp => _stufe(species.stats.hp * level ~/ 25 + level + 10);
+  int get attack => _stufe(species.stats.atk * level ~/ 50 + 5);
+  int get defense => _stufe(species.stats.def * level ~/ 50 + 5);
+  int get speed => _stufe(species.stats.spd * level ~/ 50 + 5);
   bool get fainted => currentHp <= 0;
   int get xpForNextLevel => xpForLevel(level);
 

@@ -8,6 +8,7 @@ import '../data/models.dart';
 import '../game/player_state.dart';
 import '../game/rules.dart';
 import '../game/settings.dart';
+import '../render/attack_fx.dart';
 import '../render/strip_painter.dart';
 import '../render/tile_assets.dart';
 import '../widgets/strip_frame.dart';
@@ -16,6 +17,8 @@ enum BattleOutcome { won, caught, fled, lost }
 
 /// Anzeigegröße der Kampf-Sprites (64 × 64 Quelle, auf 128 skaliert).
 const double _spriteBox = 256;
+/// Kantenlänge eines Angriffsbildes nach dem Beschneiden (siehe assets/kampf).
+const double _attFrame = 66;
 
 /// Rundenbasierter Kampf mit Attacken, Gattungen und Animation.
 class BattleScreen extends StatefulWidget {
@@ -50,6 +53,7 @@ class _BattleScreenState extends State<BattleScreen> with TickerProviderStateMix
 
   bool _attackerIsPlayer = true;
   String _animName = 'kratzen';
+  String _animId = 'kratzen';
   bool _effectVisible = false;
   bool _netVisible = false;
   bool _baitVisible = false;
@@ -186,6 +190,7 @@ class _BattleScreenState extends State<BattleScreen> with TickerProviderStateMix
       _busy = true;
       _attackerIsPlayer = byPlayer;
       _animName = move.anim;
+      _animId = move.id;
       _add('${attacker.species.name} setzt ${move.name} ein!');
     });
     if (!move.isStatus) {
@@ -536,17 +541,17 @@ class _BattleScreenState extends State<BattleScreen> with TickerProviderStateMix
           final frame = min(5, (_attack.value * 6).floor());
           image = StripFrame(
             asset: 'assets/kampf/$folder/${c.species.id}_angriff.png',
-            frameW: 80,
-            frameH: 80,
+            frameW: _attFrame,
+            frameH: _attFrame,
             frames: 6,
             frame: frame,
-            scale: _spriteBox / 80,
+            scale: _spriteBox / _attFrame * c.stageScale,
           );
         } else {
           image = Image.asset(
             'assets/kampf/$folder/${c.species.id}.png',
-            width: _spriteBox,
-            height: _spriteBox,
+            width: _spriteBox * c.stageScale,
+            height: _spriteBox * c.stageScale,
             filterQuality: FilterQuality.none,
             errorBuilder: (context, error, stack) => Center(
               child: Text(c.species.emoji, style: const TextStyle(fontSize: 72)),
@@ -573,18 +578,18 @@ class _BattleScreenState extends State<BattleScreen> with TickerProviderStateMix
             final children = <Widget>[];
 
             if (_effectVisible) {
-              final spit = _animName == 'spucken';
-              final pos = spit
-                  ? Offset.lerp(attackerPos, defenderPos, Curves.easeIn.transform(_effect.value))!
-                  : defenderPos;
-              children.add(_stripAt(
-                pos,
-                'effekte',
-                _animName == 'spucken' ? 'assets/kampf/effekte/spucken.png' : 'assets/kampf/effekte/kratzen.png',
-                64,
-                64,
-                min(5, (_effect.value * 6).floor()),
-                96,
+              children.add(Positioned(
+                left: defenderPos.dx - 110,
+                top: defenderPos.dy - 110,
+                width: 220,
+                height: 220,
+                child: CustomPaint(
+                  painter: AttackFxPainter(
+                    stil: fxFuer(_animId),
+                    t: _effect.value,
+                    farbe: _animName == 'spucken' ? const Color(0xFF64B5F6) : Colors.white,
+                  ),
+                ),
               ));
             }
             if (_hit.isAnimating) {
@@ -649,7 +654,7 @@ class _BattleScreenState extends State<BattleScreen> with TickerProviderStateMix
             '${c.displayName} · Lv ${c.level}',
             style: const TextStyle(fontWeight: FontWeight.bold),
           ),
-          Text(gattungLabels[c.species.gattung] ?? '', style: const TextStyle(fontSize: 12)),
+          Text('${gattungLabels[c.species.gattung] ?? ''} · ${c.stageName}', style: const TextStyle(fontSize: 12)),
           const SizedBox(height: 4),
           LinearProgressIndicator(value: c.currentHp / c.maxHp),
           const SizedBox(height: 2),

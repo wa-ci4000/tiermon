@@ -32,6 +32,8 @@ class PlayerState {
   final Set<String> badges;
   /// Zeitpunkt (ms) des letzten Sieges gegen einen Tierhalter, je Tierhalter-ID.
   final Map<String, int> tierhalterSieg;
+  /// Land des zuletzt besuchten Tierarztes, dort startet man nach einer Niederlage.
+  String? heilCode;
   /// Schrittzähler für den Laufwechsel der Figur (wird nicht gespeichert).
   int stepFrame = 0;
 
@@ -54,10 +56,12 @@ class PlayerState {
     Set<String>? besucht,
     Set<String>? badges,
     Map<String, int>? tierhalterSieg,
+    String? heilCode,
   }) : seen = seen ?? <String>{},
        besucht = besucht ?? <String>{},
        badges = badges ?? <String>{},
-       tierhalterSieg = tierhalterSieg ?? <String, int>{};
+       tierhalterSieg = tierhalterSieg ?? <String, int>{},
+       heilCode = heilCode;
 
   factory PlayerState.newGame(World world, {String name = 'Trainer', int avatar = 0}) =>
       PlayerState(
@@ -92,6 +96,7 @@ class PlayerState {
         'besucht': besucht.toList(),
       'badges': badges.toList(),
       'tierhalterSieg': tierhalterSieg,
+      'heilCode': heilCode,
       };
 
   factory PlayerState.fromJson(Map<String, dynamic> json, GameData data) {
@@ -116,6 +121,7 @@ class PlayerState {
       besucht: Set<String>.from(json['besucht'] as List<dynamic>? ?? const ['DE']),
       badges: Set<String>.from(json['badges'] as List<dynamic>? ?? const []),
       tierhalterSieg: Map<String, int>.from(json['tierhalterSieg'] as Map? ?? const {}),
+      heilCode: json['heilCode'] as String?,
       seen: {
         ...Set<String>.from(json['seen'] as List<dynamic>? ?? const []),
         ...Set<String>.from(json['caught'] as List<dynamic>),

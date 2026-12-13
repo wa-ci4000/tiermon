@@ -23,6 +23,9 @@ void main() {
       expect(world.tileAt(t.x, t.y), Tile.path, reason: t.id);
       expect(world.gates.containsKey(world.indexOf(t.x, t.y)), isFalse, reason: t.id);
       expect((t.fx.abs() + t.fy.abs()), 1, reason: t.id);
+      final seite = world.tileAt(t.sx, t.sy);
+      expect(seite == Tile.grass || seite == Tile.tall, isTrue, reason: 'Seite ${t.id}');
+      expect(world.gates.containsKey(world.indexOf(t.sx, t.sy)), isFalse, reason: 'Seite ${t.id}');
     }
   });
 

@@ -13,6 +13,9 @@ class Tierhalter {
   /// Blickrichtung (fx, fy): von der Grenze weg. Aktiviert wird nur, wer aus dieser Richtung kommt.
   final int fx;
   final int fy;
+  /// Platz neben dem Weg, auf den der Tierhalter nach dem Sieg tritt, damit der Weg frei ist.
+  final int sx;
+  final int sy;
 
   Tierhalter({
     required this.id,
@@ -23,6 +26,8 @@ class Tierhalter {
     required this.y,
     required this.fx,
     required this.fy,
+    required this.sx,
+    required this.sy,
   });
 }
 
@@ -56,6 +61,22 @@ List<Tierhalter> spawnTierhalter(World w) {
       if (w.zones.containsKey(w.indexOf(nx, ny))) continue;
       final other = w.regionAt(nx, ny);
       if (other.index == gateRegion.index) continue;
+      final seiten = d[0] != 0 ? [[0, 1], [0, -1]] : [[1, 0], [-1, 0]];
+      int? sxF;
+      int? syF;
+      for (final s in seiten) {
+        final ax = nx + s[0];
+        final ay = ny + s[1];
+        if (!w.inBounds(ax, ay)) continue;
+        final at = w.tileAt(ax, ay);
+        final ai = w.indexOf(ax, ay);
+        if ((at == Tile.grass || at == Tile.tall) && !w.gates.containsKey(ai) && !w.zones.containsKey(ai)) {
+          sxF = ax;
+          syF = ay;
+          break;
+        }
+      }
+      if (sxF == null || syF == null) continue;
       out.add(
         Tierhalter(
           id: 'th_${out.length}',
@@ -66,6 +87,8 @@ List<Tierhalter> spawnTierhalter(World w) {
           y: ny,
           fx: d[0],
           fy: d[1],
+          sx: sxF,
+          sy: syF,
         ),
       );
       break;
