@@ -57,7 +57,7 @@ void main() {
   }
 
   test('Jede Person hat eine bekannte Rolle', () {
-    const roles = {'nurse', 'post', 'shop', 'home', 'arena'};
+    const roles = {'nurse', 'post', 'shop', 'home', 'arena', 'gift', 'chat', 'teach', 'duel'};
     for (final id in ids) {
       final map = CityMap.fromJson(
         jsonDecode(File('assets/interiors/$id.json').readAsStringSync()) as Map<String, dynamic>,

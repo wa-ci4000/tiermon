@@ -47,51 +47,57 @@ List<Tierhalter> spawnTierhalter(World w) {
     final gx = g % w.width;
     final gy = g ~/ w.width;
     final gateRegion = w.regionAt(gx, gy);
+    var gesetzt = false;
     for (final d in const [
       [1, 0],
       [-1, 0],
       [0, 1],
       [0, -1],
     ]) {
-      final nx = gx + d[0];
-      final ny = gy + d[1];
-      if (!w.inBounds(nx, ny)) continue;
-      if (w.tileAt(nx, ny) != Tile.path) continue;
-      if (w.gates.containsKey(w.indexOf(nx, ny))) continue;
-      if (w.zones.containsKey(w.indexOf(nx, ny))) continue;
-      final other = w.regionAt(nx, ny);
-      if (other.index == gateRegion.index) continue;
-      final seiten = d[0] != 0 ? [[0, 1], [0, -1]] : [[1, 0], [-1, 0]];
-      int? sxF;
-      int? syF;
-      for (final s in seiten) {
-        final ax = nx + s[0];
-        final ay = ny + s[1];
-        if (!w.inBounds(ax, ay)) continue;
-        final at = w.tileAt(ax, ay);
-        final ai = w.indexOf(ax, ay);
-        if ((at == Tile.grass || at == Tile.tall) && !w.gates.containsKey(ai) && !w.zones.containsKey(ai)) {
-          sxF = ax;
-          syF = ay;
-          break;
+      if (gesetzt) break;
+      // Auf dem Weg vom Engpass weg zum anderen Land: erste Stelle mit freiem Platz neben dem Weg.
+      for (var k = 1; k <= 6 && !gesetzt; k++) {
+        final nx = gx + d[0] * k;
+        final ny = gy + d[1] * k;
+        if (!w.inBounds(nx, ny)) break;
+        if (w.tileAt(nx, ny) != Tile.path) break;
+        final ni = w.indexOf(nx, ny);
+        if (w.gates.containsKey(ni) || w.zones.containsKey(ni)) break;
+        final other = w.regionAt(nx, ny);
+        if (other.index == gateRegion.index) break;
+        if (k < 2) continue;
+        final seiten = d[0] != 0 ? [[0, 1], [0, -1]] : [[1, 0], [-1, 0]];
+        int? sxF;
+        int? syF;
+        for (final s in seiten) {
+          final ax = nx + s[0];
+          final ay = ny + s[1];
+          if (!w.inBounds(ax, ay)) continue;
+          final at = w.tileAt(ax, ay);
+          final ai = w.indexOf(ax, ay);
+          if ((at == Tile.grass || at == Tile.tall) && !w.gates.containsKey(ai) && !w.zones.containsKey(ai)) {
+            sxF = ax;
+            syF = ay;
+            break;
+          }
         }
+        if (sxF == null || syF == null) continue;
+        out.add(
+          Tierhalter(
+            id: 'th_${out.length}',
+            name: _namen[rng.nextInt(_namen.length)],
+            land: other.country.code,
+            seed: rng.nextInt(1 << 30),
+            x: nx,
+            y: ny,
+            fx: d[0],
+            fy: d[1],
+            sx: sxF,
+            sy: syF,
+          ),
+        );
+        gesetzt = true;
       }
-      if (sxF == null || syF == null) continue;
-      out.add(
-        Tierhalter(
-          id: 'th_${out.length}',
-          name: _namen[rng.nextInt(_namen.length)],
-          land: other.country.code,
-          seed: rng.nextInt(1 << 30),
-          x: nx,
-          y: ny,
-          fx: d[0],
-          fy: d[1],
-          sx: sxF,
-          sy: syF,
-        ),
-      );
-      break;
     }
   }
   return out;

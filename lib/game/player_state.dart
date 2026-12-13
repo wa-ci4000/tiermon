@@ -30,6 +30,8 @@ class PlayerState {
   final Set<String> besucht;
   /// Gewonnene Forschungsabzeichen (Ländercodes).
   final Set<String> badges;
+  /// Bereits erhaltene Geschenke (NPC-IDs).
+  final Set<String> geschenkt;
   /// Zeitpunkt (ms) des letzten Sieges gegen einen Tierhalter, je Tierhalter-ID.
   final Map<String, int> tierhalterSieg;
   /// Land des zuletzt besuchten Tierarztes, dort startet man nach einer Niederlage.
@@ -55,11 +57,13 @@ class PlayerState {
     Set<String>? seen,
     Set<String>? besucht,
     Set<String>? badges,
+    Set<String>? geschenkt,
     Map<String, int>? tierhalterSieg,
     String? heilCode,
   }) : seen = seen ?? <String>{},
        besucht = besucht ?? <String>{},
        badges = badges ?? <String>{},
+       geschenkt = geschenkt ?? <String>{},
        tierhalterSieg = tierhalterSieg ?? <String, int>{},
        heilCode = heilCode;
 
@@ -95,6 +99,7 @@ class PlayerState {
         'seen': seen.toList(),
         'besucht': besucht.toList(),
       'badges': badges.toList(),
+      'geschenkt': geschenkt.toList(),
       'tierhalterSieg': tierhalterSieg,
       'heilCode': heilCode,
       };
@@ -120,6 +125,7 @@ class PlayerState {
       caught: Set<String>.from(json['caught'] as List<dynamic>),
       besucht: Set<String>.from(json['besucht'] as List<dynamic>? ?? const ['DE']),
       badges: Set<String>.from(json['badges'] as List<dynamic>? ?? const []),
+      geschenkt: Set<String>.from(json['geschenkt'] as List<dynamic>? ?? const []),
       tierhalterSieg: Map<String, int>.from(json['tierhalterSieg'] as Map? ?? const {}),
       heilCode: json['heilCode'] as String?,
       seen: {
@@ -138,6 +144,7 @@ Map<String, dynamic> _creatureToJson(Creature c) => {
       'nickname': c.nickname,
       'renamed': c.renamed,
       'pp': c.pp,
+      'gelernt': c.gelernt.toList(),
     };
 
 Creature? _creatureFromJson(Map<String, dynamic> json, GameData data) {
@@ -148,6 +155,7 @@ Creature? _creatureFromJson(Map<String, dynamic> json, GameData data) {
   creature.nickname = json['nickname'] as String?;
   creature.renamed = json['renamed'] as bool? ?? false;
   creature.pp.addAll(Map<String, int>.from(json['pp'] as Map? ?? const {}));
+  creature.gelernt.addAll(List<String>.from(json['gelernt'] as List<dynamic>? ?? const []));
   return creature;
 }
 

@@ -5,7 +5,7 @@ import '../data/models.dart';
 /// Kachelarten der Overworld. Die Grafik kommt aus dem Atlas (lib/render/tile_assets.dart).
 enum Tile { sea, grass, tall, path, tree, water, rock, cave, building, door, plaza, forest, bridge, deko, landmark, sign }
 
-enum DoorKind { clinic, shop, station, post, research }
+enum DoorKind { clinic, shop, station, post, research, haus }
 
 /// Eine Stadt entspricht einem Land.
 class Town {
@@ -698,6 +698,10 @@ class World {
                 }
               }
               dekoHaeuser.add((ax, ay, rng.nextInt(8)));
+              if (rng.nextDouble() < 0.4 && frei(ax + 1, ay + 3, 1, 1)) {
+                tiles[idx(ax + 1, ay + 3)] = Tile.door;
+                doors[idx(ax + 1, ay + 3)] = DoorKind.haus;
+              }
             }
           } else if (roll < 0.85) {
             for (var y = by; y < by + 8; y++) {

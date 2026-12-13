@@ -195,6 +195,9 @@ class Creature {
 
   String get displayName => nickname ?? species.name;
 
+  /// Zusätzlich gelernte Attacken (von Lehrern außerhalb der Entwicklung).
+  final Set<String> gelernt = {};
+
   /// Verbleibende Einsätze je Attacke-ID. Fehlt ein Eintrag, ist die Attacke voll.
   final Map<String, int> pp = {};
   int ppOf(Attack a) => pp[a.id] ?? a.maxPp;
@@ -225,10 +228,13 @@ class Creature {
   List<Attack> moves(Map<String, Attack> byId) {
     final known = species.learnset.where((e) => e.level <= level).toList();
     final last = known.length > 4 ? known.sublist(known.length - 4) : known;
-    return [
+    final liste = [
       for (final e in last)
         if (byId[e.attackId] != null) byId[e.attackId]!,
+      for (final id in gelernt)
+        if (byId[id] != null) byId[id]!,
     ];
+    return liste.length > 4 ? liste.sublist(liste.length - 4) : liste;
   }
 
   /// Gibt true zurück, wenn das Tier dabei mindestens eine Stufe aufgestiegen ist.

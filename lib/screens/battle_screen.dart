@@ -16,7 +16,11 @@ import '../widgets/strip_frame.dart';
 enum BattleOutcome { won, caught, fled, lost }
 
 /// Anzeigegröße der Kampf-Sprites (64 × 64 Quelle, auf 128 skaliert).
-const double _spriteBox = 256;
+const double _spriteBox = 128;
+/// Platz, in dem ein Tier und seine Angriffsanimation Platz haben.
+const double _boxSize = 260;
+/// Vergrößerung der Angriffsbilder im Kampf.
+const double _attScale = 3.9;
 /// Kantenlänge eines Angriffsbildes nach dem Beschneiden (siehe assets/kampf).
 const int _attFrame = 66;
 
@@ -497,12 +501,14 @@ class _BattleScreenState extends State<BattleScreen> with TickerProviderStateMix
     );
   }
 
+  /// Schatten direkt unter den Füßen des Tieres. Das Tier steht mittig in seinem Bild.
   Widget _ground(Offset center, double width, double height) {
+    final feet = center.dy + 0.28 * _spriteBox;
     return Positioned(
-      left: center.dx - width / 2,
-      top: center.dy + _spriteBox / 2 - height / 2,
-      width: width,
-      height: height,
+      left: center.dx - 0.28 * _spriteBox,
+      top: feet - 0.08 * _spriteBox,
+      width: 0.56 * _spriteBox,
+      height: 0.16 * _spriteBox,
       child: const DecoratedBox(
         decoration: BoxDecoration(color: Color(0x33305A20), shape: BoxShape.circle),
       ),
@@ -511,10 +517,10 @@ class _BattleScreenState extends State<BattleScreen> with TickerProviderStateMix
 
   Widget _placed(Offset center, Widget child) {
     return Positioned(
-      left: center.dx - _spriteBox / 2,
-      top: center.dy - _spriteBox / 2,
-      width: _spriteBox,
-      height: _spriteBox,
+      left: center.dx - _boxSize / 2,
+      top: center.dy - _boxSize / 2,
+      width: _boxSize,
+      height: _boxSize,
       child: child,
     );
   }
@@ -545,7 +551,7 @@ class _BattleScreenState extends State<BattleScreen> with TickerProviderStateMix
             frameH: _attFrame,
             frames: 6,
             frame: frame,
-            scale: _spriteBox / _attFrame * c.stageScale,
+            scale: _attScale * c.stageScale,
           );
         } else {
           image = Image.asset(
@@ -553,14 +559,17 @@ class _BattleScreenState extends State<BattleScreen> with TickerProviderStateMix
             width: _spriteBox * c.stageScale,
             height: _spriteBox * c.stageScale,
             filterQuality: FilterQuality.none,
+            fit: BoxFit.contain,
             errorBuilder: (context, error, stack) => Center(
               child: Text(c.species.emoji, style: const TextStyle(fontSize: 72)),
             ),
           );
         }
-        return Transform.translate(
-          offset: Offset(dx, 0),
-          child: Opacity(opacity: opacity, child: image),
+        return Center(
+          child: Transform.translate(
+            offset: Offset(dx, 0),
+            child: Opacity(opacity: opacity, child: image),
+          ),
         );
       },
     );

@@ -180,6 +180,7 @@ class WorldPainter extends CustomPainter {
           DoorKind.station => 'bahnhof_top',
           DoorKind.shop => 'supermarkt_top',
           DoorKind.research => 'forschungsstation_top',
+          DoorKind.haus => 'postfiliale_top',
         };
         final img = assets.sprites[name];
         if (img == null) continue;

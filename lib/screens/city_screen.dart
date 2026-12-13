@@ -31,6 +31,12 @@ class CityScreen extends StatefulWidget {
   final Future<void> Function()? onWildEncounter;
   /// Forscherin-Kampf. Liefert true, wenn der Spieler gewonnen hat.
   final Future<bool> Function(String trainerName)? onArena;
+  /// Anfangsszene: Gespräche, danach wird automatisch weitergegangen.
+  final List<(String, String)>? introSkript;
+  final VoidCallback? onIntroDone;
+  /// Haustier-Herausforderung und Attacken-Lehrer in Wohnhäusern.
+  final Future<void> Function(String name)? onDuel;
+  final Future<void> Function()? onTeach;
 
   const CityScreen({
     super.key,
@@ -40,6 +46,10 @@ class CityScreen extends StatefulWidget {
     this.startNorth = false,
     this.onWildEncounter,
     this.onArena,
+    this.introSkript,
+    this.onIntroDone,
+    this.onDuel,
+    this.onTeach,
   });
 
   @override
@@ -78,6 +88,9 @@ class _CityScreenState extends State<CityScreen> with TickerProviderStateMixin {
   @override
   void initState() {
     super.initState();
+    if (widget.introSkript != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _runIntro());
+    }
     _x = widget.city.spawnX;
     _y = widget.city.spawnY;
     if (widget.startNorth && widget.city.spawnNordX >= 0) {
@@ -193,6 +206,77 @@ class _CityScreenState extends State<CityScreen> with TickerProviderStateMixin {
     });
   }
 
+  /// Interaktion nur mit der A-Taste: Gespräch mit dem NPC vor einem.
+  void _interact() {
+    if (_busy) return;
+    final npc = _npcAt(_x + widget.player.facingX, _y + widget.player.facingY);
+    if (npc != null) _talk(npc);
+  }
+
+  static const _plauder = [
+    'Im Ort sagt man, bei Nebel kommen die seltenen Tiere an den Waldrand.',
+    'Mein Kater hat heute schon dreimal den Briefträger verjagt.',
+    'Sonntags gibt es hier den besten Apfelkuchen des Landes.',
+    'Die Forscherin im Labor sucht immer neue Proben. Vielleicht hast du etwas für sie?',
+  ];
+
+  Future<void> _sprich(String name, String text) {
+    return showDialog<void>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(name),
+        content: Text(text),
+        actions: [FilledButton(onPressed: () => Navigator.pop(ctx), child: const Text('Weiter'))],
+      ),
+    );
+  }
+
+  Future<void> _giftTalk(CityNpc npc) async {
+    final p = widget.player;
+    if (p.geschenkt.contains(npc.id)) {
+      await _sprich(npc.name, 'Ich habe dir schon etwas gegeben. Viel Glück!');
+      return;
+    }
+    p.geschenkt.add(npc.id);
+    final wahl = npc.id.codeUnits.fold(0, (a, b) => a + b) % 3;
+    if (wahl == 0) {
+      p.nets += 3;
+      await _sprich(npc.name, 'Hier, drei Netze für dich!');
+    } else if (wahl == 1) {
+      p.bait += 2;
+      await _sprich(npc.name, 'Nimm das, zwei Köder!');
+    } else {
+      p.repellentSteps += 20;
+      await _sprich(npc.name, 'Dieses Spray hält wilde Tiere eine Weile von dir fern.');
+    }
+    if (mounted) setState(() {});
+  }
+
+  Future<void> _duelTalk(CityNpc npc) async {
+    final cb = widget.onDuel;
+    if (cb == null) return;
+    final kampf = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(npc.name),
+        content: const Text('Mein Haustier ist bereit! Zeig mir, was du kannst.'),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Später')),
+          FilledButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('Kampf!')),
+        ],
+      ),
+    );
+    if (kampf == true) await cb(npc.name);
+  }
+
+  Future<void> _runIntro() async {
+    for (final (name, text) in widget.introSkript ?? const <(String, String)>[]) {
+      if (!mounted) return;
+      await _sprich(name, text);
+    }
+    if (mounted) widget.onIntroDone?.call();
+  }
+
   bool _move(int dx, int dy) {
     if (_busy) return false;
     if (_walker.busy) return true;
@@ -202,10 +286,8 @@ class _CityScreenState extends State<CityScreen> with TickerProviderStateMixin {
     widget.player.facingX = dx;
     widget.player.facingY = dy;
 
-    final npc = _npcAt(nx, ny);
-    if (npc != null) {
+    if (_npcAt(nx, ny) != null) {
       setState(() {});
-      _talk(npc);
       return false;
     }
     if (!city.isWalkable(nx, ny)) {
@@ -268,6 +350,14 @@ class _CityScreenState extends State<CityScreen> with TickerProviderStateMixin {
         await _starterTalk(npc);
       case 'arena':
         await _arenaTalk(npc);
+      case 'gift':
+        await _giftTalk(npc);
+      case 'chat':
+        await _sprich(npc.name, _plauder[npc.id.codeUnits.fold(0, (a, b) => a + b) % _plauder.length]);
+      case 'teach':
+        await widget.onTeach?.call();
+      case 'duel':
+        await _duelTalk(npc);
     }
   }
 
@@ -638,6 +728,12 @@ class _CityScreenState extends State<CityScreen> with TickerProviderStateMixin {
             child: Row(
               children: [
                 DPad(onMove: _move),
+                const SizedBox(width: 16),
+                FilledButton(
+                  onPressed: _interact,
+                  style: FilledButton.styleFrom(minimumSize: const Size(64, 64), shape: const CircleBorder()),
+                  child: const Text('A', style: TextStyle(fontSize: 20)),
+                ),
                 const SizedBox(width: 16),
                 Expanded(
                   child: Text(
