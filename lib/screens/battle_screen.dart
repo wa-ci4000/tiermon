@@ -18,7 +18,7 @@ enum BattleOutcome { won, caught, fled, lost }
 /// Anzeigegröße der Kampf-Sprites (64 × 64 Quelle, auf 128 skaliert).
 const double _spriteBox = 256;
 /// Kantenlänge eines Angriffsbildes nach dem Beschneiden (siehe assets/kampf).
-const double _attFrame = 66;
+const int _attFrame = 66;
 
 /// Rundenbasierter Kampf mit Attacken, Gattungen und Animation.
 class BattleScreen extends StatefulWidget {
