@@ -57,8 +57,7 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
   final Map<String, DateTime> _bannerZuletzt = {};
   String _bannerTitle = '';
   String? _bannerSub;
-  bool _bannerVisible = false;
-  Timer? _bannerTimer;
+  int _bannerSerial = 0;
   late final AnimationController _fishCtrl = AnimationController(vsync: this, duration: const Duration(milliseconds: 1400));
   Offset? _bobber;
   late final SmoothWalker _walker = SmoothWalker(this);
@@ -72,7 +71,6 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
     _fishCtrl.dispose();
     _walker.dispose();
     _toastTimer?.cancel();
-    _bannerTimer?.cancel();
     super.dispose();
   }
 
@@ -140,14 +138,10 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
 
   /// Kurzes Banner oben: Ländername beim Betreten, Name des Naturgebiets.
   void _showBanner(String title, [String? sub]) {
-    _bannerTimer?.cancel();
     setState(() {
       _bannerTitle = title;
       _bannerSub = sub;
-      _bannerVisible = true;
-    });
-    _bannerTimer = Timer(const Duration(milliseconds: 2400), () {
-      if (mounted) setState(() => _bannerVisible = false);
+      _bannerSerial++;
     });
   }
 
@@ -933,14 +927,15 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
               right: 12,
               child: IgnorePointer(child: ToastBubble(text: _toast, visible: _toastVisible)),
             ),
-            Positioned(
-              top: 52,
-              left: 24,
-              right: 24,
-              child: IgnorePointer(
-                child: _BannerView(title: _bannerTitle, sub: _bannerSub, visible: _bannerVisible),
+            if (_bannerSerial > 0)
+              Positioned(
+                top: 52,
+                left: 24,
+                right: 24,
+                child: IgnorePointer(
+                  child: _FlyingBanner(key: ValueKey(_bannerSerial), title: _bannerTitle, sub: _bannerSub),
+                ),
               ),
-            ),
             Positioned(
               top: 4,
               right: 4,
@@ -981,37 +976,67 @@ class _Hud extends StatelessWidget {
   }
 }
 
-/// Banner oben im Bild: Ländername beim Betreten eines Landes oder Name eines Naturgebiets.
-class _BannerView extends StatelessWidget {
+/// Kurzer Banner oben: fliegt von links ein, steht kurz in der Mitte und fliegt nach rechts aus.
+class _FlyingBanner extends StatefulWidget {
   final String title;
   final String? sub;
-  final bool visible;
 
-  const _BannerView({required this.title, this.sub, required this.visible});
+  const _FlyingBanner({super.key, required this.title, this.sub});
+
+  @override
+  State<_FlyingBanner> createState() => _FlyingBannerState();
+}
+
+class _FlyingBannerState extends State<_FlyingBanner> with SingleTickerProviderStateMixin {
+  late final AnimationController _c = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 2200),
+  )..forward();
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
-    return AnimatedOpacity(
-      opacity: visible ? 1 : 0,
-      duration: const Duration(milliseconds: 350),
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
-        decoration: BoxDecoration(
-          color: const Color(0xE6263238),
-          borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: const Color(0xFFFFD54F), width: 2),
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              title,
-              textAlign: TextAlign.center,
-              style: const TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.bold),
-            ),
-            if (sub != null)
-              Text(sub!, style: const TextStyle(color: Color(0xFFFFD54F), fontSize: 13)),
-          ],
+    final breite = MediaQuery.of(context).size.width;
+    return AnimatedBuilder(
+      animation: _c,
+      builder: (context, child) {
+        final t = _c.value;
+        final double dx;
+        if (t < 0.3) {
+          dx = -breite * (1 - Curves.easeOut.transform(t / 0.3));
+        } else if (t < 0.7) {
+          dx = 0;
+        } else {
+          dx = breite * Curves.easeIn.transform((t - 0.7) / 0.3);
+        }
+        return Transform.translate(offset: Offset(dx, 0), child: child);
+      },
+      child: Align(
+        alignment: Alignment.center,
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
+          decoration: BoxDecoration(
+            color: const Color(0xE6263238),
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(color: const Color(0xFFFFD54F), width: 2),
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                widget.title,
+                textAlign: TextAlign.center,
+                style: const TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.bold),
+              ),
+              if (widget.sub != null)
+                Text(widget.sub!, style: const TextStyle(color: Color(0xFFFFD54F), fontSize: 13)),
+            ],
+          ),
         ),
       ),
     );
