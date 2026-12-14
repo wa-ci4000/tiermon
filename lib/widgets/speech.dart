@@ -55,11 +55,12 @@ Future<T?> dialogUnten<T>({
     barrierLabel: 'Dialog',
     barrierColor: Colors.transparent,
     transitionDuration: const Duration(milliseconds: 220),
-    pageBuilder: (ctx, a1, a2) => SafeArea(
+    pageBuilder: (ctx, a1, a2) => Padding(
+      padding: EdgeInsets.only(top: MediaQuery.of(ctx).padding.top + kToolbarHeight),
       child: Align(
-        alignment: Alignment.bottomCenter,
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
+        alignment: Alignment.topCenter,
+        child: FractionallySizedBox(
+          widthFactor: 0.95,
           child: Material(color: Colors.transparent, child: builder(ctx)),
         ),
       ),

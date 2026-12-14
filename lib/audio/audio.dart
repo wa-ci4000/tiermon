@@ -47,6 +47,8 @@ class Audio {
   Audio._();
 
   final AudioPlayer _music = AudioPlayer();
+  /// Töne und Tierlaute spielen mit, ohne die Hintergrundmusik zu unterbrechen.
+  static final _effektKontext = AudioContextConfig(focus: AudioContextConfigFocus.mixWithOthers).build();
   String? _scene;
 
   /// Szenen: 'karte', 'stadt', 'innenraum', 'kampf'.
@@ -76,6 +78,7 @@ class Audio {
   Future<void> sfx(String name) async {
     try {
       final player = AudioPlayer();
+      await player.setAudioContext(_effektKontext);
       await player.play(AssetSource('audio/sfx/${name.contains('.') ? name : '$name.ogg'}'));
       player.onPlayerComplete.first.then((_) => player.dispose());
     } catch (_) {}
