@@ -92,6 +92,7 @@ class Audio {
     }
     try {
       final player = AudioPlayer();
+      await player.setAudioContext(_effektKontext);
       await player.play(AssetSource('laute/$animalId.ogg'), volume: 0.9);
       player.onPlayerComplete.first.then((_) => player.dispose());
     } catch (_) {
