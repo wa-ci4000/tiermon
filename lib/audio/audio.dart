@@ -50,12 +50,25 @@ class Audio {
   String? _scene;
 
   /// Szenen: 'karte', 'stadt', 'innenraum', 'kampf'.
+  String? _vorher;
+
+  String _datei(String scene) {
+    if (scene == 'kampf') return 'kampf_atlas.mp3';
+    if (scene == 'karte_a') return 'karte_a.mp3';
+    if (scene == 'karte_b') return 'karte_b.mp3';
+    return '$scene.ogg';
+  }
+
+  /// Zurück zur Musik vor dem Kampf.
+  Future<void> zurueck() => setScene(_vorher ?? 'karte_a');
+
   Future<void> setScene(String scene) async {
     if (_scene == scene) return;
+    if (scene == 'kampf') _vorher = _scene;
     _scene = scene;
     try {
       await _music.setReleaseMode(ReleaseMode.loop);
-      await _music.play(AssetSource('audio/loops/$scene.ogg'), volume: 0.5);
+      await _music.play(AssetSource('audio/loops/${_datei(scene)}'), volume: 0.5);
     } catch (_) {}
   }
 
@@ -63,7 +76,7 @@ class Audio {
   Future<void> sfx(String name) async {
     try {
       final player = AudioPlayer();
-      await player.play(AssetSource('audio/sfx/$name.ogg'));
+      await player.play(AssetSource('audio/sfx/${name.contains('.') ? name : '$name.ogg'}'));
       player.onPlayerComplete.first.then((_) => player.dispose());
     } catch (_) {}
   }

@@ -751,6 +751,27 @@ class World {
       }
     }
 
+    // Wohnhäuser mit Tür: mehrere frei stehende Häuser pro Land, Tür zur Straße hin.
+    for (final t in towns) {
+      var gebaut = 0;
+      for (var versuch = 0; versuch < 600 && gebaut < 4; versuch++) {
+        final ax = t.cx + rng.nextInt(33) - 16;
+        final ay = t.cy + rng.nextInt(25) - 12;
+        if (!frei(ax, ay, 3, 4)) continue;
+        if (!frei(ax + 1, ay + 3, 1, 2)) continue;
+        if (towns.any((o) => (o.entryX - ax).abs() + (o.entryY - ay).abs() < 6)) continue;
+        for (var y = ay; y < ay + 3; y++) {
+          for (var x = ax; x < ax + 3; x++) {
+            tiles[idx(x, y)] = Tile.deko;
+          }
+        }
+        dekoHaeuser.add((ax, ay, rng.nextInt(8)));
+        tiles[idx(ax + 1, ay + 3)] = Tile.door;
+        doors[idx(ax + 1, ay + 3)] = DoorKind.haus;
+        gebaut++;
+      }
+    }
+
     // Naturgebiete: abgegrenzte Wald- und Berglandschaften genau auf einer Ländergrenze, an der eine Route
     // hindurchführt. Die Route ist der Eingang, Fels umgibt das Gebiet. Es verbindet beide Länder.
     final zones = <int, NaturGebiet>{};

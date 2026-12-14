@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 
 import '../data/game_data.dart';
 import '../audio/audio.dart';
+import '../widgets/speech.dart';
 import '../data/models.dart';
 import '../data/texte.dart';
 import '../render/transitions.dart';
@@ -59,6 +60,8 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
   String? _bannerSub;
   int _bannerSerial = 0;
   bool _warNacht = false;
+  bool _bannerAktiv = false;
+  Timer? _bannerTimer;
   Timer? _nachtTimer;
   int _lastDoorIdx = 0;
   String _lastDoorLand = 'DE';
@@ -76,6 +79,7 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
     _walker.dispose();
     _toastTimer?.cancel();
     _nachtTimer?.cancel();
+    _bannerTimer?.cancel();
     super.dispose();
   }
 
@@ -94,6 +98,7 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
       if (mounted) setState(() {});
     });
     WidgetsBinding.instance.addPostFrameCallback((_) {
+      Audio.instance.setScene(_musikFuer(_world.startTown.country.code));
       if (mounted && _warNacht) _showBanner('Es ist Nacht.');
     });
     _init();
@@ -155,10 +160,15 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
 
   /// Kurzes Banner oben: Ländername beim Betreten, Name des Naturgebiets.
   void _showBanner(String title, [String? sub]) {
+    _bannerTimer?.cancel();
     setState(() {
       _bannerTitle = title;
       _bannerSub = sub;
       _bannerSerial++;
+      _bannerAktiv = true;
+    });
+    _bannerTimer = Timer(const Duration(milliseconds: 2600), () {
+      if (mounted) setState(() => _bannerAktiv = false);
     });
   }
 
@@ -253,6 +263,11 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
       _showBannerOnce('land:${region.country.code}', region.country.name);
     }
 
+    if (_tutorialGras && _world.tileAt(nx, ny) == Tile.tall) {
+      _tutorialGras = false;
+      _grasTutorial();
+    }
+
     final zone = _world.zones[_world.indexOf(nx, ny)];
     if (zone?.name != _zoneLast) {
       _zoneLast = zone?.name;
@@ -312,6 +327,157 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
   }
 
   /// Betritt eine Höhle. Der Ausgang bestimmt, wo man wieder herauskommt: Nord oder Süd.
+  bool _tutorialGras = false;
+  Offset? _begleiter;
+  final Set<DoorKind> _erklaert = {};
+
+  static String _musikFuer(String code) => code.codeUnits.fold(0, (a, b) => a + b) % 2 == 0 ? 'karte_a' : 'karte_b';
+
+  String _erklaerung(DoorKind k) => switch (k) {
+        DoorKind.clinic => 'Das ist die Tierarztpraxis. Hier heilst du deine Tiere, wenn sie erschöpft sind.',
+        DoorKind.post => 'Die Post. Hier tauschst du Tiere zwischen deinem Team und dem Gehege.',
+        DoorKind.shop => 'Der Supermarkt. Netze, Köder und Abwehrspray bekommst du hier.',
+        DoorKind.station => 'Der Bahnhof. Von hier reist du schnell zu Ländern, die du schon besucht hast.',
+        DoorKind.research => 'Die Forschungsstation. Hier wartet eine Forscherin auf einen Kampf um ihr Abzeichen.',
+        DoorKind.haus => 'Ein Wohnhaus. Hier wohnen Menschen, die dir etwas schenken, erzählen, Attacken beibringen oder dich zum Kampf herausfordern.',
+      };
+
+  /// Breitensuche im Land (ohne Engpässe und Naturgebiete).
+  ({Map<int, int> dist, Map<int, int> prev}) _suche(int sx, int sy, String land) {
+    final start = _world.indexOf(sx, sy);
+    final dist = <int, int>{start: 0};
+    final prev = <int, int>{};
+    final q = <int>[start];
+    var h = 0;
+    while (h < q.length) {
+      final cur = q[h++];
+      final x = cur % _world.width;
+      final y = cur ~/ _world.width;
+      for (final d in const [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        final nx = x + d[0];
+        final ny = y + d[1];
+        if (!_world.inBounds(nx, ny)) continue;
+        final ni = _world.indexOf(nx, ny);
+        if (dist.containsKey(ni)) continue;
+        if (!World.isWalkable(_world.tileAt(nx, ny))) continue;
+        if (_world.regionAt(nx, ny).country.code != land) continue;
+        if (_world.gates.containsKey(ni) || _world.zones.containsKey(ni)) continue;
+        dist[ni] = dist[cur]! + 1;
+        prev[ni] = cur;
+        q.add(ni);
+      }
+    }
+    return (dist: dist, prev: prev);
+  }
+
+  /// Weg zum am weitesten entfernten Punkt des Landes, Schritt für Schritt.
+  List<(int, int)> _introWeg(PlayerState p, String land) {
+    final s = _suche(p.x, p.y, land);
+    final start = _world.indexOf(p.x, p.y);
+    var ziel = start;
+    var best = -1;
+    s.dist.forEach((i, d) {
+      if (d > best) {
+        best = d;
+        ziel = i;
+      }
+    });
+    final weg = <(int, int)>[];
+    var c = ziel;
+    while (c != start) {
+      weg.add((c % _world.width, c ~/ _world.width));
+      c = s.prev[c]!;
+    }
+    return weg.reversed.toList();
+  }
+
+  /// Oma Ilse begleitet den Spieler zum Gehege und erklärt unterwegs die Gebäude.
+  Future<void> _introWalk(PlayerState player) async {
+    final land = _world.startTown.country.code;
+    final weg = _introWeg(player, land);
+    _busy = true;
+    if (mounted) setState(() => _begleiter = Offset(player.x + 0.5, player.y + 0.5));
+    for (final (nx, ny) in weg) {
+      if (!mounted) return;
+      for (final d in const [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        final kind = _world.doorAt(nx + d[0], ny + d[1]);
+        if (kind != null && !_erklaert.contains(kind)) {
+          _erklaert.add(kind);
+          await sprich(context, 'Oma Ilse', _erklaerung(kind));
+        }
+      }
+      final vorher = Offset(player.x + 0.5, player.y + 0.5);
+      setState(() {
+        _walker.step(vorher, Offset(nx + 0.5, ny + 0.5));
+        player.x = nx;
+        player.y = ny;
+        _begleiter = vorher;
+      });
+      await Future<void>.delayed(const Duration(milliseconds: 260));
+    }
+    if (!mounted) return;
+    await sprich(context, 'Oma Ilse', 'Da sind wir! Hier ist das Gehege. Such dir dein erstes Tier aus.');
+    await _openGehege(player);
+    if (!mounted) return;
+    _busy = false;
+    _tutorialGras = true;
+    setState(() => _begleiter = null);
+  }
+
+  /// Erster Schritt ins hohe Gras: Oma warnt und bietet die Demo an.
+  Future<void> _grasTutorial() async {
+    final player = _player;
+    if (player == null) return;
+    setState(() => _begleiter = Offset(player.x + 0.5, player.y + 1.5));
+    final ja = await dialogUnten<int>(
+      context: context,
+      barrierDismissible: false,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Oma Ilse'),
+        content: TypeText('Pass auf im hohen Gras! Dort leben wilde Tiere. Soll ich dir zeigen, wie man sie fängt?'),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx, 1), child: const Text('Nein danke')),
+          FilledButton(onPressed: () => Navigator.pop(ctx, 0), child: const Text('Ja, bitte')),
+        ],
+      ),
+    );
+    if (ja == 0) {
+      await _demoFang();
+    } else {
+      await sprich(context, 'Oma Ilse', 'Dann viel Glück! Ich bin im Haus, falls du mich brauchst.');
+    }
+    if (mounted) setState(() => _begleiter = null);
+  }
+
+  /// Demo-Kampf: ein Tier wird mit dem Netz gefangen, es gehört danach nicht zum Team.
+  Future<void> _demoFang() async {
+    final player = _player;
+    if (player == null) return;
+    final pool = widget.data.nativeAnimals('DE').where((a) => a.rarity <= 1).toList();
+    if (pool.isEmpty) return;
+    final tier = pool[_rng.nextInt(pool.length)];
+    final wild = Creature(species: tier, level: 2);
+    final outcome = await Navigator.of(context).push<BattleOutcome>(
+      MaterialPageRoute(
+        builder: (_) => BattleScreen(
+          player: player,
+          data: widget.data,
+          wild: wild,
+          rng: Random(),
+          demo: true,
+        ),
+      ),
+    );
+    if (!mounted) return;
+    await sprich(
+      context,
+      'Oma Ilse',
+      outcome == BattleOutcome.caught
+          ? 'So fängt man Tiere. Das war nur eine Demo, das Tier gehört nicht zu deinem Team.'
+          : 'Nicht schlimm. Probier es später noch einmal!',
+    );
+  }
+
   /// Tierhalter und das Tier, das gerade auf den Spieler zuläuft.
   List<Tierhalter> _tierhalter = const [];
   String? _alarmId;
@@ -374,11 +540,11 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
     if (_revancheBereit(t)) {
       await _tierhalterGespraech(t, erstmals: false);
     } else {
-      await showDialog<void>(
+      await dialogUnten<void>(
         context: context,
         builder: (ctx) => AlertDialog(
           title: Text('Tierhalter ${t.name}'),
-          content: const Text('Meine Tiere erholen sich noch. Komm morgen wieder!'),
+          content: TypeText('Meine Tiere erholen sich noch. Komm morgen wieder!'),
           actions: [FilledButton(onPressed: () => Navigator.pop(ctx), child: const Text('Okay'))],
         ),
       );
@@ -387,11 +553,11 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
   }
 
   Future<void> _tierhalterGespraech(Tierhalter t, {required bool erstmals}) async {
-    final kampf = await showDialog<bool>(
+    final kampf = await dialogUnten<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
         title: Text('Tierhalter ${t.name}'),
-        content: Text(
+        content: TypeText(
           erstmals
               ? 'Hey, du! Zeig mir, was deine Tiere können!'
               : 'Meine Tiere sind wieder fit. Dieses Mal besiege ich dich!',
@@ -471,7 +637,7 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
           ],
           onIntroDone: () {
             Navigator.of(context).pop();
-            _openGehege(player);
+            _introWalk(player);
           },
         ),
       ),
@@ -558,7 +724,7 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
     );
     if (!mounted) return;
     _busy = false;
-    Audio.instance.setScene('karte');
+    Audio.instance.setScene(_musikFuer(_world.regionAt(_player?.x ?? 0, _player?.y ?? 0).country.code));
     if (result == 'X' || result == 'Y') {
       final partner = _world.caveLinkPartner[idx] ?? idx;
       final isB = _world.caveIsB.contains(idx);
@@ -606,7 +772,7 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
     await Navigator.of(context).push(
       MaterialPageRoute(builder: (_) => CityScreen(city: city, player: player)),
     );
-    Audio.instance.setScene('karte');
+    Audio.instance.setScene(_musikFuer(_world.regionAt(_player?.x ?? 0, _player?.y ?? 0).country.code));
     if (!mounted) return;
     _busy = false;
     await SaveStore.save(player);
@@ -655,7 +821,7 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
     );
     if (!mounted) return;
     _busy = false;
-    Audio.instance.setScene('karte');
+    Audio.instance.setScene(_musikFuer(_world.regionAt(_player?.x ?? 0, _player?.y ?? 0).country.code));
     await SaveStore.save(player);
     setState(() {});
   }
@@ -699,7 +865,7 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
   }
 
   void _showBadges(PlayerState p) {
-    showDialog<void>(
+    dialogUnten<void>(
       context: context,
       builder: (ctx) => AlertDialog(
         title: Text('Forschungsabzeichen ${p.badges.length}/32'),
@@ -726,11 +892,11 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
 
   /// Engpass-Wächter: schickt Reisende mit zu niedrigem Level zurück.
   void _gateTalk(Country land, int need) {
-    showDialog<void>(
+    dialogUnten<void>(
       context: context,
       builder: (ctx) => AlertDialog(
         title: Text('Grenzwache: ${land.name}'),
-        content: Text(
+        content: TypeText(
           'Halt! Hier kommst du nur mit einem Tier mindestens der Stufe $need weiter.\n\n'
           'Kehr um, trainiere deine Tiere und komm wieder.',
         ),
@@ -752,7 +918,7 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
     final ziele = widget.data.countries
         .where((c) => c.code != here.country.code && player.besucht.contains(c.code))
         .toList();
-    showDialog<void>(
+    dialogUnten<void>(
       context: context,
       builder: (ctx) => SimpleDialog(
         title: const Text('Bahnhof – Schnellreise'),
@@ -878,7 +1044,7 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
     );
     if (!mounted) return;
     _busy = false;
-    Audio.instance.setScene('karte');
+    Audio.instance.setScene(_musikFuer(_world.regionAt(_player?.x ?? 0, _player?.y ?? 0).country.code));
 
     if (outcome == BattleOutcome.lost) {
       Navigator.of(context).popUntil((r) => r.isFirst);
@@ -902,11 +1068,11 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
   }
 
   void _showGoal() {
-    showDialog<void>(
+    dialogUnten<void>(
       context: context,
       builder: (ctx) => AlertDialog(
         title: Text(Texte.hauptzielTitel()),
-        content: Text(Texte.hauptzielText()),
+        content: TypeText(Texte.hauptzielText()),
         actions: [
           TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Schließen')),
         ],
@@ -1013,7 +1179,9 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
     }
     final regionName = _world.regionAt(player.x, player.y).country.name;
 
-    return Scaffold(
+    return Stack(
+      children: [
+Scaffold(
       backgroundColor: const Color(0xFF1B3B1F),
       body: SafeArea(
         child: Stack(
@@ -1031,18 +1199,13 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
                     bobber: _bobber,
                     bobT: _fishCtrl.value,
                     trainers: _tierhalter,
+                    begleiter: _begleiter,
                     alarmId: _alarmId,
                     nightAlpha: 0,
                   ),
                 ),
               ),
             ),
-            if (_nachtAlpha() > 0)
-              Positioned.fill(
-                child: IgnorePointer(
-                  child: ColoredBox(color: Color.fromRGBO(8, 16, 48, _nachtAlpha())),
-                ),
-              ),
             Positioned(
               top: 8,
               left: 8,
@@ -1059,7 +1222,7 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
               right: 12,
               child: IgnorePointer(child: ToastBubble(text: _toast, visible: _toastVisible)),
             ),
-            if (_bannerSerial > 0)
+            if (_bannerAktiv)
               Positioned(
                 top: 52,
                 left: 0,
@@ -1086,6 +1249,14 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
           ],
         ),
       ),
+    ),
+      if (_nachtAlpha() > 0)
+        Positioned.fill(
+          child: IgnorePointer(
+            child: ColoredBox(color: Color.fromRGBO(8, 16, 48, _nachtAlpha())),
+          ),
+        ),
+      ],
     );
   }
 }

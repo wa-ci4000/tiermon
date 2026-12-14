@@ -8,6 +8,7 @@ import '../game/city.dart';
 import '../game/player_state.dart';
 import '../widgets/animal_sprite.dart';
 import '../audio/audio.dart';
+import '../widgets/speech.dart';
 import '../data/texte.dart';
 import '../game/shop.dart';
 import '../render/tile_assets.dart';
@@ -165,7 +166,7 @@ class _CityScreenState extends State<CityScreen> with TickerProviderStateMixin {
       _snack('Du hast schon ein Starttier.');
       return;
     }
-    final yes = await showDialog<bool>(
+    final yes = await dialogUnten<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
         title: Text(npc.name),
@@ -221,11 +222,11 @@ class _CityScreenState extends State<CityScreen> with TickerProviderStateMixin {
   ];
 
   Future<void> _sprich(String name, String text) {
-    return showDialog<void>(
+    return dialogUnten<void>(
       context: context,
       builder: (ctx) => AlertDialog(
         title: Text(name),
-        content: Text(text),
+        content: TypeText(text),
         actions: [FilledButton(onPressed: () => Navigator.pop(ctx), child: const Text('Weiter'))],
       ),
     );
@@ -255,11 +256,11 @@ class _CityScreenState extends State<CityScreen> with TickerProviderStateMixin {
   Future<void> _duelTalk(CityNpc npc) async {
     final cb = widget.onDuel;
     if (cb == null) return;
-    final kampf = await showDialog<bool>(
+    final kampf = await dialogUnten<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
         title: Text(npc.name),
-        content: const Text('Mein Haustier ist bereit! Zeig mir, was du kannst.'),
+        content: TypeText('Mein Haustier ist bereit! Zeig mir, was du kannst.'),
         actions: [
           TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Später')),
           FilledButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('Kampf!')),
@@ -364,11 +365,11 @@ class _CityScreenState extends State<CityScreen> with TickerProviderStateMixin {
   Future<void> _arenaTalk(CityNpc npc) async {
     final cb = widget.onArena;
     if (cb == null) return;
-    final kampf = await showDialog<bool>(
+    final kampf = await dialogUnten<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
         title: Text(npc.name),
-        content: const Text(
+        content: TypeText(
           'Du willst ein Forschungsabzeichen? Dann zeig mir, was deine Tiere können. '
           'Drei gegen drei, eins nach dem anderen.',
         ),
@@ -381,11 +382,11 @@ class _CityScreenState extends State<CityScreen> with TickerProviderStateMixin {
     if (kampf != true || !mounted) return;
     final won = await cb(npc.name);
     if (!mounted || !won) return;
-    await showDialog<void>(
+    await dialogUnten<void>(
       context: context,
       builder: (ctx) => AlertDialog(
         title: const Text('Forschungsabzeichen'),
-        content: Text('${npc.name} überreicht dir das Abzeichen. Es ist jetzt in deiner Sammlung.'),
+        content: TypeText('${npc.name} überreicht dir das Abzeichen. Es ist jetzt in deiner Sammlung.'),
         actions: [FilledButton(onPressed: () => Navigator.pop(ctx), child: const Text('Danke'))],
       ),
     );
@@ -393,11 +394,11 @@ class _CityScreenState extends State<CityScreen> with TickerProviderStateMixin {
 
   Future<void> _homeTalk(CityNpc npc) async {
     final player = widget.player;
-    await showDialog<void>(
+    await dialogUnten<void>(
       context: context,
       builder: (ctx) => AlertDialog(
         title: Text(npc.name),
-        content: Text(
+        content: TypeText(
           '${Texte.dialog(npc.id).join("\n\n")}\n\nDu hast ${player.party.length}/6 Tiere im Team und ${player.box.length} im Gehege.',
         ),
         actions: [
@@ -410,7 +411,7 @@ class _CityScreenState extends State<CityScreen> with TickerProviderStateMixin {
   /// Kassiererin: Liste der Artikel mit Kaufknöpfen.
   Future<void> _shopTalk(CityNpc npc) async {
     final player = widget.player;
-    await showDialog<void>(
+    await dialogUnten<void>(
       context: context,
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setDialog) => AlertDialog(
@@ -459,11 +460,11 @@ class _CityScreenState extends State<CityScreen> with TickerProviderStateMixin {
 
   Future<bool> _ask(String title, String question, String yesLabel, String noLabel) async {
     Audio.instance.sfx('menue');
-    final result = await showDialog<bool>(
+    final result = await dialogUnten<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
         title: Text(title),
-        content: Text(question),
+        content: TypeText(question),
         actions: [
           TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(noLabel)),
           FilledButton(onPressed: () => Navigator.pop(ctx, true), child: Text(yesLabel)),
@@ -515,7 +516,7 @@ class _CityScreenState extends State<CityScreen> with TickerProviderStateMixin {
   }
 
   Future<int?> _pick(String title, List<Creature> list) {
-    return showDialog<int>(
+    return dialogUnten<int>(
       context: context,
       builder: (ctx) => SimpleDialog(
         title: Text(title),

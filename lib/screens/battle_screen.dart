@@ -33,6 +33,8 @@ class BattleScreen extends StatefulWidget {
   /// Team der Forscherin. Ist es gesetzt, ist der Kampf ein Trainerkampf: kein Fangen, keine Flucht.
   final List<Creature>? trainerTeam;
   final String? trainerName;
+  /// Demo beim Tutorial: der Fang gelingt immer, das Tier kommt nicht ins Team.
+  final bool demo;
 
   const BattleScreen({
     super.key,
@@ -42,6 +44,7 @@ class BattleScreen extends StatefulWidget {
     required this.rng,
     this.trainerTeam,
     this.trainerName,
+    this.demo = false,
   });
 
   @override
@@ -130,6 +133,7 @@ class _BattleScreenState extends State<BattleScreen> with TickerProviderStateMix
     _net.dispose();
     _bait.dispose();
     _type.dispose();
+    Audio.instance.zurueck();
     super.dispose();
   }
 
@@ -372,7 +376,7 @@ class _BattleScreenState extends State<BattleScreen> with TickerProviderStateMix
     );
     _baitActive = false;
 
-    if (widget.rng.nextDouble() < chance) {
+    if (widget.demo || widget.rng.nextDouble() < chance) {
       Audio.instance.sfx('fangen');
       setState(() {
         _busy = false;
@@ -392,6 +396,12 @@ class _BattleScreenState extends State<BattleScreen> with TickerProviderStateMix
   }
 
   void _catchWild() {
+    Audio.instance.sfx('erfolg.wav');
+    if (widget.demo) {
+      _outcome = BattleOutcome.caught;
+      _add('${_wild.species.name} ist gefangen! (Demo: Das Tier gehört nicht zu deinem Team.)');
+      return;
+    }
     if (widget.player.party.length < 6) {
       widget.player.party.add(_wild);
     } else {
@@ -438,7 +448,7 @@ class _BattleScreenState extends State<BattleScreen> with TickerProviderStateMix
   Future<void> _flee() async {
     if (_busy || _over) return;
     final chance = fleeChance(playerSpeed: effectiveSpeed(_active), wildSpeed: effectiveSpeed(_wild));
-    if (widget.rng.nextDouble() < chance) {
+    if (widget.demo || widget.rng.nextDouble() < chance) {
       setState(() {
         _outcome = BattleOutcome.fled;
         _add('Flucht gelungen!');

@@ -28,6 +28,8 @@ class WorldPainter extends CustomPainter {
   final List<Tierhalter> trainers;
   final String? alarmId;
   final double nightAlpha;
+  /// Position der Begleiterin Oma Ilse (Tutorial), oder null.
+  final Offset? begleiter;
   final Paint _paint = Paint()..filterQuality = FilterQuality.none;
 
   WorldPainter({
@@ -41,6 +43,7 @@ class WorldPainter extends CustomPainter {
     this.trainers = const [],
     this.alarmId,
     this.nightAlpha = 0,
+    this.begleiter,
   });
 
   @override
@@ -77,6 +80,17 @@ class WorldPainter extends CustomPainter {
     _drawPlayer(canvas, assets);
     _drawRod(canvas);
     _drawTrainers(canvas, assets, x0, x1, y0, y1);
+    final oma = begleiter;
+    if (oma != null) {
+      assets.drawSheetFrame(
+        canvas,
+        'oma_ilse',
+        0,
+        sheetRowFor(dx: 0, dy: 1),
+        Rect.fromLTWH((oma.dx - 0.5) * tileSize, (oma.dy - 0.5) * tileSize, tileSize, tileSize),
+        _paint,
+      );
+    }
 
     canvas.restore();
     if (nightAlpha > 0) {
