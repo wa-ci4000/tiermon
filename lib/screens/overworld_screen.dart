@@ -370,20 +370,49 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
     return (dist: dist, prev: prev);
   }
 
-  /// Weg zum am weitesten entfernten Punkt des Landes, Schritt für Schritt.
-  List<(int, int)> _introWeg(PlayerState p, String land) {
+  /// Nächstgelegene Tür einer Art im Land, die von der Spielerposition aus erreichbar ist.
+  int? _naechsteTuer(PlayerState p, DoorKind kind) {
+    final land = _world.regionAt(p.x, p.y).country.code;
     final s = _suche(p.x, p.y, land);
-    final start = _world.indexOf(p.x, p.y);
-    var ziel = start;
-    var best = -1;
-    s.dist.forEach((i, d) {
-      if (d > best) {
-        best = d;
-        ziel = i;
+    int? best;
+    var bestD = 1 << 30;
+    _world.doors.forEach((idx, k) {
+      if (k != kind) return;
+      final x = idx % _world.width;
+      final y = idx ~/ _world.width;
+      for (final n in const [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        if (!_world.inBounds(x + n[0], y + n[1])) continue;
+        final d = s.dist[_world.indexOf(x + n[0], y + n[1])];
+        if (d != null && d < bestD) {
+          bestD = d;
+          best = idx;
+        }
       }
     });
+    return best;
+  }
+
+  /// Weg zu einer Tür: endet auf dem Feld davor.
+  List<(int, int)> _wegZu(PlayerState p, int tuer) {
+    final land = _world.regionAt(p.x, p.y).country.code;
+    final s = _suche(p.x, p.y, land);
+    final start = _world.indexOf(p.x, p.y);
+    final tx = tuer % _world.width;
+    final ty = tuer ~/ _world.width;
+    int? ende;
+    var bestD = 1 << 30;
+    for (final n in const [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+      if (!_world.inBounds(tx + n[0], ty + n[1])) continue;
+      final ni = _world.indexOf(tx + n[0], ty + n[1]);
+      final d = s.dist[ni];
+      if (d != null && d < bestD) {
+        bestD = d;
+        ende = ni;
+      }
+    }
+    if (ende == null) return [];
     final weg = <(int, int)>[];
-    var c = ziel;
+    var c = ende;
     while (c != start) {
       weg.add((c % _world.width, c ~/ _world.width));
       c = s.prev[c]!;
@@ -391,21 +420,10 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
     return weg.reversed.toList();
   }
 
-  /// Oma Ilse begleitet den Spieler zum Gehege und erklärt unterwegs die Gebäude.
-  Future<void> _introWalk(PlayerState player) async {
-    final land = _world.startTown.country.code;
-    final weg = _introWeg(player, land);
-    _busy = true;
-    if (mounted) setState(() => _begleiter = Offset(player.x + 0.5, player.y + 0.5));
+  /// Oma Ilse läuft Schritt für Schritt mit dem Spieler mit.
+  Future<void> _laufe(List<(int, int)> weg, PlayerState player) async {
     for (final (nx, ny) in weg) {
       if (!mounted) return;
-      for (final d in const [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
-        final kind = _world.doorAt(nx + d[0], ny + d[1]);
-        if (kind != null && !_erklaert.contains(kind)) {
-          _erklaert.add(kind);
-          await sprich(context, 'Oma Ilse', _erklaerung(kind));
-        }
-      }
       final vorher = Offset(player.x + 0.5, player.y + 0.5);
       setState(() {
         _walker.step(vorher, Offset(nx + 0.5, ny + 0.5));
@@ -415,13 +433,38 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
       });
       await Future<void>.delayed(const Duration(milliseconds: 260));
     }
+  }
+
+  /// Anfangsszene: Oma Ilse führt den Spieler zu den Gebäuden und zum Gehege.
+  Future<void> _introWalk(PlayerState player) async {
+    player.zuhauseIdx = _naechsteTuer(player, DoorKind.haus);
+    _busy = true;
+    if (mounted) setState(() => _begleiter = Offset(player.x + 0.5, player.y + 0.5));
+    for (final kind in const [DoorKind.clinic, DoorKind.station, DoorKind.shop, DoorKind.research]) {
+      final tuer = _naechsteTuer(player, kind);
+      if (tuer == null) continue;
+      await _laufe(_wegZu(player, tuer), player);
+      if (!mounted) return;
+      await sprich(context, 'Oma Ilse', _erklaerung(kind));
+    }
     if (!mounted) return;
-    await sprich(context, 'Oma Ilse', 'Da sind wir! Hier ist das Gehege. Such dir dein erstes Tier aus.');
+    await sprich(context, 'Oma Ilse', 'Und hier ist das Tiergehege. Such dir dein erstes Tier aus.');
     await _openGehege(player);
     if (!mounted) return;
+    await _omaZurueck(player);
     _busy = false;
     _tutorialGras = true;
+    if (mounted) setState(() => _begleiter = null);
+  }
+
+  /// Nach der Starterwahl geht Oma Ilse zurück in ihr Haus. Dort ist sie ansprechbar.
+  Future<void> _omaZurueck(PlayerState player) async {
+    final haus = player.zuhauseIdx;
+    if (haus == null) return;
+    await _laufe(_wegZu(player, haus), player);
+    if (!mounted) return;
     setState(() => _begleiter = null);
+    await sprich(context, 'Oma Ilse', 'Ich gehe schon mal nach Hause. Besuch mich dort, dann erzähle ich dir mehr!');
   }
 
   /// Erster Schritt ins hohe Gras: Oma warnt und bietet die Demo an.
@@ -783,7 +826,8 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
   Future<void> _onDoor(DoorKind kind, Town town) async {
     _lastDoorLand = town.country.code;
     if (kind == DoorKind.haus) {
-      await _enterHouse(kind, 'haus_${_lastDoorIdx % 4 + 1}');
+      final code = _player?.zuhauseIdx == _lastDoorIdx ? 'zuhause' : 'haus_${_lastDoorIdx % 4 + 1}';
+      await _enterHouse(kind, code);
       return;
     }
     if (kind == DoorKind.station) {

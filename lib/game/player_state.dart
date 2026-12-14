@@ -36,6 +36,8 @@ class PlayerState {
   final Map<String, int> tierhalterSieg;
   /// Land des zuletzt besuchten Tierarztes, dort startet man nach einer Niederlage.
   String? heilCode;
+  /// Tür des Hauses, in dem Oma Ilse wohnt (Index), gesetzt in der Anfangsszene.
+  int? zuhauseIdx;
   /// Schrittzähler für den Laufwechsel der Figur (wird nicht gespeichert).
   int stepFrame = 0;
 
@@ -60,12 +62,14 @@ class PlayerState {
     Set<String>? geschenkt,
     Map<String, int>? tierhalterSieg,
     String? heilCode,
+    int? zuhauseIdx,
   }) : seen = seen ?? <String>{},
        besucht = besucht ?? <String>{},
        badges = badges ?? <String>{},
        geschenkt = geschenkt ?? <String>{},
        tierhalterSieg = tierhalterSieg ?? <String, int>{},
-       heilCode = heilCode;
+       heilCode = heilCode,
+       zuhauseIdx = zuhauseIdx;
 
   factory PlayerState.newGame(World world, {String name = 'Trainer', int avatar = 0}) =>
       PlayerState(
@@ -102,6 +106,7 @@ class PlayerState {
       'geschenkt': geschenkt.toList(),
       'tierhalterSieg': tierhalterSieg,
       'heilCode': heilCode,
+      'zuhauseIdx': zuhauseIdx,
       };
 
   factory PlayerState.fromJson(Map<String, dynamic> json, GameData data) {
@@ -128,6 +133,7 @@ class PlayerState {
       geschenkt: Set<String>.from(json['geschenkt'] as List<dynamic>? ?? const []),
       tierhalterSieg: Map<String, int>.from(json['tierhalterSieg'] as Map? ?? const {}),
       heilCode: json['heilCode'] as String?,
+      zuhauseIdx: json['zuhauseIdx'] as int?,
       seen: {
         ...Set<String>.from(json['seen'] as List<dynamic>? ?? const []),
         ...Set<String>.from(json['caught'] as List<dynamic>),
