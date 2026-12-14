@@ -58,6 +58,10 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
   String _bannerTitle = '';
   String? _bannerSub;
   int _bannerSerial = 0;
+  bool _warNacht = false;
+  Timer? _nachtTimer;
+  int _lastDoorIdx = 0;
+  String _lastDoorLand = 'DE';
   late final AnimationController _fishCtrl = AnimationController(vsync: this, duration: const Duration(milliseconds: 1400));
   Offset? _bobber;
   late final SmoothWalker _walker = SmoothWalker(this);
@@ -71,6 +75,7 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
     _fishCtrl.dispose();
     _walker.dispose();
     _toastTimer?.cancel();
+    _nachtTimer?.cancel();
     super.dispose();
   }
 
@@ -79,6 +84,18 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
     super.initState();
     _world = World.generate(widget.data.countries, wahrzeichen: widget.data.wahrzeichen);
     _tierhalter = spawnTierhalter(_world);
+    _warNacht = istNacht(DateTime.now());
+    _nachtTimer = Timer.periodic(const Duration(seconds: 30), (_) {
+      final n = istNacht(DateTime.now());
+      if (n != _warNacht) {
+        _warNacht = n;
+        if (n) _showBanner('Die Nacht ist angebrochen.');
+      }
+      if (mounted) setState(() {});
+    });
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && _warNacht) _showBanner('Es ist Nacht.');
+    });
     _init();
   }
 
@@ -108,7 +125,7 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
     );
     setState(() => _player = player);
     _lastRegion = _world.startTown.index;
-    await _openGehege(player);
+    await _openIntro(player);
     if (!mounted) return;
     await SaveStore.save(player);
     setState(() {});
@@ -181,6 +198,7 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
 
     final door = _world.doorAt(nx, ny);
     if (door != null) {
+      _lastDoorIdx = _world.indexOf(nx, ny);
       _onDoor(door, _world.regionAt(nx, ny));
       return false;
     }
@@ -432,6 +450,79 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
     }
   }
 
+  String _uhrzeit() {
+    final n = DateTime.now();
+    return '${n.hour.toString().padLeft(2, '0')}:${n.minute.toString().padLeft(2, '0')}';
+  }
+
+  /// Anfangsszene: Oma Ilse spricht im Haus, dann führt sie zum Gehege.
+  Future<void> _openIntro(PlayerState player) async {
+    final haus = await CityMap.load('zuhause', folder: 'interiors');
+    if (!mounted) return;
+    await Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => CityScreen(
+          city: haus,
+          player: player,
+          introSkript: const [
+            ('Oma Ilse', 'Da bist du ja, mein Junge! Mein Mann hat dir ein Vermächtnis hinterlassen.'),
+            ('Oma Ilse', 'Dein Vater, Professor Anton Weidmann, hat sein Leben den Tieren Europas gewidmet.'),
+            ('Oma Ilse', 'Du sollst seine Arbeit fortsetzen. Komm, ich zeige dir das Gehege, dort wählst du dein erstes Tier.'),
+          ],
+          onIntroDone: () {
+            Navigator.of(context).pop();
+            _openGehege(player);
+          },
+        ),
+      ),
+    );
+  }
+
+  /// Haustier-Herausforderung in einem Wohnhaus: wie ein Tierhalterkampf.
+  Future<void> _hausDuell(String name) async {
+    final player = _player;
+    if (player == null) return;
+    final t = Tierhalter(
+      id: 'haus_$name',
+      name: name,
+      land: _lastDoorLand,
+      seed: name.codeUnits.fold(0, (a, b) => a + b) * 7919,
+      x: 0,
+      y: 0,
+      fx: 0,
+      fy: 0,
+      sx: 0,
+      sy: 0,
+    );
+    await _tierhalterKampf(t);
+  }
+
+  /// Attacken-Lehrer: bringt dem ersten Tier im Team eine Attacke bei, die es sonst nicht lernen kann.
+  Future<void> _lehreAttacke() async {
+    final player = _player;
+    if (player == null || player.party.isEmpty) return;
+    final c = player.party.first;
+    const preis = 60;
+    if (player.coins < preis) {
+      _showSnack('Die Lehrerin verlangt $preis Münzen.');
+      return;
+    }
+    final kandidaten = widget.data.attacks.values
+        .where((a) => !a.isStatus && !c.species.learnset.any((l) => l.attackId == a.id) && !c.gelernt.contains(a.id))
+        .toList()
+      ..sort((a, b) => a.id.compareTo(b.id));
+    if (kandidaten.isEmpty) {
+      _showSnack('${c.displayName} kann nichts mehr lernen.');
+      return;
+    }
+    final neu = kandidaten[c.level % kandidaten.length];
+    player.coins -= preis;
+    c.gelernt.add(neu.id);
+    await SaveStore.save(player);
+    if (mounted) setState(() {});
+    _showSnack('${c.displayName} hat ${neu.name} gelernt!');
+  }
+
   /// Ort nach einer Niederlage: der zuletzt besuchte Tierarzt, sonst der Startort.
   Town _respawnOrt(PlayerState p) {
     final code = p.heilCode;
@@ -524,6 +615,11 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
 
   /// Tür eines Gebäudes: Innenraum (Tierarzt, Post, Supermarkt) oder Bahnhof.
   Future<void> _onDoor(DoorKind kind, Town town) async {
+    _lastDoorLand = town.country.code;
+    if (kind == DoorKind.haus) {
+      await _enterHouse(kind, 'haus_${_lastDoorIdx % 4 + 1}');
+      return;
+    }
     if (kind == DoorKind.station) {
       _openStation(town);
       return;
@@ -541,6 +637,7 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
       DoorKind.clinic => 'tierarzt_$code',
       DoorKind.post => 'post_$code',
       DoorKind.research => 'forschung_$code',
+      DoorKind.haus => code,
       _ => 'supermarkt',
     };
     final interior = await CityMap.load(id, folder: 'interiors');
@@ -551,6 +648,8 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
           city: interior,
           player: player,
           onArena: kind == DoorKind.research ? (name) => _arena(name, code) : null,
+          onDuel: kind == DoorKind.haus ? _hausDuell : null,
+          onTeach: kind == DoorKind.haus ? _lehreAttacke : null,
         ),
       ),
     );
@@ -844,6 +943,11 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
               },
             ),
             ListTile(
+              leading: const Icon(Icons.schedule),
+              title: Text('Uhrzeit: ${_uhrzeit()}'),
+              subtitle: Text(istNacht(DateTime.now()) ? 'Es ist Nacht' : 'Es ist Tag'),
+            ),
+            ListTile(
               leading: const Icon(Icons.workspace_premium),
               title: Text('Forschungsabzeichen (${player.badges.length}/32)'),
               onTap: () {
@@ -928,11 +1032,17 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
                     bobT: _fishCtrl.value,
                     trainers: _tierhalter,
                     alarmId: _alarmId,
-                    nightAlpha: _nachtAlpha(),
+                    nightAlpha: 0,
                   ),
                 ),
               ),
             ),
+            if (_nachtAlpha() > 0)
+              Positioned.fill(
+                child: IgnorePointer(
+                  child: ColoredBox(color: Color.fromRGBO(8, 16, 48, _nachtAlpha())),
+                ),
+              ),
             Positioned(
               top: 8,
               left: 8,
@@ -952,8 +1062,8 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
             if (_bannerSerial > 0)
               Positioned(
                 top: 52,
-                left: 24,
-                right: 24,
+                left: 0,
+                right: 0,
                 child: IgnorePointer(
                   child: _FlyingBanner(key: ValueKey(_bannerSerial), title: _bannerTitle, sub: _bannerSub),
                 ),
@@ -998,7 +1108,7 @@ class _Hud extends StatelessWidget {
   }
 }
 
-/// Kurzer Banner oben: fliegt von links ein, steht kurz in der Mitte und fliegt nach rechts aus.
+/// Banner über die ganze Breite. Nur der Text fliegt: von links ein, kurz mittig, nach rechts aus.
 class _FlyingBanner extends StatefulWidget {
   final String title;
   final String? sub;
@@ -1024,29 +1134,31 @@ class _FlyingBannerState extends State<_FlyingBanner> with SingleTickerProviderS
   @override
   Widget build(BuildContext context) {
     final breite = MediaQuery.of(context).size.width;
-    return AnimatedBuilder(
-      animation: _c,
-      builder: (context, child) {
-        final t = _c.value;
-        final double dx;
-        if (t < 0.3) {
-          dx = -breite * (1 - Curves.easeOut.transform(t / 0.3));
-        } else if (t < 0.7) {
-          dx = 0;
-        } else {
-          dx = breite * Curves.easeIn.transform((t - 0.7) / 0.3);
-        }
-        return Transform.translate(offset: Offset(dx, 0), child: child);
-      },
-      child: Align(
-        alignment: Alignment.center,
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
-          decoration: BoxDecoration(
-            color: const Color(0xE6263238),
-            borderRadius: BorderRadius.circular(14),
-            border: Border.all(color: const Color(0xFFFFD54F), width: 2),
-          ),
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(vertical: 10),
+      decoration: const BoxDecoration(
+        color: Color(0xE6263238),
+        border: Border(
+          top: BorderSide(color: Color(0xFFFFD54F), width: 2),
+          bottom: BorderSide(color: Color(0xFFFFD54F), width: 2),
+        ),
+      ),
+      child: ClipRect(
+        child: AnimatedBuilder(
+          animation: _c,
+          builder: (context, child) {
+            final t = _c.value;
+            final double dx;
+            if (t < 0.3) {
+              dx = -breite * (1 - Curves.easeOut.transform(t / 0.3));
+            } else if (t < 0.7) {
+              dx = 0;
+            } else {
+              dx = breite * Curves.easeIn.transform((t - 0.7) / 0.3);
+            }
+            return Transform.translate(offset: Offset(dx, 0), child: child);
+          },
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
