@@ -93,6 +93,8 @@ class _CityScreenState extends State<CityScreen> with TickerProviderStateMixin {
   void initState() {
     super.initState();
     if (widget.introSkript != null) {
+      _x = 4;
+      _y = 3;
       WidgetsBinding.instance.addPostFrameCallback((_) => _runIntro());
     }
     _x = widget.city.spawnX;
@@ -169,29 +171,7 @@ class _CityScreenState extends State<CityScreen> with TickerProviderStateMixin {
       _snack('Du hast schon ein Starttier.');
       return;
     }
-    final yes = await dialogUnten<bool>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(npc.name),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Image.asset(
-              'assets/kampf/front/${npc.id}.png',
-              width: 180,
-              height: 180,
-              filterQuality: FilterQuality.none,
-            ),
-            const SizedBox(height: 8),
-            Text('Möchtest du ${npc.name} als Starttier haben?', textAlign: TextAlign.center),
-          ],
-        ),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Nein')),
-          FilledButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('Ja')),
-        ],
-      ),
-    );
+    final yes = (await frage(context, 'Möchtest du ${npc.name} als Starttier haben?', ['Ja', 'Nein'], name: npc.name)) == 0;
     if (yes != true || !mounted) return;
     widget.onStarter?.call(npc.id);
     _snack('${npc.name} ist jetzt dein Starttier!');
@@ -212,6 +192,10 @@ class _CityScreenState extends State<CityScreen> with TickerProviderStateMixin {
 
   /// Interaktion nur mit der A-Taste: Gespräch mit dem NPC vor einem.
   void _interact() {
+    if (Dialogo.aktiv) {
+      Dialogo.a();
+      return;
+    }
     if (_busy) return;
     final npc = _npcAt(_x + widget.player.facingX, _y + widget.player.facingY);
     if (npc != null) _talk(npc);
@@ -278,18 +262,8 @@ class _CityScreenState extends State<CityScreen> with TickerProviderStateMixin {
   Future<void> _duelTalk(CityNpc npc) async {
     final cb = widget.onDuel;
     if (cb == null) return;
-    final kampf = await dialogUnten<bool>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(npc.name),
-        content: TypeText('Mein Haustier ist bereit! Zeig mir, was du kannst.'),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Später')),
-          FilledButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('Kampf!')),
-        ],
-      ),
-    );
-    if (kampf == true) await cb(npc.name);
+    final wahl = await frage(context, 'Mein Haustier ist bereit! Zeig mir, was du kannst.', ['Kampf!', 'Später'], name: npc.name);
+    if (wahl == 0) await cb(npc.name);
   }
 
   Future<void> _runIntro() async {
@@ -301,6 +275,11 @@ class _CityScreenState extends State<CityScreen> with TickerProviderStateMixin {
   }
 
   bool _move(int dx, int dy) {
+    if (Dialogo.aktiv) {
+      if (dy < 0) Dialogo.auf();
+      if (dy > 0) Dialogo.ab();
+      return false;
+    }
     if (_busy) return false;
     if (_walker.busy) return true;
     final nx = _x + dx;
@@ -387,46 +366,24 @@ class _CityScreenState extends State<CityScreen> with TickerProviderStateMixin {
   Future<void> _arenaTalk(CityNpc npc) async {
     final cb = widget.onArena;
     if (cb == null) return;
-    final kampf = await dialogUnten<bool>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(npc.name),
-        content: TypeText(
-          'Du willst ein Forschungsabzeichen? Dann zeig mir, was deine Tiere können. '
-          'Drei gegen drei, eins nach dem anderen.',
-        ),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Nicht jetzt')),
-          FilledButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('Kampf beginnen')),
-        ],
-      ),
+    final wahl = await frage(
+      context,
+      'Du willst ein Forschungsabzeichen? Dann zeig mir, was deine Tiere können. Drei gegen drei, eins nach dem anderen.',
+      ['Kampf beginnen', 'Nicht jetzt'],
+      name: npc.name,
     );
-    if (kampf != true || !mounted) return;
+    if (wahl != 0 || !mounted) return;
     final won = await cb(npc.name);
     if (!mounted || !won) return;
-    await dialogUnten<void>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: const Text('Forschungsabzeichen'),
-        content: TypeText('${npc.name} überreicht dir das Abzeichen. Es ist jetzt in deiner Sammlung.'),
-        actions: [FilledButton(onPressed: () => Navigator.pop(ctx), child: const Text('Danke'))],
-      ),
-    );
+    await sprich(context, npc.name, 'Du hast das Abzeichen verdient. Es ist jetzt in deiner Sammlung.');
   }
 
   Future<void> _homeTalk(CityNpc npc) async {
     final player = widget.player;
-    await dialogUnten<void>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(npc.name),
-        content: TypeText(
-          '${Texte.dialog(npc.id).join("\n\n")}\n\nDu hast ${player.party.length}/6 Tiere im Team und ${player.box.length} im Gehege.',
-        ),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Schließen')),
-        ],
-      ),
+    await sprich(
+      context,
+      npc.name,
+      '${Texte.dialog(npc.id).join(' ')} Du hast ${player.party.length}/6 Tiere im Team und ${player.box.length} im Gehege.',
     );
   }
 
@@ -482,18 +439,8 @@ class _CityScreenState extends State<CityScreen> with TickerProviderStateMixin {
 
   Future<bool> _ask(String title, String question, String yesLabel, String noLabel) async {
     Audio.instance.sfx('menue');
-    final result = await dialogUnten<bool>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(title),
-        content: TypeText(question),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(noLabel)),
-          FilledButton(onPressed: () => Navigator.pop(ctx, true), child: Text(yesLabel)),
-        ],
-      ),
-    );
-    return result ?? false;
+    final wahl = await frage(context, question, [yesLabel, noLabel], name: title);
+    return wahl == 0;
   }
 
   /// Tierärztin: fragt, zeigt ein rotes Kreuz über sich und heilt danach alle Tiere.
@@ -538,25 +485,7 @@ class _CityScreenState extends State<CityScreen> with TickerProviderStateMixin {
   }
 
   Future<int?> _pick(String title, List<Creature> list) {
-    return dialogUnten<int>(
-      context: context,
-      builder: (ctx) => SimpleDialog(
-        title: Text(title),
-        children: [
-          for (var k = 0; k < list.length; k++)
-            SimpleDialogOption(
-              onPressed: () => Navigator.pop(ctx, k),
-              child: Row(
-                children: [
-                  AnimalSprite(animal: list[k].species, size: 36),
-                  const SizedBox(width: 12),
-                  Expanded(child: Text('${list[k].species.name} · Lv ${list[k].level}')),
-                ],
-              ),
-            ),
-        ],
-      ),
-    );
+    return frage(context, title, [for (final c in list) '${c.species.name} · Lv ${c.level}']);
   }
 
   void _swap(int i, int j) {

@@ -199,6 +199,12 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
 
   /// Ein Schritt. Gibt true zurück, wenn das Halten weiterlaufen darf.
   bool _move(int dx, int dy) {
+    if (Dialogo.aktiv) {
+      if (dy < 0) Dialogo.auf();
+      if (dy > 0) Dialogo.ab();
+      return false;
+    }
+    if (_busy) return false;
     final player = _player;
     if (player == null || _busy) return false;
     if (_walker.busy) return true; // Schritt läuft noch: Halten weiterlaufen lassen
@@ -302,6 +308,10 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
   }
 
   Future<void> _onActionPressed() async {
+    if (Dialogo.aktiv) {
+      Dialogo.a();
+      return;
+    }
     final player = _player;
     if (player == null || _busy) return;
     final fx = player.x + player.facingX;
@@ -483,17 +493,11 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
     final player = _player;
     if (player == null) return;
     setState(() => _begleiter = Offset(player.x + 0.5, player.y + 1.5));
-    final ja = await dialogUnten<int>(
-      context: context,
-      barrierDismissible: false,
-      builder: (ctx) => AlertDialog(
-        title: const Text('Oma Ilse'),
-        content: TypeText('Pass auf im hohen Gras! Dort leben wilde Tiere. Soll ich dir zeigen, wie man sie fängt?'),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx, 1), child: const Text('Nein danke')),
-          FilledButton(onPressed: () => Navigator.pop(ctx, 0), child: const Text('Ja, bitte')),
-        ],
-      ),
+    final ja = await frage(
+      context,
+      'Pass auf im hohen Gras! Dort leben wilde Tiere. Soll ich dir zeigen, wie man sie fängt?',
+      ['Ja, bitte', 'Nein danke'],
+      name: 'Oma Ilse',
     );
     if (ja == 0) {
       await _demoFang();
@@ -594,35 +598,17 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
     if (_revancheBereit(t)) {
       await _tierhalterGespraech(t, erstmals: false);
     } else {
-      await dialogUnten<void>(
-        context: context,
-        builder: (ctx) => AlertDialog(
-          title: Text('Tierhalter ${t.name}'),
-          content: TypeText('Meine Tiere erholen sich noch. Komm morgen wieder!'),
-          actions: [FilledButton(onPressed: () => Navigator.pop(ctx), child: const Text('Okay'))],
-        ),
-      );
+      await sprich(context, 'Tierhalter ${t.name}', 'Meine Tiere erholen sich noch. Komm morgen wieder!');
     }
     _busy = false;
   }
 
   Future<void> _tierhalterGespraech(Tierhalter t, {required bool erstmals}) async {
-    final kampf = await dialogUnten<bool>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text('Tierhalter ${t.name}'),
-        content: TypeText(
-          erstmals
-              ? 'Hey, du! Zeig mir, was deine Tiere können!'
-              : 'Meine Tiere sind wieder fit. Dieses Mal besiege ich dich!',
-        ),
-        actions: [
-          if (!erstmals) TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Später')),
-          FilledButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('Kampf!')),
-        ],
-      ),
-    );
-    if (kampf == true) await _tierhalterKampf(t);
+    final text = erstmals
+        ? 'Hey, du! Zeig mir, was deine Tiere können!'
+        : 'Meine Tiere sind wieder fit. Dieses Mal besiege ich dich!';
+    final wahl = await frage(context, text, erstmals ? ['Kampf!'] : ['Kampf!', 'Später'], name: 'Tierhalter ${t.name}');
+    if (wahl == 0) await _tierhalterKampf(t);
   }
 
   Future<void> _tierhalterKampf(Tierhalter t) async {
@@ -926,45 +912,20 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
   }
 
   void _showBadges(PlayerState p) {
-    dialogUnten<void>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text('Forschungsabzeichen ${p.badges.length}/32'),
-        content: SizedBox(
-          width: double.maxFinite,
-          child: ListView(
-            shrinkWrap: true,
-            children: [
-              for (final c in widget.data.countries)
-                ListTile(
-                  dense: true,
-                  leading: Icon(
-                    p.badges.contains(c.code) ? Icons.check_circle : Icons.radio_button_unchecked,
-                  ),
-                  title: Text(c.name),
-                ),
-            ],
-          ),
-        ),
-        actions: [TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Schließen'))],
-      ),
+    final namen = [for (final c in widget.data.countries) if (p.badges.contains(c.code)) c.name];
+    sprich(
+      context,
+      'Forschungsabzeichen ${p.badges.length}/32',
+      namen.isEmpty ? 'Du hast noch kein Abzeichen gewonnen.' : 'Gewonnen in: ${namen.join(', ')}.',
     );
   }
 
   /// Engpass-Wächter: schickt Reisende mit zu niedrigem Level zurück.
   void _gateTalk(Country land, int need) {
-    dialogUnten<void>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text('Grenzwache: ${land.name}'),
-        content: TypeText(
-          'Halt! Hier kommst du nur mit einem Tier mindestens der Stufe $need weiter.\n\n'
-          'Kehr um, trainiere deine Tiere und komm wieder.',
-        ),
-        actions: [
-          FilledButton(onPressed: () => Navigator.pop(ctx), child: const Text('Verstanden')),
-        ],
-      ),
+    sprich(
+      context,
+      'Grenzwache: ${land.name}',
+      'Halt! Hier kommst du nur mit einem Tier mindestens der Stufe $need weiter. Kehr um, trainiere deine Tiere und komm wieder.',
     );
   }
 
@@ -973,39 +934,19 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
       p.party.isEmpty ? 1 : p.party.map((c) => c.level).reduce((a, b) => max(a, b));
 
   /// Bahnhof: Schnellreise zu allen Orten, die man schon zu Fuß erreicht hat.
-  void _openStation(Town here) {
+  Future<void> _openStation(Town here) async {
     final player = _player;
     if (player == null) return;
     final ziele = widget.data.countries
         .where((c) => c.code != here.country.code && player.besucht.contains(c.code))
         .toList();
-    dialogUnten<void>(
-      context: context,
-      builder: (ctx) => SimpleDialog(
-        title: const Text('Bahnhof – Schnellreise'),
-        children: [
-          if (ziele.isEmpty)
-            const Padding(
-              padding: EdgeInsets.all(16),
-              child: Text('Du hast noch keine anderen Orte zu Fuß erreicht.'),
-            ),
-          for (final c in ziele)
-            Builder(builder: (_) {
-              final need = requiredLead(c.stufe);
-              final ok = _teamLevel(player) >= need;
-              return SimpleDialogOption(
-                onPressed: ok
-                    ? () {
-                        Navigator.pop(ctx);
-                        _travel(c.code);
-                      }
-                    : null,
-                child: Text(ok ? c.name : '${c.name} (gesperrt, Level $need)'),
-              );
-            }),
-        ],
-      ),
-    );
+    if (ziele.isEmpty) {
+      await sprich(context, 'Bahnhof – Schnellreise', 'Du hast noch keine anderen Orte zu Fuß erreicht.');
+      return;
+    }
+    final wahl = await frage(context, 'Wohin möchtest du reisen?', [for (final c in ziele) c.name], name: 'Bahnhof – Schnellreise');
+    if (wahl == null) return;
+    _travel(ziele[wahl].code);
   }
 
   /// Zum Ort des Landes reisen (Startpunkt auf dem Stadtplatz).
@@ -1133,16 +1074,7 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
   }
 
   void _showGoal() {
-    dialogUnten<void>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(Texte.hauptzielTitel()),
-        content: TypeText(Texte.hauptzielText()),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Schließen')),
-        ],
-      ),
-    );
+    sprich(context, Texte.hauptzielTitel(), Texte.hauptzielText());
   }
 
   void _openMenu() {

@@ -1,8 +1,10 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import '../game/settings.dart';
 
-/// Gesprochener Text, Buchstabe für Buchstabe. Ein Tipp zeigt sofort den ganzen Text.
+/// Gesprochener Text, Buchstabe für Buchstabe.
 class TypeText extends StatefulWidget {
   final String text;
   final TextStyle? style;
@@ -27,50 +29,14 @@ class _TypeTextState extends State<TypeText> with SingleTickerProviderStateMixin
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: () {
-        _c.stop();
-        _c.value = 1;
+    return AnimatedBuilder(
+      animation: _c,
+      builder: (context, _) {
+        final n = (widget.text.length * _c.value).floor().clamp(0, widget.text.length).toInt();
+        return Text(widget.text.substring(0, n), style: widget.style);
       },
-      child: AnimatedBuilder(
-        animation: _c,
-        builder: (context, _) {
-          final n = (widget.text.length * _c.value).floor().clamp(0, widget.text.length).toInt();
-          return Text(widget.text.substring(0, n), style: widget.style);
-        },
-      ),
     );
   }
-}
-
-/// Dialog unten im Bild, das Hauptfenster bleibt sichtbar.
-Future<T?> dialogUnten<T>({
-  required BuildContext context,
-  required WidgetBuilder builder,
-  bool barrierDismissible = true,
-}) {
-  return showGeneralDialog<T>(
-    context: context,
-    barrierDismissible: barrierDismissible,
-    barrierLabel: 'Dialog',
-    barrierColor: Colors.transparent,
-    transitionDuration: const Duration(milliseconds: 220),
-    pageBuilder: (ctx, a1, a2) => Padding(
-      padding: EdgeInsets.only(top: MediaQuery.of(ctx).padding.top + kToolbarHeight),
-      child: Align(
-        alignment: Alignment.topCenter,
-        child: FractionallySizedBox(
-          widthFactor: 0.95,
-          child: Material(color: Colors.transparent, child: builder(ctx)),
-        ),
-      ),
-    ),
-    transitionBuilder: (ctx, anim, _, child) => SlideTransition(
-      position: Tween<Offset>(begin: const Offset(0, 1), end: Offset.zero)
-          .animate(CurvedAnimation(parent: anim, curve: Curves.easeOut)),
-      child: child,
-    ),
-  );
 }
 
 /// Teilt einen Text in Seiten mit höchstens zwei Zeilen.
@@ -100,61 +66,204 @@ List<String> _seiten(String text, double breite) {
   return seiten;
 }
 
-/// Eine Karte mit dem Namen, einem Textblock von höchstens zwei Zeilen und der A-Taste zum Weiterblättern.
-class _SpeechCard extends StatelessWidget {
-  final String name;
-  final String text;
-  final bool letzte;
-  final VoidCallback onWeiter;
+/// Steuerung des Dialogs durch die Knöpfe des Bildschirms: A, Hoch, Runter.
+class Dialogo {
+  static _DialogoZustand? _zustand;
 
-  const _SpeechCard({required this.name, required this.text, required this.letzte, required this.onWeiter});
+  static bool get aktiv => _zustand != null;
+  static void a() => _zustand?._a();
+  static void auf() => _zustand?._navigiere(-1);
+  static void ab() => _zustand?._navigiere(1);
+}
+
+class _Anzeige extends StatefulWidget {
+  final String? name;
+  final String text;
+  final List<String>? optionen;
+  final bool letzte;
+  final void Function(int? wert) fertig;
+
+  const _Anzeige({required this.name, required this.text, required this.optionen, required this.letzte, required this.fertig});
+
+  @override
+  State<_Anzeige> createState() => _DialogoZustand();
+}
+
+class _DialogoZustand extends State<_Anzeige> with SingleTickerProviderStateMixin {
+  late final AnimationController _c = AnimationController(
+    vsync: this,
+    duration: Duration(milliseconds: (widget.text.length * 35 / GameSettings.textSpeed).round().clamp(300, 8000).toInt()),
+  )..forward();
+  int _auswahl = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    Dialogo._zustand = this;
+    _c.addListener(() => setState(() {}));
+  }
+
+  @override
+  void dispose() {
+    if (Dialogo._zustand == this) Dialogo._zustand = null;
+    _c.dispose();
+    super.dispose();
+  }
+
+  /// A-Taste: erst den Text vollständig zeigen, dann weiter bzw. bestätigen.
+  void _a() {
+    if (_c.value < 1) {
+      _c.value = 1;
+      return;
+    }
+    final opt = widget.optionen;
+    widget.fertig(opt == null ? null : _auswahl);
+  }
+
+  void _navigiere(int d) {
+    final opt = widget.optionen;
+    if (opt == null || _c.value < 1) return;
+    setState(() => _auswahl = (_auswahl + d).clamp(0, opt.length - 1).toInt());
+  }
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.fromLTRB(18, 12, 18, 12),
-      decoration: BoxDecoration(
-        color: const Color(0xFFF4F1E6),
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFF3C3C3C), width: 2),
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(name, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
-          const SizedBox(height: 6),
-          TypeText(text, style: const TextStyle(fontSize: 18, height: 1.35)),
-          const SizedBox(height: 8),
-          Align(
-            alignment: Alignment.centerRight,
-            child: FilledButton(
-              onPressed: onWeiter,
-              child: Text(letzte ? 'A ✓' : 'A ▸'),
+    final opt = widget.optionen;
+    final fertig = _c.value >= 1;
+    final zeichen = (widget.text.length * _c.value).floor().clamp(0, widget.text.length).toInt();
+    final oben = MediaQuery.of(context).padding.top + kToolbarHeight;
+    return Positioned(
+      top: oben,
+      left: 0,
+      right: 0,
+      child: Align(
+        alignment: Alignment.topCenter,
+        child: FractionallySizedBox(
+          widthFactor: 0.95,
+          child: Container(
+            padding: const EdgeInsets.fromLTRB(18, 12, 18, 12),
+            decoration: BoxDecoration(
+              color: const Color(0xFFF4F1E6),
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: const Color(0xFF3C3C3C), width: 2),
+            ),
+            child: Material(
+              color: Colors.transparent,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  if (widget.name != null)
+                    Text(widget.name!, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+                  if (widget.name != null) const SizedBox(height: 6),
+                  Text(widget.text.substring(0, zeichen), style: const TextStyle(fontSize: 18, height: 1.35)),
+                  if (fertig && opt != null) ...[
+                    const SizedBox(height: 8),
+                    for (var i = 0; i < opt.length; i++)
+                      Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 3),
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                          decoration: BoxDecoration(
+                            color: i == _auswahl ? const Color(0xFF3C6E3C) : const Color(0xFFE2DED0),
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          child: Text(
+                            '${i == _auswahl ? '▶ ' : ''}${opt[i]}',
+                            style: TextStyle(
+                              fontSize: 17,
+                              color: i == _auswahl ? Colors.white : Colors.black87,
+                              fontWeight: i == _auswahl ? FontWeight.bold : FontWeight.normal,
+                            ),
+                          ),
+                        ),
+                      ),
+                    const SizedBox(height: 4),
+                    const Text('Hoch / Runter wählen · A bestätigen', style: TextStyle(fontSize: 12, color: Colors.black54)),
+                  ],
+                  if (fertig && opt == null)
+                    Align(
+                      alignment: Alignment.centerRight,
+                      child: Text(widget.letzte ? 'A ✓' : 'A ▸', style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold)),
+                    ),
+                ],
+              ),
             ),
           ),
-        ],
+        ),
       ),
     );
   }
 }
 
-/// Gesprochener Text oben unter der Kopfzeile, höchstens zwei Zeilen pro Seite.
+/// Zeigt eine Karte oben im Bild. Liefert die gewählte Option oder null.
+Future<int?> _zeigeKarte(BuildContext context, {String? name, required String text, List<String>? optionen, bool letzte = true}) {
+  final overlay = Overlay.maybeOf(context, rootOverlay: true);
+  if (overlay == null) return Future.value(null);
+  final fertig = Completer<int?>();
+  late OverlayEntry eintrag;
+  eintrag = OverlayEntry(
+    builder: (ctx) => _Anzeige(
+      name: name,
+      text: text,
+      optionen: optionen,
+      letzte: letzte,
+      fertig: (wert) {
+        if (!fertig.isCompleted) fertig.complete(wert);
+      },
+    ),
+  );
+  overlay.insert(eintrag);
+  return fertig.future.whenComplete(() => eintrag.remove());
+}
+
+/// Gesprochener Text oben unter der Kopfzeile, höchstens zwei Zeilen pro Seite, weiter mit A.
 Future<void> sprich(BuildContext context, String name, String text) async {
   final breite = MediaQuery.of(context).size.width * 0.95 - 36;
   final seiten = _seiten(text, breite);
   for (var i = 0; i < seiten.length; i++) {
     if (!context.mounted) return;
-    final letzte = i == seiten.length - 1;
-    await dialogUnten<void>(
-      context: context,
-      barrierDismissible: false,
-      builder: (ctx) => _SpeechCard(
-        name: name,
-        text: seiten[i],
-        letzte: letzte,
-        onWeiter: () => Navigator.pop(ctx),
-      ),
-    );
+    await _zeigeKarte(context, name: name, text: seiten[i], letzte: i == seiten.length - 1);
   }
+}
+
+/// Auswahl oben im Bild: Hoch/Runter wählen, A bestätigen. Liefert den Index oder null.
+Future<int?> frage(BuildContext context, String text, List<String> optionen, {String? name}) async {
+  if (!context.mounted) return null;
+  final breite = MediaQuery.of(context).size.width * 0.95 - 36;
+  final seiten = _seiten(text, breite);
+  for (var i = 0; i < seiten.length - 1; i++) {
+    await _zeigeKarte(context, name: name, text: seiten[i], letzte: false);
+  }
+  return _zeigeKarte(context, name: name, text: seiten.isEmpty ? '' : seiten.last, optionen: optionen);
+}
+
+/// Dialog unten im Bild für reine Informationen (Listen).
+Future<T?> dialogUnten<T>({
+  required BuildContext context,
+  required WidgetBuilder builder,
+  bool barrierDismissible = true,
+}) {
+  return showGeneralDialog<T>(
+    context: context,
+    barrierDismissible: barrierDismissible,
+    barrierLabel: 'Dialog',
+    barrierColor: Colors.transparent,
+    transitionDuration: const Duration(milliseconds: 220),
+    pageBuilder: (ctx, a1, a2) => Padding(
+      padding: EdgeInsets.only(top: MediaQuery.of(ctx).padding.top + kToolbarHeight),
+      child: Align(
+        alignment: Alignment.topCenter,
+        child: FractionallySizedBox(
+          widthFactor: 0.95,
+          child: Material(color: Colors.transparent, child: builder(ctx)),
+        ),
+      ),
+    ),
+    transitionBuilder: (ctx, anim, _, child) => SlideTransition(
+      position: Tween<Offset>(begin: const Offset(0, -1), end: Offset.zero)
+          .animate(CurvedAnimation(parent: anim, curve: Curves.easeOut)),
+      child: child,
+    ),
+  );
 }

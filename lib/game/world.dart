@@ -824,6 +824,7 @@ class World {
       doors[idx(ax + 1, ay + 3)] = DoorKind.gehege;
       gehegeTuer = idx(ax + 1, ay + 3);
       gehegeBereich = (x0, y0, x1, y1);
+      carvePath(ax + 1, ay + 4, gStart.entryX, gStart.entryY);
     }
 
     // Naturgebiete: abgegrenzte Wald- und Berglandschaften genau auf einer Ländergrenze, an der eine Route
