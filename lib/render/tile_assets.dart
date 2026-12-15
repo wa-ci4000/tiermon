@@ -69,6 +69,9 @@ class TileAssets {
     for (var v = 0; v < _hausDateien.length; v++) {
       sprites['haus_$v'] = await _decode('assets/sprites/buildings/${_hausDateien[v]}');
     }
+    for (final id in const ['igel', 'rotfuchs', 'eichhoernchen', 'uhu', 'dachs']) {
+      sprites['tier_$id'] = await _decode('assets/kampf/front/$id.png');
+    }
     final wz = jsonDecode(await rootBundle.loadString('assets/data/wahrzeichen.json')) as Map<String, dynamic>;
     final wahrzeichen = <String, ui.Image>{};
     for (final land in wz.values) {

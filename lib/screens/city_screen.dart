@@ -35,6 +35,8 @@ class CityScreen extends StatefulWidget {
   /// Anfangsszene: Gespräche, danach wird automatisch weitergegangen.
   final List<(String, String)>? introSkript;
   final VoidCallback? onIntroDone;
+  /// Musikszene des Ortes: 'haus' oder 'forschung'.
+  final String musik;
   /// Haustier-Herausforderung und Attacken-Lehrer in Wohnhäusern.
   final Future<void> Function(String name)? onDuel;
   final Future<void> Function()? onTeach;
@@ -51,6 +53,7 @@ class CityScreen extends StatefulWidget {
     this.onIntroDone,
     this.onDuel,
     this.onTeach,
+    this.musik = 'haus',
   });
 
   @override
@@ -104,7 +107,7 @@ class _CityScreenState extends State<CityScreen> with TickerProviderStateMixin {
     if (widget.city.npcs.any((n) => n.role == 'starter')) {
       _wander = Timer.periodic(const Duration(milliseconds: 1100), (_) => _wanderStarters());
     }
-    Audio.instance.setScene(widget.city.tileset == 'stadt' ? 'stadt' : 'innenraum');
+    Audio.instance.setScene(_szene());
   }
 
   @override
@@ -221,7 +224,15 @@ class _CityScreenState extends State<CityScreen> with TickerProviderStateMixin {
     'Die Forscherin im Labor sucht immer neue Proben. Vielleicht hast du etwas für sie?',
   ];
 
-  Future<void> _sprich(String name, String text) {
+  String _szene() {
+    if (widget.city.tileset == 'stadt') return 'stadt';
+    if (widget.city.tileset == 'hoehle') return 'hoehle';
+    return widget.musik;
+  }
+
+  Future<void> _sprich(String name, String text) => sprich(context, name, text);
+
+  Future<void> _sprichAlt(String name, String text) {
     return dialogUnten<void>(
       context: context,
       builder: (ctx) => AlertDialog(
@@ -239,17 +250,28 @@ class _CityScreenState extends State<CityScreen> with TickerProviderStateMixin {
       return;
     }
     p.geschenkt.add(npc.id);
-    final wahl = npc.id.codeUnits.fold(0, (a, b) => a + b) % 3;
-    if (wahl == 0) {
+    var item = npc.id.codeUnits.fold(0, (a, b) => a + b) % 4;
+    if (item == 3 && p.angel) item = 0;
+    final String text;
+    final String label;
+    if (item == 0) {
       p.nets += 3;
-      await _sprich(npc.name, 'Hier, drei Netze für dich!');
-    } else if (wahl == 1) {
+      label = 'Netze (3)';
+      text = 'Hier, drei Netze für dich!';
+    } else if (item == 1) {
       p.bait += 2;
-      await _sprich(npc.name, 'Nimm das, zwei Köder!');
-    } else {
+      label = 'Köder (2)';
+      text = 'Nimm das, zwei Köder!';
+    } else if (item == 2) {
       p.repellentSteps += 20;
-      await _sprich(npc.name, 'Dieses Spray hält wilde Tiere eine Weile von dir fern.');
+      label = 'Abwehrspray';
+      text = 'Dieses Spray hält wilde Tiere eine Weile von dir fern.';
+    } else {
+      p.angel = true;
+      label = 'Angel';
+      text = 'Das ist eine Angel. Damit kannst du am Wasser fischen.';
     }
+    await _sprich(npc.name, '$text\n\nDu erhältst: $label');
     if (mounted) setState(() {});
   }
 
@@ -333,7 +355,7 @@ class _CityScreenState extends State<CityScreen> with TickerProviderStateMixin {
     await Navigator.of(context).push(
       MaterialPageRoute(builder: (_) => CityScreen(city: interior, player: widget.player)),
     );
-    Audio.instance.setScene(widget.city.tileset == 'stadt' ? 'stadt' : 'innenraum');
+    Audio.instance.setScene(_szene());
   }
 
   Future<void> _talk(CityNpc npc) async {

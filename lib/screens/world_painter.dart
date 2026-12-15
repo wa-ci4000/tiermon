@@ -30,6 +30,8 @@ class WorldPainter extends CustomPainter {
   final double nightAlpha;
   /// Position der Begleiterin Oma Ilse (Tutorial), oder null.
   final Offset? begleiter;
+  /// Zeitlicher Takt 0..1 für die Bewegung der Tiere im Auslauf.
+  final double takt;
   final Paint _paint = Paint()..filterQuality = FilterQuality.none;
 
   WorldPainter({
@@ -44,6 +46,7 @@ class WorldPainter extends CustomPainter {
     this.alarmId,
     this.nightAlpha = 0,
     this.begleiter,
+    this.takt = 0,
   });
 
   @override
@@ -80,6 +83,7 @@ class WorldPainter extends CustomPainter {
     _drawPlayer(canvas, assets);
     _drawRod(canvas);
     _drawTrainers(canvas, assets, x0, x1, y0, y1);
+    _drawGehege(canvas, assets);
     final oma = begleiter;
     if (oma != null) {
       assets.drawSheetFrame(
@@ -195,6 +199,7 @@ class WorldPainter extends CustomPainter {
           DoorKind.shop => 'supermarkt_top',
           DoorKind.research => 'forschungsstation_top',
           DoorKind.haus => 'postfiliale_top',
+          DoorKind.gehege => 'postfiliale_top',
         };
         final img = assets.sprites[name];
         if (img == null) continue;
@@ -278,6 +283,29 @@ class WorldPainter extends CustomPainter {
         )..layout();
         tp.paint(canvas, c - Offset(tp.width / 2, tp.height / 2));
       }
+    }
+  }
+
+  /// Der Auslauf hinter dem Tiergehege: die Tiere laufen darin umher.
+  void _drawGehege(Canvas canvas, TileAssets a) {
+    final b = world.gehegeBereich;
+    if (b == null) return;
+    final (x0, y0, x1, y1) = b;
+    const tiere = ['igel', 'rotfuchs', 'eichhoernchen', 'uhu', 'dachs'];
+    for (var k = 0; k < tiere.length; k++) {
+      final img = a.sprites['tier_${tiere[k]}'];
+      if (img == null) continue;
+      final p = takt + k * 0.2;
+      final fx = 0.5 + 0.38 * sin(2 * pi * p);
+      final fy = 0.5 + 0.3 * cos(2 * pi * (p * 1.3 + k * 0.37));
+      final cx = (x0 + 1.5 + (x1 - x0 - 2.5) * fx) * tileSize;
+      final cy = (y0 + 1.5 + (y1 - y0 - 2.5) * fy) * tileSize;
+      canvas.drawImageRect(
+        img,
+        Rect.fromLTWH(0, 0, img.width.toDouble(), img.height.toDouble()),
+        Rect.fromCenter(center: Offset(cx, cy), width: tileSize * 1.4, height: tileSize * 1.4),
+        _paint,
+      );
     }
   }
 

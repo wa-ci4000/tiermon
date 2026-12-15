@@ -58,6 +58,10 @@ class Audio {
     if (scene == 'kampf') return 'kampf_atlas.mp3';
     if (scene == 'karte_a') return 'karte_a.mp3';
     if (scene == 'karte_b') return 'karte_b.mp3';
+    if (scene == 'titel') return 'title.mp3';
+    if (scene == 'haus') return 'haus.mp3';
+    if (scene == 'hoehle') return 'hoehle.mp3';
+    if (scene == 'forschung') return 'forschung.mp3';
     return '$scene.ogg';
   }
 

@@ -63,6 +63,7 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
   bool _bannerAktiv = false;
   Timer? _bannerTimer;
   Timer? _nachtTimer;
+  Timer? _taktTimer;
   int _lastDoorIdx = 0;
   String _lastDoorLand = 'DE';
   late final AnimationController _fishCtrl = AnimationController(vsync: this, duration: const Duration(milliseconds: 1400));
@@ -80,6 +81,7 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
     _toastTimer?.cancel();
     _nachtTimer?.cancel();
     _bannerTimer?.cancel();
+    _taktTimer?.cancel();
     super.dispose();
   }
 
@@ -89,6 +91,9 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
     _world = World.generate(widget.data.countries, wahrzeichen: widget.data.wahrzeichen);
     _tierhalter = spawnTierhalter(_world);
     _warNacht = istNacht(DateTime.now());
+    _taktTimer = Timer.periodic(const Duration(milliseconds: 150), (_) {
+      if (mounted && _world.gehegeBereich != null) setState(() {});
+    });
     _nachtTimer = Timer.periodic(const Duration(seconds: 30), (_) {
       final n = istNacht(DateTime.now());
       if (n != _warNacht) {
@@ -339,6 +344,7 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
         DoorKind.shop => 'Der Supermarkt. Netze, Köder und Abwehrspray bekommst du hier.',
         DoorKind.station => 'Der Bahnhof. Von hier reist du schnell zu Ländern, die du schon besucht hast.',
         DoorKind.research => 'Die Forschungsstation. Hier wartet eine Forscherin auf einen Kampf um ihr Abzeichen.',
+        DoorKind.gehege => 'Das Tiergehege. Hier wählst du dein erstes Tier. Die Tiere im Auslauf dahinter kannst du fangen.',
         DoorKind.haus => 'Ein Wohnhaus. Hier wohnen Menschen, die dir etwas schenken, erzählen, Attacken beibringen oder dich zum Kampf herausfordern.',
       };
 
@@ -440,7 +446,7 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
     player.zuhauseIdx = _naechsteTuer(player, DoorKind.haus);
     _busy = true;
     if (mounted) setState(() => _begleiter = Offset(player.x + 0.5, player.y + 0.5));
-    for (final kind in const [DoorKind.clinic, DoorKind.station, DoorKind.shop, DoorKind.research]) {
+    for (final kind in const [DoorKind.clinic, DoorKind.station, DoorKind.shop, DoorKind.research, DoorKind.post]) {
       final tuer = _naechsteTuer(player, kind);
       if (tuer == null) continue;
       await _laufe(_wegZu(player, tuer), player);
@@ -448,7 +454,12 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
       await sprich(context, 'Oma Ilse', _erklaerung(kind));
     }
     if (!mounted) return;
-    await sprich(context, 'Oma Ilse', 'Und hier ist das Tiergehege. Such dir dein erstes Tier aus.');
+    final gtuer = _naechsteTuer(player, DoorKind.gehege);
+    if (gtuer != null) {
+      await _laufe(_wegZu(player, gtuer), player);
+      if (!mounted) return;
+    }
+    await sprich(context, 'Oma Ilse', _erklaerung(DoorKind.gehege));
     await _openGehege(player);
     if (!mounted) return;
     await _omaZurueck(player);
@@ -825,6 +836,11 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
   /// Tür eines Gebäudes: Innenraum (Tierarzt, Post, Supermarkt) oder Bahnhof.
   Future<void> _onDoor(DoorKind kind, Town town) async {
     _lastDoorLand = town.country.code;
+    if (kind == DoorKind.gehege) {
+      final p = _player;
+      if (p != null) await _openGehege(p);
+      return;
+    }
     if (kind == DoorKind.haus) {
       final code = _player?.zuhauseIdx == _lastDoorIdx ? 'zuhause' : 'haus_${_lastDoorIdx % 4 + 1}';
       await _enterHouse(kind, code);
@@ -860,6 +876,7 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
           onArena: kind == DoorKind.research ? (name) => _arena(name, code) : null,
           onDuel: kind == DoorKind.haus ? _hausDuell : null,
           onTeach: kind == DoorKind.haus ? _lehreAttacke : null,
+          musik: kind == DoorKind.research ? 'forschung' : 'haus',
         ),
       ),
     );
@@ -1015,6 +1032,10 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
 
   /// Angeln am Wasser: die Angel wird ausgeworfen, dann beißt ein Tier an oder nicht.
   Future<void> _fish(String countryCode, Offset target) async {
+    if (!(_player?.angel ?? false)) {
+      _showSnack('Du brauchst zuerst eine Angel. Die bekommst du als Geschenk in einem Wohnhaus.');
+      return;
+    }
     final player = _player;
     if (player == null || _busy) return;
     final hasWater = widget.data.nativeAnimals(countryCode).any((a) => a.type == AnimalType.wasser);
@@ -1244,6 +1265,7 @@ Scaffold(
                     bobT: _fishCtrl.value,
                     trainers: _tierhalter,
                     begleiter: _begleiter,
+                    takt: (DateTime.now().millisecondsSinceEpoch % 4000) / 4000,
                     alarmId: _alarmId,
                     nightAlpha: 0,
                   ),

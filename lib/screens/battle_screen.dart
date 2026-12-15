@@ -122,6 +122,12 @@ class _BattleScreenState extends State<BattleScreen> with TickerProviderStateMix
     } else {
       _add('Ein wildes ${_wild.species.name} (Lv ${_wild.level}) erscheint!');
     }
+    if (widget.demo) {
+      _add('Oma Ilse zeigt dir jetzt, wie man ein Tier fängt. Schau gut zu!');
+      Future<void>.delayed(const Duration(seconds: 4), () {
+        if (mounted) _throwNet(great: false);
+      });
+    }
   }
 
   @override
@@ -694,7 +700,7 @@ class _BattleScreenState extends State<BattleScreen> with TickerProviderStateMix
 
   Widget _controls() {
     final p = widget.player;
-    final idle = !_busy && !_over && !_pumping;
+    final idle = !_busy && !_over && !_pumping && !widget.demo;
     final count = (_text.length * _type.value).floor().clamp(0, _text.length).toInt();
     final shown = _text.substring(0, count);
     return Padding(
