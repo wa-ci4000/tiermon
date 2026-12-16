@@ -82,8 +82,9 @@ class _Anzeige extends StatefulWidget {
   final List<String>? optionen;
   final bool letzte;
   final void Function(int? wert) fertig;
+  final bool rechts;
 
-  const _Anzeige({required this.name, required this.text, required this.optionen, required this.letzte, required this.fertig});
+  const _Anzeige({required this.name, required this.text, required this.optionen, required this.letzte, required this.fertig, this.rechts = false});
 
   @override
   State<_Anzeige> createState() => _DialogoZustand();
@@ -132,14 +133,16 @@ class _DialogoZustand extends State<_Anzeige> with SingleTickerProviderStateMixi
     final fertig = _c.value >= 1;
     final zeichen = (widget.text.length * _c.value).floor().clamp(0, widget.text.length).toInt();
     final oben = MediaQuery.of(context).padding.top + kToolbarHeight;
+    final breite = MediaQuery.of(context).size.width;
     return Positioned(
       top: oben,
-      left: 0,
-      right: 0,
+      left: widget.rechts ? null : 0,
+      right: widget.rechts ? 8 : 0,
+      width: widget.rechts ? breite * 0.5 - 8 : null,
       child: Align(
-        alignment: Alignment.topCenter,
+        alignment: widget.rechts ? Alignment.topRight : Alignment.topCenter,
         child: FractionallySizedBox(
-          widthFactor: 0.95,
+          widthFactor: widget.rechts ? 1.0 : 0.95,
           child: Container(
             padding: const EdgeInsets.fromLTRB(18, 12, 18, 12),
             decoration: BoxDecoration(
@@ -197,7 +200,7 @@ class _DialogoZustand extends State<_Anzeige> with SingleTickerProviderStateMixi
 }
 
 /// Zeigt eine Karte oben im Bild. Liefert die gewählte Option oder null.
-Future<int?> _zeigeKarte(BuildContext context, {String? name, required String text, List<String>? optionen, bool letzte = true}) {
+Future<int?> _zeigeKarte(BuildContext context, {String? name, required String text, List<String>? optionen, bool letzte = true, bool rechts = false}) {
   final overlay = Overlay.maybeOf(context, rootOverlay: true);
   if (overlay == null) return Future.value(null);
   final fertig = Completer<int?>();
@@ -208,6 +211,7 @@ Future<int?> _zeigeKarte(BuildContext context, {String? name, required String te
       text: text,
       optionen: optionen,
       letzte: letzte,
+      rechts: rechts,
       fertig: (wert) {
         if (!fertig.isCompleted) fertig.complete(wert);
       },
@@ -228,14 +232,14 @@ Future<void> sprich(BuildContext context, String name, String text) async {
 }
 
 /// Auswahl oben im Bild: Hoch/Runter wählen, A bestätigen. Liefert den Index oder null.
-Future<int?> frage(BuildContext context, String text, List<String> optionen, {String? name}) async {
+Future<int?> frage(BuildContext context, String text, List<String> optionen, {String? name, bool rechts = false}) async {
   if (!context.mounted) return null;
-  final breite = MediaQuery.of(context).size.width * 0.95 - 36;
+  final breite = (rechts ? MediaQuery.of(context).size.width * 0.5 : MediaQuery.of(context).size.width * 0.95) - 36;
   final seiten = _seiten(text, breite);
   for (var i = 0; i < seiten.length - 1; i++) {
-    await _zeigeKarte(context, name: name, text: seiten[i], letzte: false);
+    await _zeigeKarte(context, name: name, text: seiten[i], letzte: false, rechts: rechts);
   }
-  return _zeigeKarte(context, name: name, text: seiten.isEmpty ? '' : seiten.last, optionen: optionen);
+  return _zeigeKarte(context, name: name, text: seiten.isEmpty ? '' : seiten.last, optionen: optionen, rechts: rechts);
 }
 
 /// Dialog unten im Bild für reine Informationen (Listen).

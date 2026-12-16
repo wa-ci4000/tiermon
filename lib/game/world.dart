@@ -777,41 +777,41 @@ class World {
       }
     }
 
-    // Tiergehege: ein Haus mit großem Auslauf dahinter, weit weg vom Startort in Deutschland.
+    // Tiergehege: ein Haus mit einem großen, freien Auslauf dahinter. Letzte Station der Tour mit Oma.
     int? gehegeTuer;
     (int, int, int, int)? gehegeBereich;
     final gStart = towns.firstWhere((t) => t.country.isStart, orElse: () => towns.first);
-    for (var versuch = 0; versuch < 4000 && gehegeTuer == null; versuch++) {
-      final ax = 8 + rng.nextInt(width - 24);
-      final ay = 14 + rng.nextInt(height - 26);
+    for (var versuch = 0; versuch < 20000 && gehegeTuer == null; versuch++) {
+      final ax = 6 + rng.nextInt(width - 14);
+      final ay = 12 + rng.nextInt(height - 20);
       final rg = regionOf[idx(ax, ay)];
       if (towns[rg].country.code != 'DE') continue;
-      if ((ax - gStart.cx).abs() + (ay - gStart.cy).abs() < 22) continue;
+      if ((ax - gStart.cx).abs() + (ay - gStart.cy).abs() < 16) continue;
       if (!frei(ax, ay, 3, 4) || !frei(ax + 1, ay + 3, 1, 2)) continue;
-      // Auslauf: 15 × 10 Felder direkt hinter dem Haus, alle im selben Land und frei.
-      final x0 = ax - 6;
-      final x1 = ax + 8;
-      final y0 = ay - 10;
+      final x0 = ax - 7;
+      final x1 = ax + 9;
+      final y0 = ay - 9;
       final y1 = ay - 1;
       var ok = true;
       for (var y = y0; y <= y1 && ok; y++) {
         for (var x = x0; x <= x1 && ok; x++) {
           if (x < 3 || y < 3 || x >= width - 3 || y >= height - 3) {
             ok = false;
-            break;
+            continue;
           }
           final ii = idx(x, y);
           final t0 = tiles[ii];
-          if (regionOf[ii] != rg) ok = false;
-          if (t0 != Tile.grass && t0 != Tile.tall && t0 != Tile.tree) ok = false;
-          if (routeCells.contains(ii)) ok = false;
+          if (routeCells.contains(ii) || regionOf[ii] != rg) ok = false;
+          if (!(t0 == Tile.grass || t0 == Tile.tall || t0 == Tile.tree || t0 == Tile.forest || t0 == Tile.rock)) {
+            ok = false;
+          }
         }
       }
       if (!ok) continue;
+      // Freier Auslauf: Wiese ohne Gras, Bäume oder Wände.
       for (var y = y0; y <= y1; y++) {
         for (var x = x0; x <= x1; x++) {
-          final randKante = x == x0 || x == x1 || y == y0 || y == y1;
-          tiles[idx(x, y)] = randKante ? Tile.rock : Tile.grass;
+          tiles[idx(x, y)] = Tile.grass;
         }
       }
       for (var y = ay; y < ay + 3; y++) {

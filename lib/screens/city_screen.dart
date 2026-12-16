@@ -390,50 +390,25 @@ class _CityScreenState extends State<CityScreen> with TickerProviderStateMixin {
   /// Kassiererin: Liste der Artikel mit Kaufknöpfen.
   Future<void> _shopTalk(CityNpc npc) async {
     final player = widget.player;
-    await dialogUnten<void>(
-      context: context,
-      builder: (ctx) => StatefulBuilder(
-        builder: (ctx, setDialog) => AlertDialog(
-          title: Text('${npc.name}: Was darf es sein?'),
-          content: SizedBox(
-            width: double.maxFinite,
-            child: ListView(
-              shrinkWrap: true,
-              children: [
-                for (final line in Texte.dialog(npc.id))
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 6),
-                    child: Text('„$line“'),
-                  ),
-                const SizedBox(height: 4),
-                Text('Deine Münzen: ${player.coins}'),
-                const SizedBox(height: 8),
-                for (final item in shopItems)
-                  ListTile(
-                    contentPadding: EdgeInsets.zero,
-                    leading: TileIcon(tile: item.tile, size: 40),
-                    title: Text(item.name),
-                    subtitle: Text('${item.price} Münzen · ${item.description}'),
-                    trailing: FilledButton.tonal(
-                      onPressed: player.coins >= item.price
-                          ? () {
-                              setState(() => buyItem(player, item));
-                              setDialog(() {});
-                              _snack('${item.name} gekauft.');
-                            }
-                          : null,
-                      child: const Text('Kaufen'),
-                    ),
-                  ),
-              ],
-            ),
-          ),
-          actions: [
-            TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Tschüss')),
-          ],
-        ),
-      ),
-    );
+    while (mounted) {
+      final optionen = [for (final item in shopItems) '${item.name} · ${item.price} Münzen'];
+      optionen.add('Tschüss');
+      final wahl = await frage(
+        context,
+        '${npc.name}: Was darf es sein? Deine Münzen: ${player.coins}',
+        optionen,
+        name: npc.name,
+        rechts: true,
+      );
+      if (wahl == null || wahl >= shopItems.length) break;
+      final item = shopItems[wahl];
+      if (player.coins < item.price) {
+        await sprich(context, npc.name, 'Dafür reicht dein Geld leider nicht.');
+        continue;
+      }
+      setState(() => buyItem(player, item));
+      _snack('${item.name} gekauft.');
+    }
     await SaveStore.save(player);
   }
 

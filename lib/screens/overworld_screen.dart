@@ -219,9 +219,19 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
 
     final door = _world.doorAt(nx, ny);
     if (door != null) {
+      // Die Figur betritt das Türfeld selbst, danach öffnet sich das Haus.
+      final vorher = Offset(player.x + 0.5, player.y + 0.5);
+      setState(() {
+        _walker.step(vorher, Offset(nx + 0.5, ny + 0.5));
+        player.x = nx;
+        player.y = ny;
+      });
       _lastDoorIdx = _world.indexOf(nx, ny);
-      _onDoor(door, _world.regionAt(nx, ny));
-      return false;
+      final land = _world.regionAt(nx, ny);
+      Future<void>.delayed(const Duration(milliseconds: 220), () {
+        if (mounted) _onDoor(door, land);
+      });
+      return true;
     }
 
     final tile = _world.tileAt(nx, ny);
@@ -824,7 +834,13 @@ class _OverworldScreenState extends State<OverworldScreen> with TickerProviderSt
     _lastDoorLand = town.country.code;
     if (kind == DoorKind.gehege) {
       final p = _player;
-      if (p != null) await _openGehege(p);
+      if (p != null) {
+        if (p.party.isNotEmpty || p.box.isNotEmpty) {
+          await sprich(context, 'Tiergehege', 'Das Gehege ist jetzt ein ruhiger Ort. Die Tiere im Auslauf kannst du hier nicht mehr fangen.');
+        } else {
+          await _openGehege(p);
+        }
+      }
       return;
     }
     if (kind == DoorKind.haus) {
